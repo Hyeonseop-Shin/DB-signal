@@ -1,0 +1,37 @@
+{
+  "Isolation Forest": {
+    "auc_roc": 0.818066,
+    "pr_auc": 0.739823,
+    "best_f1": 0.8814,
+    "tpr_at_fpr1pct": 0.0048,
+    "tpr_at_fpr5pct": 0.0197
+  },
+  "One-Class SVM": {
+    "auc_roc": 0.665268,
+    "pr_auc": 0.746066,
+    "best_f1": 0.7419,
+    "tpr_at_fpr1pct": 0.0102,
+    "tpr_at_fpr5pct": 0.4395
+  },
+  "DeepLog LSTM": {
+    "auc_roc": 0.499994,
+    "pr_auc": 0.579525,
+    "best_f1": 0.7338,
+    "tpr_at_fpr1pct": 0.0,
+    "tpr_at_fpr5pct": 0.0
+  },
+  "PCA+SPE (ours)": {
+    "auc_roc": 0.9256,
+    "pr_auc": 0.878,
+    "best_f1": 0.9171,
+    "tpr_at_fpr1pct": 0.0227,
+    "tpr_at_fpr5pct": 0.3333
+  },
+  "Breakthrough Ensemble (ours)": {
+    "auc_roc": 0.9698,
+    "pr_auc": 0.9717,
+    "best_f1": 0.928,
+    "tpr_at_fpr1pct": 0.6625,
+    "tpr_at_fpr5pct": 0.8581
+  }
+}

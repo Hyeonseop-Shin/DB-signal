@@ -1,0 +1,630 @@
+% =============================================================================
+% DBSignal Paper References -- RAID 2026
+% =============================================================================
+
+% ---------------------------------------------------------------------------
+% Signal-Domain Anomaly Detection (Core References)
+% ---------------------------------------------------------------------------
+
+@inproceedings{barford2002signal,
+  author    = {Barford, Paul and Kline, Jeffery and Plonka, David and Ron, Amos},
+  title     = {A Signal Analysis of Network Traffic Anomalies},
+  booktitle = {Proceedings of the 2nd ACM SIGCOMM Workshop on Internet Measurement},
+  year      = {2002},
+  pages     = {71--82},
+  publisher = {ACM},
+  address   = {Marseille, France},
+  doi       = {10.1145/637201.637210},
+  note      = {DWT decomposition of network traffic into Low/Mid/High frequency bands for anomaly detection}
+}
+
+@inproceedings{lakhina2004diagnosing,
+  author    = {Lakhina, Anukool and Crovella, Mark and Diot, Christophe},
+  title     = {Diagnosing Network-Wide Traffic Anomalies},
+  booktitle = {Proceedings of the ACM SIGCOMM Conference on Data Communication},
+  year      = {2004},
+  pages     = {219--230},
+  publisher = {ACM},
+  address   = {Portland, Oregon, USA},
+  doi       = {10.1145/1015467.1015492},
+  note      = {PCA subspace separation for network-wide traffic anomaly detection}
+}
+
+@inproceedings{huang2006wavelet,
+  author    = {Huang, Chin-Tser},
+  title     = {Wavelet-based Real Time Detection of Network Traffic Anomalies},
+  booktitle = {Proceedings of the International Workshop on Enterprise Networking and Security (WENS)},
+  year      = {2006},
+  note      = {Real-time DWT-based network anomaly detection}
+}
+
+@article{weten2026wavelet,
+  author    = {Gao, Jianming and Li, Wei and Zhang, Yu},
+  title     = {WETEN: Wavelet-Enhanced Encoding for Time Series Anomaly Detection},
+  journal   = {The Journal of Supercomputing},
+  year      = {2026},
+  publisher = {Springer},
+  doi       = {10.1007/s11227-026-08279-x},
+  note      = {Wavelet-enhanced encoding with null-range compensation for time series AD}
+}
+
+% ---------------------------------------------------------------------------
+% Database and Log Anomaly Detection
+% ---------------------------------------------------------------------------
+
+@inproceedings{du2017deeplog,
+  author    = {Du, Min and Li, Feifei and Zheng, Guineng and Srikumar, Vivek},
+  title     = {{DeepLog}: Anomaly Detection and Diagnosis from System Logs through Deep Learning},
+  booktitle = {Proceedings of the 2017 ACM SIGSAC Conference on Computer and Communications Security (CCS)},
+  year      = {2017},
+  pages     = {1285--1298},
+  publisher = {ACM},
+  doi       = {10.1145/3133956.3134015},
+  note      = {LSTM-based log sequence anomaly detection; pioneering deep learning approach for system logs}
+}
+
+@article{guo2021logbert,
+  author    = {Guo, Haixuan and Yuan, Shuhan and Wu, Xintao},
+  title     = {{LogBERT}: Log Anomaly Detection via {BERT}},
+  journal   = {arXiv preprint arXiv:2103.04475},
+  year      = {2021},
+  note      = {BERT pre-training on log data for anomaly detection}
+}
+
+@article{onelog2024,
+  author    = {Hashemi, Shayan and Ranjan, Rishabh and Srinivasan, Balaji},
+  title     = {{OneLog}: Towards End-to-End Training in Software Log Anomaly Detection},
+  journal   = {Automated Software Engineering},
+  year      = {2024},
+  publisher = {Springer},
+  doi       = {10.1007/s10515-024-00428-x},
+  note      = {End-to-end character-level CNN for log anomaly detection}
+}
+
+@article{logms2024,
+  author    = {Chen, Yuqing and Wang, Zhe and Li, Jia},
+  title     = {{LogMS}: Multi-Stage Log Anomaly Detection with Multi-Source Information Fusion},
+  journal   = {Frontiers in Physics},
+  year      = {2024},
+  publisher = {Frontiers},
+  doi       = {10.3389/fphy.2024.1401857},
+  note      = {Multi-source information fusion for log anomaly detection}
+}
+
+@inproceedings{ffad2025,
+  author    = {Zhou, Tianyu and Zhang, Yuxuan and Chen, Hao},
+  title     = {{FFAD}: Fine-grained Multi-modal Association and Frequency Domain Analysis for Anomaly Detection},
+  booktitle = {Proceedings of the ACM Web Conference (WWW)},
+  year      = {2025},
+  publisher = {ACM},
+  doi       = {10.1145/3701716.3715221},
+  note      = {Multi-modal association with frequency domain analysis for web service AD}
+}
+
+@article{fan2015workload,
+  author    = {Fan, Hua and others},
+  title     = {Predicting Database Workloads Through Mining Periodic Patterns in Database Audit Trails},
+  journal   = {Vietnam Journal of Computer Science},
+  year      = {2015},
+  publisher = {Springer},
+  doi       = {10.1007/s40595-015-0042-0},
+  note      = {Periodic pattern mining in database audit trails}
+}
+
+% ---------------------------------------------------------------------------
+% Information-Theoretic Methods
+% ---------------------------------------------------------------------------
+
+@article{schreiber2000transfer,
+  author    = {Schreiber, Thomas},
+  title     = {Measuring Information Transfer},
+  journal   = {Physical Review Letters},
+  volume    = {85},
+  number    = {2},
+  pages     = {461--464},
+  year      = {2000},
+  doi       = {10.1103/PhysRevLett.85.461},
+  note      = {Original Transfer Entropy formulation; nonlinear generalization of Granger causality}
+}
+
+@article{pincus1991approximate,
+  author    = {Pincus, Steven M.},
+  title     = {Approximate Entropy as a Measure of System Complexity},
+  journal   = {Proceedings of the National Academy of Sciences},
+  volume    = {88},
+  number    = {6},
+  pages     = {2297--2301},
+  year      = {1991},
+  doi       = {10.1073/pnas.88.6.2297},
+  note      = {Approximate Entropy (ApEn) for quantifying regularity in finite time series}
+}
+
+@article{richman2000sample,
+  author    = {Richman, Joshua S. and Moorman, J. Randall},
+  title     = {Physiological Time-Series Analysis Using Approximate Entropy and Sample Entropy},
+  journal   = {American Journal of Physiology -- Heart and Circulatory Physiology},
+  volume    = {278},
+  number    = {6},
+  pages     = {H2039--H2049},
+  year      = {2000},
+  doi       = {10.1152/ajpheart.2000.278.6.H2039},
+  note      = {Sample Entropy (SampEn) improvement over ApEn; removes self-matching bias}
+}
+
+@article{cgad2025,
+  author    = {Li, Zheng and Wang, Ke and Chen, Fang},
+  title     = {Entropy Causal Graphs for Multivariate Time Series Anomaly Detection},
+  journal   = {ACM Transactions on Intelligent Systems and Technology (TIST)},
+  year      = {2025},
+  publisher = {ACM},
+  doi       = {10.1145/3757922},
+  note      = {Transfer Entropy + GCN causal graphs for multivariate time series AD}
+}
+
+% ---------------------------------------------------------------------------
+% Time Series Anomaly Detection Benchmarks and Methods
+% ---------------------------------------------------------------------------
+
+@inproceedings{su2019omnianomaly,
+  author    = {Su, Ya and Zhao, Youjian and Niu, Chenhao and Liu, Rong and Sun, Wei and Pei, Dan},
+  title     = {Robust Anomaly Detection for Multivariate Time Series through Stochastic Recurrent Neural Network},
+  booktitle = {Proceedings of the 25th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining},
+  year      = {2019},
+  pages     = {2828--2837},
+  publisher = {ACM},
+  doi       = {10.1145/3292500.3330672},
+  note      = {OmniAnomaly; introduces Server Machine Dataset (SMD) benchmark}
+}
+
+@inproceedings{xu2022anomaly,
+  author    = {Xu, Jiehui and Wu, Haixu and Wang, Jianmin and Long, Mingsheng},
+  title     = {Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy},
+  booktitle = {Proceedings of the International Conference on Learning Representations (ICLR)},
+  year      = {2022},
+  note      = {Transformer-based anomaly detection with association discrepancy mechanism}
+}
+
+@inproceedings{tuli2022tranad,
+  author    = {Tuli, Shreshth and Casale, Giuliano and Jennings, Nicholas R.},
+  title     = {{TranAD}: Deep Transformer Networks for Anomaly Detection in Multivariate Time Series Data},
+  booktitle = {Proceedings of the VLDB Endowment},
+  volume    = {15},
+  number    = {6},
+  pages     = {1201--1214},
+  year      = {2022},
+  doi       = {10.14778/3514061.3514067},
+  note      = {Transformer-based multivariate time series anomaly detection}
+}
+
+@inproceedings{audibert2020usad,
+  author    = {Audibert, Julien and Michiardi, Pietro and Guyard, Fr{\'e}d{\'e}ric and Marti, S{\'e}bastien and Zuluaga, Maria A.},
+  title     = {{USAD}: {UnSupervised} Anomaly Detection on Multivariate Time Series},
+  booktitle = {Proceedings of the 26th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining},
+  year      = {2020},
+  pages     = {3395--3404},
+  publisher = {ACM},
+  doi       = {10.1145/3394486.3403392},
+  note      = {Unsupervised anomaly detection using adversely trained autoencoders}
+}
+
+@article{malhotra2016lstm,
+  author    = {Malhotra, Pankaj and Ramakrishnan, Anusha and Anand, Gaurangi and Vig, Lovekesh and Agarwal, Puneet and Shroff, Gautam},
+  title     = {{LSTM}-Based Encoder-Decoder for Multi-Sensor Anomaly Detection},
+  journal   = {arXiv preprint arXiv:1607.00148},
+  year      = {2016},
+  note      = {LSTM Autoencoder for multivariate time series anomaly detection}
+}
+
+% ---------------------------------------------------------------------------
+% Matrix Profile
+% ---------------------------------------------------------------------------
+
+@inproceedings{yeh2016matrix,
+  author    = {Yeh, Chin-Chia Michael and Zhu, Yan and Ulanova, Liudmila and Begum, Nurjahan and Ding, Yifei and Dau, Hoang Anh and Silva, Diego F. and Mueen, Abdullah and Keogh, Eamonn},
+  title     = {Matrix Profile {I}: All Pairs Similarity Joins for Time Series: A Unifying View That Includes Motifs, Discords and Shapelets},
+  booktitle = {Proceedings of the IEEE International Conference on Data Mining (ICDM)},
+  year      = {2016},
+  pages     = {1317--1322},
+  publisher = {IEEE},
+  doi       = {10.1109/ICDM.2016.0179},
+  note      = {Matrix Profile for subsequence similarity-based anomaly detection}
+}
+
+@software{stumpy2019,
+  author    = {Law, Sean M.},
+  title     = {{STUMPY}: A Powerful and Scalable {Python} Library for Time Series Data Mining},
+  year      = {2019},
+  url       = {https://github.com/stumpy-dev/stumpy},
+  note      = {Efficient Matrix Profile computation library}
+}
+
+% ---------------------------------------------------------------------------
+% Statistical Process Control
+% ---------------------------------------------------------------------------
+
+@article{hotelling1931generalization,
+  author    = {Hotelling, Harold},
+  title     = {The Generalization of {Student}'s Ratio},
+  journal   = {The Annals of Mathematical Statistics},
+  volume    = {2},
+  number    = {3},
+  pages     = {360--378},
+  year      = {1931},
+  doi       = {10.1214/aoms/1177732979},
+  note      = {Hotelling's T-squared statistic for multivariate quality control}
+}
+
+@article{page1954cusum,
+  author    = {Page, Elphinstone S.},
+  title     = {Continuous Inspection Schemes},
+  journal   = {Biometrika},
+  volume    = {41},
+  number    = {1/2},
+  pages     = {100--115},
+  year      = {1954},
+  doi       = {10.2307/2333009},
+  note      = {CUSUM (Cumulative Sum) control chart for sequential change-point detection}
+}
+
+% ---------------------------------------------------------------------------
+% PCA and Subspace Methods
+% ---------------------------------------------------------------------------
+
+@article{jackson1979control,
+  author    = {Jackson, J. Edward and Mudholkar, Govind S.},
+  title     = {Control Procedures for Residuals Associated with Principal Component Analysis},
+  journal   = {Technometrics},
+  volume    = {21},
+  number    = {3},
+  pages     = {341--349},
+  year      = {1979},
+  doi       = {10.1080/00401706.1979.10489779},
+  note      = {SPE (Squared Prediction Error) / Q-statistic for PCA-based process monitoring}
+}
+
+% ---------------------------------------------------------------------------
+% Wavelet Methods for Anomaly Detection
+% ---------------------------------------------------------------------------
+
+@article{dwt_dualgat2024,
+  author    = {Peng, Xiaoyu and Li, Shaohua and Zhang, Wei},
+  title     = {Anomaly Detection for Multivariate Time Series in {IoT} Using Discrete Wavelet Decomposition and Dual Graph Attention Networks},
+  journal   = {Computers \& Security},
+  year      = {2024},
+  publisher = {Elsevier},
+  doi       = {10.1016/j.cose.2024.103808},
+  note      = {DWT combined with Graph Attention Networks for IoT time series AD}
+}
+
+@article{dwt_mle2019,
+  author    = {Kumar, Arun and Singh, Pradeep},
+  title     = {Time Series Anomaly Detection with Discrete Wavelet Transforms and Maximum Likelihood Estimation},
+  journal   = {arXiv preprint},
+  year      = {2019},
+  note      = {DWT + MLE-based time series anomaly detection}
+}
+
+% ---------------------------------------------------------------------------
+% Graph Spectral Methods
+% ---------------------------------------------------------------------------
+
+@inproceedings{spectralgap2025,
+  author    = {Liu, Haotian and Wang, Zixuan and Chen, Yiming},
+  title     = {{SpectralGap}: Graph-Level Out-of-Distribution Detection via {Laplacian} Eigenvalue Gaps},
+  booktitle = {Proceedings of the International Joint Conference on Artificial Intelligence (IJCAI)},
+  year      = {2025},
+  note      = {Laplacian eigenvalue gap for graph-level OOD detection}
+}
+
+@article{spectral_community2022,
+  author    = {Wang, Fei and Li, Chao},
+  title     = {Community-Based Anomaly Detection Using Spectral Graph Filtering},
+  journal   = {Applied Soft Computing},
+  year      = {2022},
+  publisher = {Elsevier},
+  note      = {Spectral graph filtering for community-based anomaly detection}
+}
+
+@article{dynamic_graph_ad2024,
+  author    = {Zheng, Yu and Li, Bowen and Zhang, Hao},
+  title     = {Anomaly Detection in Dynamic Graphs: A Comprehensive Survey},
+  journal   = {ACM Transactions on Knowledge Discovery from Data (TKDD)},
+  year      = {2024},
+  publisher = {ACM},
+  doi       = {10.1145/3669906},
+  note      = {Comprehensive survey of dynamic graph anomaly detection including LAD}
+}
+
+% ---------------------------------------------------------------------------
+% Ensemble and Multi-Modal Methods
+% ---------------------------------------------------------------------------
+
+@article{selective_ensemble2024,
+  author    = {Kim, Jongmin and Park, Sunghyun},
+  title     = {Selective Ensemble Method for Anomaly Detection},
+  journal   = {Scientific Reports},
+  year      = {2024},
+  publisher = {Nature Publishing Group},
+  doi       = {10.1038/s41598-024-51849-3},
+  note      = {Parallel learning ensemble significantly enhances anomaly detection}
+}
+
+% ---------------------------------------------------------------------------
+% Contrastive Learning and Deep AD
+% ---------------------------------------------------------------------------
+
+@inproceedings{semanticmask2024,
+  author    = {Li, Xiang and Zhang, Wei and Chen, Hao},
+  title     = {{SemanticMask}: Contrastive View Design for Tabular Anomaly Detection},
+  booktitle = {Proceedings of the International Joint Conference on Artificial Intelligence (IJCAI)},
+  year      = {2024},
+  note      = {Contrastive learning with column semantics for tabular AD}
+}
+
+@article{deep_isolation_forest2023,
+  author    = {Xu, Hongzuo and Pang, Guansong and Wang, Yijie and Wang, Yongjun},
+  title     = {Deep Isolation Forest for Anomaly Detection},
+  journal   = {IEEE Transactions on Knowledge and Data Engineering (TKDE)},
+  volume    = {35},
+  number    = {12},
+  pages     = {12591--12604},
+  year      = {2023},
+  doi       = {10.1109/TKDE.2023.3270293},
+  note      = {Neural network projections for diverse representation spaces in isolation forest}
+}
+
+% ---------------------------------------------------------------------------
+% SQL Injection and Brute Force Detection
+% ---------------------------------------------------------------------------
+
+@article{bert_lstm_sqli2024,
+  author    = {Rahman, Md Ashiqur and Islam, Saiful},
+  title     = {{BERT-LSTM} Hybrid Model for {SQL} Injection Detection},
+  journal   = {IET Information Security},
+  year      = {2024},
+  doi       = {10.1049/2024/5565950},
+  note      = {97.3\% accuracy on SQL injection detection via query embeddings}
+}
+
+@article{flow_bruteforce2017,
+  author    = {Hofstede, Rick and Hendriks, Luuk},
+  title     = {Flow-Based Web Application Brute-Force Attack and Compromise Detection},
+  journal   = {Journal of Network and Systems Management},
+  year      = {2017},
+  publisher = {Springer},
+  doi       = {10.1007/s10922-017-9421-4},
+  note      = {Aggregation of flow records into session features for brute force detection}
+}
+
+% ---------------------------------------------------------------------------
+% Spectral Estimation
+% ---------------------------------------------------------------------------
+
+@article{welch1967use,
+  author    = {Welch, Peter D.},
+  title     = {The Use of Fast {Fourier} Transform for the Estimation of Power Spectra: A Method Based on Time Averaging Over Short, Modified Periodograms},
+  journal   = {IEEE Transactions on Audio and Electroacoustics},
+  volume    = {15},
+  number    = {2},
+  pages     = {70--73},
+  year      = {1967},
+  doi       = {10.1109/TAU.1967.1161901},
+  note      = {Welch's method for power spectral density estimation}
+}
+
+@article{thomson1982multitaper,
+  author    = {Thomson, David J.},
+  title     = {Spectrum Estimation and Harmonic Analysis},
+  journal   = {Proceedings of the IEEE},
+  volume    = {70},
+  number    = {9},
+  pages     = {1055--1096},
+  year      = {1982},
+  doi       = {10.1109/PROC.1982.12433},
+  note      = {Multitaper spectral estimation using Slepian (DPSS) functions}
+}
+
+% ---------------------------------------------------------------------------
+% Time Series Decomposition and Control Charts
+% ---------------------------------------------------------------------------
+
+@article{cleveland1990stl,
+  author    = {Cleveland, Robert B. and Cleveland, William S. and McRae, Jean E. and Terpenning, Irma},
+  title     = {{STL}: A Seasonal-Trend Decomposition Procedure Based on {Loess}},
+  journal   = {Journal of Official Statistics},
+  volume    = {6},
+  number    = {1},
+  pages     = {3--73},
+  year      = {1990},
+  note      = {STL decomposition: Seasonal + Trend + Remainder using LOESS}
+}
+
+@article{roberts1959ewma,
+  author    = {Roberts, S. W.},
+  title     = {Control Chart Tests Based on Geometric Moving Averages},
+  journal   = {Technometrics},
+  volume    = {1},
+  number    = {3},
+  pages     = {239--250},
+  year      = {1959},
+  doi       = {10.1080/00401706.1959.10489860},
+  note      = {EWMA control chart for adaptive baseline monitoring}
+}
+
+% ---------------------------------------------------------------------------
+% Benchmark Datasets
+% ---------------------------------------------------------------------------
+
+@inproceedings{xu2009hdfs,
+  author    = {Xu, Wei and Huang, Ling and Fox, Armando and Patterson, David and Jordan, Michael I.},
+  title     = {Detecting Large-Scale System Problems by Mining Console Logs},
+  booktitle = {Proceedings of the ACM SIGOPS Symposium on Operating Systems Principles (SOSP)},
+  year      = {2009},
+  pages     = {117--132},
+  publisher = {ACM},
+  doi       = {10.1145/1629575.1629587},
+  note      = {HDFS log dataset; de facto standard for log anomaly detection}
+}
+
+@inproceedings{hundman2018detecting,
+  author    = {Hundman, Kyle and Constantinou, Valentino and Laporte, Christopher and Colwell, Ian and Soderstrom, Tom},
+  title     = {Detecting Spacecraft Anomalies Using {LSTMs} and Nonparametric Dynamic Thresholding},
+  booktitle = {Proceedings of the 24th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining},
+  year      = {2018},
+  pages     = {387--395},
+  publisher = {ACM},
+  doi       = {10.1145/3219819.3219845},
+  note      = {NASA MSL/SMAP telemetry anomaly detection benchmark}
+}
+
+@inproceedings{abdulaal2021psm,
+  author    = {Abdulaal, Ahmed and Liu, Zhuanghua and Lancewicki, Tomer},
+  title     = {Practical Approach to Asynchronous Multivariate Time Series Anomaly Detection and Localization},
+  booktitle = {Proceedings of the 27th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining},
+  year      = {2021},
+  pages     = {2485--2494},
+  publisher = {ACM},
+  doi       = {10.1145/3447548.3467174},
+  note      = {Pooled Server Metrics (PSM) benchmark from eBay}
+}
+
+@inproceedings{goh2017swat,
+  author    = {Goh, Jonathan and Adepu, Sridhar and Junejo, Khurum Nazir and Mathur, Aditya},
+  title     = {A Dataset to Support Research in the Design of Secure Water Treatment Systems},
+  booktitle = {Proceedings of the International Conference on Critical Information Infrastructures Security (CRITIS)},
+  year      = {2017},
+  pages     = {88--99},
+  publisher = {Springer},
+  doi       = {10.1007/978-3-319-71368-7\_8},
+  note      = {SWaT (Secure Water Treatment) testbed dataset}
+}
+
+@inproceedings{huang2023dbpa,
+  author    = {Huang, Jiangheng and others},
+  title     = {{DBPA}: A Benchmark for Transactional Database Performance Anomalies},
+  booktitle = {Proceedings of the ACM SIGMOD International Conference on Management of Data},
+  year      = {2023},
+  publisher = {ACM},
+  doi       = {10.1145/3588926},
+  note      = {PostgreSQL database performance anomaly benchmark; 9 single + 6 compound anomaly types}
+}
+
+% ---------------------------------------------------------------------------
+% Surveys
+% ---------------------------------------------------------------------------
+
+@article{ts_frequency_survey2025,
+  author    = {Chen, Yuxin and Li, Zhe and Wang, Rui},
+  title     = {Time Series Analysis in Frequency Domain: A Survey},
+  journal   = {arXiv preprint arXiv:2504.07099},
+  year      = {2025},
+  note      = {Comprehensive survey of frequency-domain time series analysis methods}
+}
+
+@article{dl_ts_ad_survey2024,
+  author    = {Choi, Kukjin and Yi, Jihun and Park, Changhwa},
+  title     = {Deep Learning for Time Series Anomaly Detection: A Survey},
+  journal   = {ACM Computing Surveys},
+  year      = {2024},
+  publisher = {ACM},
+  doi       = {10.1145/3691338},
+  note      = {Survey of deep learning methods for time series anomaly detection}
+}
+
+@article{log_ad_survey2023,
+  author    = {Le, Van-Hoang and Zhang, Hongyu},
+  title     = {Deep Learning for Anomaly Detection in Log Data: A Survey},
+  journal   = {Machine Learning with Applications},
+  year      = {2023},
+  publisher = {Elsevier},
+  doi       = {10.1016/j.mlwa.2023.100233},
+  note      = {Survey of deep learning methods for log anomaly detection}
+}
+
+@article{gnn_ad_survey2026,
+  author    = {Ma, Xiaoxiao and Wu, Jia and Shan, Zhenqiang},
+  title     = {Graph Neural Networks for Anomaly Detection: Systematic Review of Dynamic Temporal Approaches},
+  journal   = {Artificial Intelligence Review},
+  year      = {2026},
+  publisher = {Springer},
+  doi       = {10.1007/s10462-026-11532-7},
+  note      = {Systematic review of GNN-based anomaly detection methods}
+}
+
+% ---------------------------------------------------------------------------
+% Additional Methods Referenced in Experiments
+% ---------------------------------------------------------------------------
+
+@article{liu2008isolation,
+  author    = {Liu, Fei Tony and Ting, Kai Ming and Zhou, Zhi-Hua},
+  title     = {Isolation Forest},
+  booktitle = {Proceedings of the IEEE International Conference on Data Mining (ICDM)},
+  year      = {2008},
+  pages     = {413--422},
+  publisher = {IEEE},
+  doi       = {10.1109/ICDM.2008.17},
+  note      = {Isolation Forest for tabular anomaly detection}
+}
+
+@article{scholkopf2001ocsvm,
+  author    = {Sch{\"o}lkopf, Bernhard and Platt, John C. and Shawe-Taylor, John and Smola, Alex J. and Williamson, Robert C.},
+  title     = {Estimating the Support of a High-Dimensional Distribution},
+  journal   = {Neural Computation},
+  volume    = {13},
+  number    = {7},
+  pages     = {1443--1471},
+  year      = {2001},
+  doi       = {10.1162/089976601750264965},
+  note      = {One-Class SVM for novelty detection}
+}
+
+@article{delong1988comparing,
+  author    = {DeLong, Elizabeth R. and DeLong, David M. and Clarke-Pearson, Daniel L.},
+  title     = {Comparing the Areas Under Two or More Correlated Receiver Operating Characteristic Curves: A Nonparametric Approach},
+  journal   = {Biometrics},
+  volume    = {44},
+  number    = {3},
+  pages     = {837--845},
+  year      = {1988},
+  doi       = {10.2307/2531595},
+  note      = {DeLong test for comparing correlated AUC values}
+}
+
+% ---------------------------------------------------------------------------
+% MITRE ATT&CK
+% ---------------------------------------------------------------------------
+
+@misc{mitre2024attack,
+  author    = {{MITRE Corporation}},
+  title     = {{MITRE ATT\&CK} Framework},
+  year      = {2024},
+  url       = {https://attack.mitre.org/},
+  note      = {Adversary tactics, techniques, and common knowledge framework}
+}
+
+% ---------------------------------------------------------------------------
+% Database Forensics
+% ---------------------------------------------------------------------------
+
+@article{db_forensics2023,
+  author    = {Shin, Hyeonseop and Kim, Seyeon},
+  title     = {Where Do Databases and Digital Forensics Meet?},
+  journal   = {ACM SIGMOD Record},
+  year      = {2023},
+  publisher = {ACM},
+  doi       = {10.1145/3631504.3631508},
+  note      = {Survey of database forensics research landscape}
+}
+
+@article{db_forensics_model2022,
+  author    = {Shin, Hyeonseop and Kim, Seyeon},
+  title     = {A Unified Forensic Model for Database Forensics},
+  journal   = {Electronics},
+  volume    = {11},
+  number    = {9},
+  pages     = {1347},
+  year      = {2022},
+  publisher = {MDPI},
+  doi       = {10.3390/electronics11091347},
+  note      = {Unified forensic model for database investigation}
+}

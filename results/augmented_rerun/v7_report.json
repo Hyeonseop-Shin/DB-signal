@@ -1,0 +1,140 @@
+{
+  "experiment": "V7_ewma_baseline_augmented",
+  "verdict": "PASS",
+  "comparison": {
+    "original_trans_AUC_default": 0.642,
+    "original_trans_AUC_tuned": 0.966,
+    "augmented_trans_AUC_default": 0.6418269230769231,
+    "augmented_trans_AUC_tuned": 0.9663461538461539
+  },
+  "parameters": {
+    "bin_size": "60s",
+    "channels": [
+      "QUERY",
+      "CONNECT",
+      "AUTH_FAILURE",
+      "CONNECT_FAILED",
+      "SERVER_WARNING",
+      "QUIT"
+    ],
+    "lambda_values_tested": [
+      0.05,
+      0.1,
+      0.2,
+      0.3,
+      0.5
+    ],
+    "warmup_bins": 60,
+    "transition_window": 60,
+    "tuned_lambda": 0.01,
+    "tuned_warmup": 180
+  },
+  "data_stats": {
+    "total_bins": 2096,
+    "normal_bins": 340,
+    "attack_bins": 936,
+    "normal_hours": 5.67
+  },
+  "best_lambda": 0.5,
+  "aggregate_channel": {
+    "auc_static": 0.6270801097848511,
+    "auc_ewma": 0.7462671308576481,
+    "auc_static_transition": 1.0,
+    "auc_ewma_transition": 0.6418269230769231,
+    "fp_rate_normal_static": 0.011764705882352941,
+    "fp_rate_normal_ewma": 0.0058823529411764705
+  },
+  "default_vs_tuned": {
+    "default_lambda": 0.5,
+    "default_auc_ewma": 0.7462671308576481,
+    "default_trans_auc": 0.6418269230769231,
+    "tuned_lambda": 0.01,
+    "tuned_warmup": 180,
+    "tuned_auc_ewma": 0.551944260241674,
+    "tuned_trans_auc": 0.9663461538461539
+  },
+  "lambda_sweep": [
+    {
+      "lambda": 0.05,
+      "auc_static": 0.6270801097848511,
+      "auc_ewma": 0.6206850501031536,
+      "auc_static_transition": 1.0,
+      "auc_ewma_transition": 0.20913461538461536,
+      "fp_rate_normal_static": 0.011764705882352941,
+      "fp_rate_normal_ewma": 0.023529411764705882
+    },
+    {
+      "lambda": 0.1,
+      "auc_static": 0.6270801097848511,
+      "auc_ewma": 0.6759587754199824,
+      "auc_static_transition": 1.0,
+      "auc_ewma_transition": 0.18990384615384615,
+      "fp_rate_normal_static": 0.011764705882352941,
+      "fp_rate_normal_ewma": 0.023529411764705882
+    },
+    {
+      "lambda": 0.2,
+      "auc_static": 0.6270801097848511,
+      "auc_ewma": 0.72465830386089,
+      "auc_static_transition": 1.0,
+      "auc_ewma_transition": 0.34375,
+      "fp_rate_normal_static": 0.011764705882352941,
+      "fp_rate_normal_ewma": 0.014705882352941176
+    },
+    {
+      "lambda": 0.3,
+      "auc_static": 0.6270801097848511,
+      "auc_ewma": 0.7391476937813144,
+      "auc_static_transition": 1.0,
+      "auc_ewma_transition": 0.4591346153846154,
+      "fp_rate_normal_static": 0.011764705882352941,
+      "fp_rate_normal_ewma": 0.0058823529411764705
+    },
+    {
+      "lambda": 0.5,
+      "auc_static": 0.6270801097848511,
+      "auc_ewma": 0.7462671308576481,
+      "auc_static_transition": 1.0,
+      "auc_ewma_transition": 0.6418269230769231,
+      "fp_rate_normal_static": 0.011764705882352941,
+      "fp_rate_normal_ewma": 0.0058823529411764705
+    }
+  ],
+  "per_channel_best_lambda": {
+    "QUERY": {
+      "auc_static": 0.6981658009136458,
+      "auc_ewma": 0.7367447686413203,
+      "fp_rate_normal_ewma": 0.0058823529411764705
+    },
+    "CONNECT": {
+      "auc_static": 0.6759758141762452,
+      "auc_ewma": 0.7700513925729443,
+      "fp_rate_normal_ewma": 0.0029411764705882353
+    },
+    "AUTH_FAILURE": {
+      "auc_static": 0.5702047413793103,
+      "auc_ewma": 0.7371965259357501,
+      "fp_rate_normal_ewma": 0.0
+    },
+    "CONNECT_FAILED": {
+      "auc_static": 0.568617374005305,
+      "auc_ewma": 0.7466788240495137,
+      "fp_rate_normal_ewma": 0.0
+    },
+    "SERVER_WARNING": {
+      "auc_static": 0.599506797082228,
+      "auc_ewma": 0.6088380489242557,
+      "fp_rate_normal_ewma": 0.0
+    },
+    "QUIT": {
+      "auc_static": 0.5815078838785734,
+      "auc_ewma": 0.6946866710875331,
+      "fp_rate_normal_ewma": 0.0029411764705882353
+    }
+  },
+  "verdict_criteria": {
+    "fp_criterion_met": true,
+    "transition_auc_criterion_met": true,
+    "description": "PASS if EWMA FP rate <= static FP rate in normal period AND EWMA transition AUC >= 0.60"
+  }
+}

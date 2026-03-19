@@ -1,0 +1,148 @@
+{
+  "experiment": "V5_tuning",
+  "description": "Sweep KNN + spectral feature parameters for macro-F1",
+  "sweeps": {
+    "window_size": [
+      {
+        "param_name": "window_size",
+        "param_value": 8,
+        "macro_f1": 0.3258812052893995,
+        "elapsed_sec": 0.2
+      },
+      {
+        "param_name": "window_size",
+        "param_value": 16,
+        "macro_f1": 0.7820203256555766,
+        "elapsed_sec": 0.1
+      },
+      {
+        "param_name": "window_size",
+        "param_value": 32,
+        "macro_f1": 0.868371758085696,
+        "elapsed_sec": 0.11
+      },
+      {
+        "param_name": "window_size",
+        "param_value": 64,
+        "macro_f1": 0.7365591397849462,
+        "elapsed_sec": 0.12
+      }
+    ],
+    "wavelet": [
+      {
+        "param_name": "wavelet",
+        "param_value": "haar",
+        "macro_f1": 0.8944541231126597,
+        "elapsed_sec": 0.13
+      },
+      {
+        "param_name": "wavelet",
+        "param_value": "db2",
+        "macro_f1": 0.8894920868605078,
+        "elapsed_sec": 0.13
+      },
+      {
+        "param_name": "wavelet",
+        "param_value": "db4",
+        "macro_f1": 0.8894920868605078,
+        "elapsed_sec": 0.14
+      },
+      {
+        "param_name": "wavelet",
+        "param_value": "db8",
+        "macro_f1": 0.8894920868605078,
+        "elapsed_sec": 0.17
+      }
+    ],
+    "knn_k": [
+      {
+        "param_name": "knn_k",
+        "param_value": 1,
+        "macro_f1": 0.9221565566458519,
+        "elapsed_sec": 0.1
+      },
+      {
+        "param_name": "knn_k",
+        "param_value": 3,
+        "macro_f1": 0.8487147747417323,
+        "elapsed_sec": 0.15
+      },
+      {
+        "param_name": "knn_k",
+        "param_value": 5,
+        "macro_f1": 0.8894920868605078,
+        "elapsed_sec": 0.2
+      },
+      {
+        "param_name": "knn_k",
+        "param_value": 7,
+        "macro_f1": 0.8438931757897276,
+        "elapsed_sec": 0.12
+      },
+      {
+        "param_name": "knn_k",
+        "param_value": 11,
+        "macro_f1": 0.8030885780885781,
+        "elapsed_sec": 0.12
+      }
+    ],
+    "feature_set": [
+      {
+        "param_name": "feature_set",
+        "param_value": "dwt_only",
+        "macro_f1": 0.7054084564860427,
+        "elapsed_sec": 0.06
+      },
+      {
+        "param_name": "feature_set",
+        "param_value": "fft_only",
+        "macro_f1": 0.8894920868605078,
+        "elapsed_sec": 0.06
+      },
+      {
+        "param_name": "feature_set",
+        "param_value": "dwt+fft",
+        "macro_f1": 0.8894920868605078,
+        "elapsed_sec": 0.11
+      },
+      {
+        "param_name": "feature_set",
+        "param_value": "dwt+fft+stats",
+        "macro_f1": 0.9002742946708464,
+        "elapsed_sec": 0.17
+      }
+    ],
+    "n_fft_bins": [
+      {
+        "param_name": "n_fft_bins",
+        "param_value": 5,
+        "macro_f1": 0.9253189413849594,
+        "elapsed_sec": 0.08
+      },
+      {
+        "param_name": "n_fft_bins",
+        "param_value": 10,
+        "macro_f1": 0.917840935872667,
+        "elapsed_sec": 0.08
+      },
+      {
+        "param_name": "n_fft_bins",
+        "param_value": 20,
+        "macro_f1": 0.8894920868605078,
+        "elapsed_sec": 0.11
+      },
+      {
+        "param_name": "n_fft_bins",
+        "param_value": 30,
+        "macro_f1": 0.9144345238095237,
+        "elapsed_sec": 0.14
+      }
+    ]
+  },
+  "best_config": {
+    "params": {
+      "n_fft_bins": 5
+    },
+    "macro_f1": 0.9253189413849594
+  }
+}

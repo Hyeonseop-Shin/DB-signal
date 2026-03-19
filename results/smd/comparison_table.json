@@ -1,0 +1,37 @@
+{
+  "PCA+SPE": {
+    "auc": 0.832,
+    "pa_f1": 0.9165,
+    "raw_f1": 0.4835
+  },
+  "Signal(DWT+SE)": {
+    "auc": 0.8996,
+    "pa_f1": 0.6415,
+    "raw_f1": 0.4923
+  },
+  "TransferEntropy": {
+    "auc": 0.5515,
+    "pa_f1": 0.279,
+    "raw_f1": 0.1316
+  },
+  "Ensemble(max)": {
+    "auc": 0.7441,
+    "pa_f1": 0.7095,
+    "raw_f1": 0.3523
+  },
+  "Ensemble(weighted)": {
+    "auc": 0.7415,
+    "pa_f1": 0.7893,
+    "raw_f1": 0.419
+  },
+  "IsolationForest": {
+    "auc": 0.7726,
+    "pa_f1": 0.8578,
+    "raw_f1": 0.3053
+  },
+  "OneClassSVM": {
+    "auc": 0.7741,
+    "pa_f1": 0.7522,
+    "raw_f1": 0.3746
+  }
+}

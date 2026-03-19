@@ -1,0 +1,74 @@
+{
+  "experiment": "Deep Learning Baselines for Per-Event Detection Ceiling",
+  "timestamp": "2026-03-19T03:33:07",
+  "elapsed_sec": 480.1,
+  "device": "cuda:0",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "data_summary": {
+    "train_normal": 80000,
+    "val_normal": 20000,
+    "test_total": 1919768,
+    "test_normal": 807214,
+    "test_anomaly": 1112554,
+    "feature_dim": 46
+  },
+  "hyperparameters": {
+    "epochs_max": 100,
+    "batch_size": 4096,
+    "learning_rate": 0.001,
+    "early_stop_patience": 10,
+    "val_fraction": 0.2,
+    "seed": 42
+  },
+  "results": {
+    "Deep SVDD": {
+      "auc_roc": 0.7631775320454866,
+      "pr_auc": 0.8551933372923967,
+      "best_f1": 0.8041196325222439,
+      "precision": 0.8884977636262206,
+      "recall": 0.7343778369409485,
+      "tpr_at_fpr1pct": 0.4285841406349714,
+      "threshold": 9.37045912796748e-05,
+      "auc_ci_95": [
+        0.760129073115,
+        0.7649224975362501
+      ],
+      "train_time_sec": 48.7
+    },
+    "VAE": {
+      "auc_roc": 0.810200918809777,
+      "pr_auc": 0.8175875104511479,
+      "best_f1": 0.8053653098466028,
+      "precision": 0.7374958709432484,
+      "recall": 0.8869924516023492,
+      "tpr_at_fpr1pct": 0.013888764051003368,
+      "threshold": 3.315142256259919,
+      "auc_ci_95": [
+        0.80852254214125,
+        0.8122431491325002
+      ],
+      "train_time_sec": 54.2
+    },
+    "Transformer AE": {
+      "auc_roc": 0.8180319708295589,
+      "pr_auc": 0.7668767158681666,
+      "best_f1": 0.8625217458302751,
+      "precision": 0.785766744788819,
+      "recall": 0.9558951745263601,
+      "tpr_at_fpr1pct": 0.03229596046573919,
+      "threshold": 0.004495749350171538,
+      "auc_ci_95": [
+        0.8156665444987499,
+        0.8199260950124999
+      ],
+      "train_time_sec": 90.3
+    }
+  },
+  "ceiling_analysis": {
+    "pca_spe_auc": 0.926,
+    "best_dl_model": "Transformer AE",
+    "best_dl_auc": 0.8180319708295589,
+    "ceiling_broken": false,
+    "verdict": "Ceiling confirmed: all 3 DL models achieve AUC <= 0.926 (best: Transformer AE at 0.8180)"
+  }
+}

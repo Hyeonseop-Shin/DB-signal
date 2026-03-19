@@ -1,0 +1,72 @@
+{
+  "experiment": "autoencoder_all",
+  "elapsed_seconds": 58.78093767166138,
+  "fae": {
+    "auc": 0.8374661066,
+    "pr_auc": 0.7705598105133437,
+    "best_f1": 0.7997866476526343,
+    "best_threshold": 0.036775797605514526,
+    "tpr_at_fpr_1pct": 0.0193,
+    "tpr_at_fpr_5pct": 0.0495,
+    "per_attack": {
+      "Normal": {
+        "total": 50000,
+        "detected": 17506,
+        "rate": 0.35012
+      },
+      "T1190": {
+        "total": 2882,
+        "detected": 2536,
+        "rate": 0.8799444829979182
+      },
+      "T1110": {
+        "total": 43551,
+        "detected": 39271,
+        "rate": 0.9017244150536153
+      },
+      "T1078": {
+        "total": 6,
+        "detected": 6,
+        "rate": 1.0
+      },
+      "T1059.004": {
+        "total": 1,
+        "detected": 1,
+        "rate": 1.0
+      },
+      "T1098": {
+        "total": 1,
+        "detected": 1,
+        "rate": 1.0
+      },
+      "T1213": {
+        "total": 3553,
+        "detected": 3162,
+        "rate": 0.8899521531100478
+      },
+      "T1029": {
+        "total": 4,
+        "detected": 4,
+        "rate": 1.0
+      },
+      "T1041": {
+        "total": 2,
+        "detected": 2,
+        "rate": 1.0
+      }
+    }
+  },
+  "lstm_ae": {
+    "auc": 0.7698773597905471,
+    "pr_auc": 0.8827744566711193,
+    "best_f1": 0.8795811517827293,
+    "best_threshold": 0.0012646125396713614,
+    "tpr_at_fpr_1pct": 0.327683615819209,
+    "tpr_at_fpr_5pct": 0.327683615819209,
+    "auc_cusum": 0.8653713655780625
+  },
+  "baselines": {
+    "PCA+SPE (k=30)": 0.926,
+    "PCA+SPE PR-AUC": 0.878
+  }
+}

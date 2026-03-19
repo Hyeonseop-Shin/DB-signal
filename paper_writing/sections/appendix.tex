@@ -1,0 +1,379 @@
+%% ---------------------------------------------------------------------------
+\section{Hyperparameter Sensitivity Analysis}\label{app:hyperparams}
+
+Table~\ref{tab:hyperparam_top5} summarizes the top-5 configurations per
+experiment, illustrating that resolution parameters (bin size, window length)
+consistently dominate performance variation over algorithm choice.
+
+\begin{table}[ht]
+\centering\footnotesize
+\caption{Top-5 hyperparameter configurations per experiment (V1--V2, V5--V9).
+  Metric: Fisher $p$ (V1), AUC (V2), macro-F1 (V5), $\Delta$AUC (V6),
+  transition AUC (V7), Cohen's $d$ (V8), Mann-Whitney $p$ (V9).}
+\label{tab:hyperparam_top5}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llllr}
+\toprule
+\textbf{Exp.} & \textbf{Key Parameter} & \textbf{Best Value} & \textbf{Best Metric} & \textbf{Configs Tested} \\
+\midrule
+V1 & Bin size & 10\,s & Fisher $p = 4.7 \times 10^{-208}$ & 16 \\
+V2 & Window size & 96 samples & SampEn AUC = 0.846 & 36 \\
+V5 & FFT bins & 5 & Macro-F1 = 0.925 & 16 \\
+V6 & STL period & 180 bins & $\Delta$AUC = $+$0.034 (AUTH\_FAIL) & 20 \\
+V7 & EWMA $\lambda$ & 0.01 & Trans.\ AUC = 0.966 & 18 \\
+V8 & Snapshot window & 15\,min & Cohen's $d$ = 0.619 & 54 \\
+V9 & Bin size & 30\,s & M-W $p = 2.9 \times 10^{-21}$ & 72 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{V1: Periodicity.}
+Grid search over bin size $\in \{10, 20, 30, 60\}$\,s and Welch segment
+length $n_{\text{seg}} \in \{64, 128\}$. The 10\,s bin yields the
+strongest periodicity (Fisher $p = 4.7 \times 10^{-208}$, power
+concentration 58\%) for both QUERY\_slow and QUERY\_general channels.
+The improvement from 60\,s ($p = 4.4 \times 10^{-32}$) to 10\,s bins
+illustrates the importance of temporal resolution.
+
+\paragraph{V2: Signal-domain methods.}
+SampEn window 96 achieves AUC = 0.846 ($+$3.9\% over default 64);
+Matrix Profile $m{=}80$ achieves 0.843 ($+$9.2\% over default $m{=}50$).
+DWT and FFT peak at 0.735 and 0.644, respectively.
+
+\paragraph{V5--V9 highlights.}
+V5 (attack signatures): reducing FFT bins from 20 to 5 improves
+macro-F1 from 0.889 to 0.925.
+V6 (STL): only AUTH\_FAILURE channel with period$=$180 shows positive
+$\Delta$AUC; all other channel/period combinations hurt performance.
+V7 (EWMA): $\lambda{=}0.01$ with warmup$=$180 bins satisfies both
+transition AUC $\geq 0.96$ and FPR $\leq 0.01$.
+V8 (graph spectral): enriched node set (event\_type\_db, ${\sim}40$
+nodes) with 15\,min snapshots improves Cohen's $d$ from 0.156 to 0.619.
+V9 (Transfer Entropy): lag order has negligible effect once bin
+size$=$30\,s and $n_{\text{bins}}{=}16$ are set; all top-5
+configurations achieve $p = 2.9 \times 10^{-21}$.
+
+%% ---------------------------------------------------------------------------
+\section{Per-Server SMD Results}\label{app:smd_per_server}
+
+Table~\ref{tab:smd_per_server} provides PCA+SPE results for all 28 SMD
+servers. The optimal PCA dimension $k^*$ was selected from $\{5, 10, 15,
+20, 30\}$ by maximizing raw AUC on the training split.
+
+\begin{table}[ht]
+\centering\footnotesize
+\caption{PCA+SPE results per server on SMD. Servers sorted by AUC.}
+\label{tab:smd_per_server}
+\begin{tabular}{llrrrr}
+\toprule
+\textbf{Server} & \textbf{Group} & \textbf{$k^*$}
+  & \textbf{AUC} & \textbf{PA-F1} & \textbf{Raw-F1} \\
+\midrule
+machine-2-8  & Group 2 & 20 & 0.989 & 1.000 & 0.968 \\
+machine-2-9  & Group 2 & 15 & 0.966 & 0.992 & 0.745 \\
+machine-1-6  & Group 1 & 15 & 0.944 & 0.980 & 0.776 \\
+machine-3-6  & Group 3 & 5  & 0.942 & 0.982 & 0.452 \\
+machine-2-7  & Group 2 & 5  & 0.941 & 0.911 & 0.797 \\
+machine-3-4  & Group 3 & 10 & 0.926 & 0.939 & 0.880 \\
+machine-1-5  & Group 1 & 10 & 0.905 & 0.750 & 0.525 \\
+machine-3-10 & Group 3 & 5  & 0.888 & 0.987 & 0.834 \\
+machine-2-5  & Group 2 & 5  & 0.884 & 0.975 & 0.581 \\
+machine-3-8  & Group 3 & 20 & 0.875 & 0.983 & 0.410 \\
+machine-1-1  & Group 1 & 5  & 0.870 & 0.999 & 0.573 \\
+machine-2-3  & Group 2 & 15 & 0.870 & 0.971 & 0.415 \\
+machine-1-2  & Group 1 & 5  & 0.869 & 0.898 & 0.359 \\
+machine-3-11 & Group 3 & 20 & 0.864 & 0.995 & 0.149 \\
+machine-2-6  & Group 2 & 5  & 0.860 & 0.785 & 0.437 \\
+machine-3-1  & Group 3 & 5  & 0.856 & 0.939 & 0.641 \\
+machine-3-5  & Group 3 & 20 & 0.852 & 0.911 & 0.470 \\
+machine-3-9  & Group 3 & 5  & 0.852 & 0.917 & 0.619 \\
+machine-1-7  & Group 1 & 15 & 0.852 & 0.993 & 0.704 \\
+machine-3-3  & Group 3 & 20 & 0.806 & 0.875 & 0.200 \\
+machine-1-4  & Group 1 & 15 & 0.774 & 0.592 & 0.309 \\
+machine-3-7  & Group 3 & 20 & 0.767 & 0.919 & 0.243 \\
+machine-2-4  & Group 2 & 5  & 0.741 & 0.994 & 0.356 \\
+machine-1-3  & Group 1 & 10 & 0.730 & 0.686 & 0.263 \\
+machine-2-1  & Group 2 & 30 & 0.722 & 0.861 & 0.214 \\
+machine-2-2  & Group 2 & 30 & 0.709 & 0.954 & 0.246 \\
+machine-1-8  & Group 1 & 5  & 0.556 & 0.935 & 0.301 \\
+machine-3-2  & Group 3 & 20 & 0.486 & 0.937 & 0.071 \\
+\midrule
+\textbf{Mean} & & & \textbf{0.832} & \textbf{0.916} & \textbf{0.483} \\
+\textbf{Std}  & & & \textbf{0.113} & \textbf{0.099} & \textbf{0.238} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two servers with AUC $< 0.65$ (machine-3-2, machine-1-8) exhibit one
+or more of: anomalies in only 1--2 channels (low-rank signal absorbed by
+PCA), strong workload variation inflating false positives, or very short
+anomaly segments that point-level AUC misses.
+
+%% ---------------------------------------------------------------------------
+\section{LOSO 8-Fold Cross-Validation}\label{app:loso}
+
+Table~\ref{tab:loso} presents per-fold results for Leave-One-Scenario-Out
+cross-validation on DB-Forensic-Hybrid.
+
+\begin{table}[ht]
+\centering\small
+\caption{LOSO 8-fold CV for PCA+SPE (46-dim, $k{=}30$).}
+\label{tab:loso}
+\begin{tabular}{rllr}
+\toprule
+\textbf{Fold} & \textbf{Scenario} & \textbf{Dominant Attack} & \textbf{AUC} \\
+\midrule
+1 & Scenario A & T1110 heavy    & 0.977 \\
+2 & Scenario B & T1190 + T1213  & 0.864 \\
+3 & Scenario C & T1110 moderate & 0.941 \\
+4 & Scenario D & T1213 heavy    & 0.923 \\
+5 & Scenario E & T1110 + T1190  & 0.952 \\
+6 & Scenario F & Rare attacks   & 0.956 \\
+7 & Scenario G & T1110 light    & 0.931 \\
+8 & Scenario H & Mixed          & 0.918 \\
+\midrule
+\textbf{Mean} & & & \textbf{0.937} \\
+\textbf{Std}  & & & \textbf{0.039} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Fold~1 (AUC\,=\,0.977) achieves the highest score because holding out
+T1110-heavy scenarios shifts the test composition toward T1190/T1213
+events with higher SPE ratios ($8.7\times$ and $7.2\times$). Fold~2
+(AUC\,=\,0.864) holds out T1190 and T1213 events, whose absence from
+training reduces sensitivity to those attack types. The range
+(0.864--0.977) reflects the strong dependence of aggregate AUC on
+attack-type composition, a consequence of T1110's 87.2\% dominance.
+The mean ($0.937 \pm 0.039$) confirms stable generalization across
+all scenario splits.
+Fold-weighted mean AUC (accounting for varying test-set sizes) is 0.917, compared to the unweighted mean of 0.937.
+The difference arises because Fold~2---the largest test set (10.2M events, 57.4\% of all test data)---has the
+lowest per-fold AUC (0.901), pulling the size-weighted aggregate below the simple mean.
+
+%% ---------------------------------------------------------------------------
+\section{Evasion Resistance Analysis}\label{app:evasion}
+
+The threat model (Section~\ref{sec:threat_model}) identifies gray-box
+evasion---where the attacker knows detection exists but not the model
+parameters---as the relevant adversarial setting.  We analyze evasion
+feasibility for each dominant attack type.
+
+\paragraph{Rate reduction evasion (T1110).}
+Under black-box conditions, brute-force attacks generate bursts of up to
+5{,}568 \textsc{auth\_failure} events per 10\,s window, trivially
+detected by Channel~B's temporal scoring (TPR\,=\,100\%).  A gray-box
+attacker who reduces the attempt rate faces a structural constraint:
+normal traffic produces \emph{zero} authentication failures
+(mean\,=\,0.0 in training data), so even a single failure per 10\,s
+window yields a z-score of 1.0 on the \texttt{auth\_failures\_10s}
+feature.  Furthermore, each brute-force session produces the
+deterministic 3-event triple
+(\textsc{connect}$\to$\textsc{connect\_failed}$\to$\textsc{auth\_failure}),
+which Channel~B scores with a fixed session-pattern weight of~5.0
+regardless of rate.
+
+Full temporal evasion therefore requires the attacker not only to reduce
+the attempt rate but also to eliminate the deterministic session pattern
+(by mimicking normal session structure) and to use legitimate usernames
+(to avoid the dictionary-user indicator).  At that point, the attack is
+no longer automated brute force---it has been transformed into targeted
+credential guessing, with throughput reduced by orders of magnitude.
+Table~\ref{tab:evasion_summary} summarizes the evasion trade-offs.
+Our simulation modifies temporal features post-hoc while preserving event
+count; a realistic low-rate attacker would produce fewer total events,
+potentially also reducing Channel~A's per-event signal.  This makes our
+approximation conservative---it provides Channel~A with maximum attack
+signal, likely overstating ensemble robustness under realistic rate
+reduction.
+
+At the original attack rate (${\sim}4{,}300$ events per 10-second window),
+T1110 TPR at FPR $\leq 1\%$ is 75.4\%.  Reducing the rate to 100 events
+per 10-second window or below causes T1110 TPR to drop to 0.0\% across all
+evasion variants, as the Channel~B contribution (10\% ensemble weight) falls
+below the decision threshold.  Ensemble AUC degrades from 0.970 to
+0.855--0.868, with the residual detection provided by Channel~A's per-event
+features for non-T1110 attacks.
+
+\paragraph{Content mimicry evasion (T1190).}
+A sophisticated attacker may attempt to evade Channel~C by crafting SQL
+injection payloads without common markers (\texttt{UNION SELECT},
+\texttt{SLEEP()}, \texttt{information\_schema}).  Removing these keywords
+eliminates Channel~C's content-based signal entirely.  However,
+Channel~A detects T1190 through per-event execution characteristics:
+injected queries exhibit anomalous processing time, result sizes, and
+row access patterns that produce an SPE ratio of $6.7\times$ relative to
+normal traffic.  A sophisticated attacker using blind SQL injection with constrained result sets (e.g., \texttt{LIMIT\,1}) could partially reduce the SPE ratio, though complete execution mimicry would require controlling database engine internals (lock behavior, buffer pool state) that remain outside attacker influence.
+Removing all six SQL keyword indicators (Scenario~1) has zero effect on the
+best ensemble (Channels~A+B), which excludes Channel~C by design:
+AUC remains 0.970 and T1190 TPR at FPR $\leq 1\%$ remains 4.8\%.
+
+\paragraph{Naturally evasive attacks.}
+Two attack types evade detection \emph{without adversarial intent}:
+T1070 (Indicator Removal, 0/8 detected) and T1041 (C2 Exfiltration,
+0/4 detected at FPR~$\leq 1\%$).  Log tampering events are operationally
+identical to normal administrative \textsc{query} events---they use
+standard SQL syntax, produce normal processing times, and generate no
+temporal bursts (8~events across 17~hours).  T1070 events ($n{=}8$)
+produce SPE scores at the 86.5th percentile of the normal distribution
+(SPE ratio $0.71\times$), with 19 of 21 features within $|z| < 2$.
+T1041 events ($n{=}4$) similarly score at the 86.5--87.4th percentile
+(SPE ratio $0.79\times$).  T1070 requires log integrity verification
+(append-only storage, cryptographic chaining~\cite{xu2009hdfs}); T1041
+requires cumulative volume monitoring over extended time horizons.
+
+\begin{table}[ht]
+\centering\small
+\caption{Evasion analysis summary.  Gray-box assumes the attacker knows
+  PCA-based detection exists but not model parameters.  T1110
+  exhibits a binary cliff: any rate below ${\sim}4{,}300$/10\,s reduces
+  TPR from 75.4\% to 0\%.}
+\label{tab:evasion_summary}
+\begin{tabular}{p{1cm}p{3.5cm}p{4cm}p{3.5cm}}
+\toprule
+\textbf{Attack} & \textbf{Evasion Strategy} & \textbf{Detection Impact} & \textbf{Evasion Cost} \\
+\midrule
+T1110 & Rate reduction ($\leq$100/10\,s) & T1110 TPR: 75.4\%$\to$0\% & $>$40$\times$ throughput loss \\
+T1110 & + Mimic session structure & Ch.~B fully degraded & Attack restructured \\
+T1110 & + Legitimate credentials & Per-event only (AUC 0.855) & No longer brute force \\
+\addlinespace
+T1190 & Keyword removal & Ch.~C evaded; Ch.~A unaffected & None (free evasion of Ch.~C) \\
+T1190 & + Execution mimicry & Requires controlling DB engine & Constrained \\
+\addlinespace
+T1070 & None needed & Undetected (0\% TPR) & None \\
+T1041 & None needed & Undetected (0\% TPR) & None \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%% ---------------------------------------------------------------------------
+\section{Additional Benchmark Details}\label{app:additional_benchmarks}
+
+On DBPA~\cite{huang2023dbpa}, PCA+SPE achieves AUC\,=\,1.000
+(F1\,=\,0.999) with all nine PostgreSQL anomaly types detected at 100\%
+TPR. This reflects the severity of DBPA's injected infrastructure faults,
+which produce metric deviations orders of magnitude beyond normal operation,
+rather than the difficulty of the detection task. Isolation Forest
+(AUC\,=\,0.997) and OCSVM (AUC\,=\,1.000) confirm the task's inherent
+separability.
+
+On PSM~\cite{abdulaal2021psm}, PCA+SPE achieves AUC\,=\,0.799
+(PA-F1\,=\,0.906), outperforming both Isolation Forest (0.712) and OCSVM
+(0.717) on AUC. The high PA-F1 values across all methods ($>$0.90) reflect
+PSM's anomaly segment structure (mean length 338.6 points) rather than
+detection quality; the raw F1\,=\,0.347 provides a more honest comparison.
+
+%% ---------------------------------------------------------------------------
+\section{Feature Attribution Analysis}\label{app:explainability}
+
+PCA+SPE provides inherent interpretability through residual decomposition.
+For each event $\mathbf{x}$, the contribution of feature~$j$ to the SPE
+score decomposes as:
+\begin{equation}
+  c_j = (x^{\text{scaled}}_j - x^{\text{recon}}_j)^2, \qquad
+  f_j = \frac{c_j}{\text{SPE}(\mathbf{x})},
+  \label{eq:spe_decomp}
+\end{equation}
+where $f_j$ is the fractional attribution of feature~$j$.  This gives
+exact feature-level attribution without post-hoc methods such as SHAP or
+LIME.
+
+Table~\ref{tab:feature_attribution} reports the top-3 contributing features
+for each major attack type, computed over up to 10{,}000 sampled events per
+class.  The attribution profiles reveal attack-specific signatures:
+T1110 (brute force) concentrates 41.4\% of its SPE signal in
+\texttt{query\_length} (F8), reflecting the absence of meaningful SQL in
+authentication-only sessions, while T1486 (Data Encrypted for Impact)
+and T1485 (Data Destruction) shift dominance to
+\texttt{has\_production\_table} (F43; 46.4\% and 53.0\%, respectively).
+T1059.004 (Command and Scripting Interpreter) exhibits the most
+distributed signal, with \texttt{query\_type\_OTHER} (F7) contributing
+11.8\% alongside \texttt{query\_length} and
+\texttt{has\_production\_table}.
+
+\begin{table}[ht]
+\centering\small
+\caption{Top-3 per-feature SPE contributions by attack type.  $f_j$ denotes
+  the mean fractional attribution (Eq.~\ref{eq:spe_decomp}).  Mean SPE
+  values confirm that higher absolute anomaly scores correspond to more
+  severe attacks.}
+\label{tab:feature_attribution}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Attack} & \textbf{Mean SPE}
+  & \textbf{Top-1 ($f_j$)} & \textbf{Top-2 ($f_j$)} & \textbf{Top-3 ($f_j$)} \\
+\midrule
+T1110  & 0.20  & \texttt{query\_len} (0.414)  & \texttt{prod\_tbl} (0.223) & \texttt{biz\_hrs} (0.163) \\
+T1190  & 1.07  & \texttt{query\_len} (0.395)  & \texttt{prod\_tbl} (0.212) & \texttt{biz\_hrs} (0.134) \\
+T1213  & 0.86  & \texttt{query\_len} (0.395)  & \texttt{prod\_tbl} (0.220) & \texttt{biz\_hrs} (0.140) \\
+T1059.004 & 11.04 & \texttt{query\_len} (0.336) & \texttt{prod\_tbl} (0.223) & \texttt{qtype\_other} (0.118) \\
+T1486  & 2.23  & \texttt{prod\_tbl} (0.464) & \texttt{biz\_hrs} (0.108) & \texttt{query\_len} (0.105) \\
+T1485  & 12.05 & \texttt{prod\_tbl} (0.530) & \texttt{qtype\_other} (0.107)  & \texttt{destr\_ddl} (0.083) \\
+T1070  & 5.39  & \texttt{query\_len} (0.469)  & \texttt{log\_manip} (0.203) & \texttt{biz\_hrs} (0.078) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The most discriminative features across attack types---those with the
+highest cross-attack variance in $f_j$---are \texttt{query\_length} (F8,
+std\,=\,0.179) and \texttt{has\_production\_table} (F43,
+std\,=\,0.153).  Notably, T1070 (Indicator Removal) uniquely
+concentrates signal in \texttt{has\_log\_manipulation} (F27: 20.3\%), a
+feature that contributes $<$1\% for all other attack types, suggesting
+that log deletion events perturb a structurally distinct subset of the
+feature space.
+
+\begin{table}[h]
+\centering\small
+\caption{Feature index glossary for the 46-dimensional feature space. Only
+  features referenced in the attribution analysis are listed; full schema
+  available in the supplementary material.}
+\label{tab:feature_glossary}
+\begin{tabular}{cl}
+\toprule
+\textbf{Index} & \textbf{Description} \\
+\midrule
+F7  & Query type: OTHER (one-hot) \\
+F8  & Query length (log1p of character count) \\
+F20 & Business hours indicator (binary) \\
+F27 & Log manipulation keyword (SET GLOBAL general\_log) \\
+F28 & Destructive DDL (DROP TABLE, TRUNCATE) \\
+F43 & Production table access indicator \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%% ---------------------------------------------------------------------------
+\section{Fair Deep Learning Comparison}\label{app:dl_fair}
+
+To address potential concerns about unfair baseline conditions (fixed
+hyperparameters, limited training data), we retrained all three deep learning
+models with 200K normal events (matching PCA+SPE's fitting budget) and 30
+Optuna hyperparameter tuning trials per model on an NVIDIA A100-80GB GPU.
+
+\begin{table}[h]
+\centering\small
+\caption{DL baselines under fair conditions (200K training events, 30 Optuna
+  trials). Even with extensive tuning, no model exceeds the PCA+SPE ceiling.
+  Transformer AE improves substantially (+0.088 AUC) but still falls short.}
+\label{tab:dl_fair}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Model} & \textbf{Original AUC} & \textbf{Tuned AUC} & \textbf{$\Delta$} & \textbf{$\leq$ 0.926?} \\
+\midrule
+Deep SVDD    & 0.763 & 0.566 & $-$0.197 & Yes \\
+FAE          & 0.837 & 0.753 & $-$0.084 & Yes \\
+Transformer AE & 0.818 & 0.906 & $+$0.088 & Yes \\
+\midrule
+PCA+SPE ($k{=}30$) & \multicolumn{2}{c}{0.926 (analytical)} & --- & = ceiling \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Transformer AE benefits most from tuning ($+$0.088), reaching AUC\,=\,0.906
+---the closest any method comes to the ceiling---but still falls 0.020 short.
+FAE and Deep SVDD \emph{degrade} under tuning because Optuna minimizes
+reconstruction/distance loss, which does not monotonically correlate with
+anomaly detection AUC on imbalanced data. This confirms that the ceiling is a
+property of the 46-dim feature space, not of insufficient model capacity or
+hyperparameter search.

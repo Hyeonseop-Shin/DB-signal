@@ -1,0 +1,208 @@
+\section{Experimental Setup}\label{sec:experimental_setup}
+
+%% ---------------------------------------------------------------------------
+\subsection{DB-Forensic-Hybrid Dataset}\label{ssec:dbfh}
+
+Our primary evaluation uses the DB-Forensic-Hybrid dataset, a large-scale
+database transaction log with attacks mapped to MITRE
+ATT\&CK~\citep{mitre2024attack}. Table~\ref{tab:dataset} summarizes the
+dataset statistics.
+
+\begin{table}[t]
+  \centering\small
+  \caption{DB-Forensic-Hybrid dataset: 4~databases, 229~users, 10~event types,
+    14~MITRE ATT\&CK techniques across 8~attack scenarios. All traffic
+    originates from 127.0.0.1, eliminating IP-based detection as a confound.}
+  \label{tab:dataset}
+  \begin{tabular}{lrrr}
+    \toprule
+    \textbf{Split} & \textbf{Events} & \textbf{Duration} & \textbf{Attack \%} \\
+    \midrule
+    Normal-only (baseline training)  & 516{,}106   & 17.0\,h & 0.0\% \\
+    Labeled -- Train        & 14{,}497{,}692 & 34.9\,h & 7.7\% \\
+    Labeled -- Test         & 1{,}919{,}768 & ---     & 58.0\% \\
+    \midrule
+    \multicolumn{4}{l}{\textit{Test split composition:}} \\
+    \quad Normal events & 807{,}214 & & 42.0\% \\
+    \quad Attack events & 1{,}112{,}554 & & 58.0\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Event structure.}
+Each event is a tuple $(t_i, \textit{type}_i, \textit{user}_i,
+\textit{thread}_i, \textit{query}_i, \mathbf{x}_i)$ comprising a Unix
+timestamp, one of 10 event types
+(\textsc{connect}, \textsc{connect\_failed}, \textsc{auth\_failure},
+\textsc{query\_general}, \textsc{query\_slow}, \textsc{query\_error},
+\textsc{server\_warning}, \textsc{quit}, \textsc{init\_db},
+\textsc{table\_access}), user and session identifiers, the raw query string,
+and a pre-extracted 46-dimensional feature vector~$\mathbf{x}_i$.
+The feature vector encodes query timing, row counts, byte volumes, and
+protocol metadata. Features are available as memory-mappable \texttt{.npy}
+arrays (\texttt{data/features\_v3/*.npy}) to enable efficient processing of
+the 14.5M-event training split.
+
+\paragraph{Attack distribution.}
+The test split contains 1{,}112{,}554 attack events across 14~MITRE ATT\&CK
+techniques. T1110 (Brute Force) dominates with 87.2\% of attack events
+(970{,}465), followed by T1213 (Data Staged, 7.2\%) and T1190 (SQL Injection,
+5.6\%). The remaining 12~techniques collectively contribute 387~events (0.03\%).
+This skewed distribution has important implications for aggregate AUC computation
+(T1110 performance dominates); the full per-technique breakdown is in
+Table~\ref{tab:attack_dist} (Appendix~\ref{app:attack_dist}).
+
+\paragraph{Dataset constraints.}
+Three constraints are notable and discussed in \S\ref{ssec:limitations}.
+First, the observation window (17\,h normal, 35\,h labeled) is insufficient
+for weekly or seasonal periodicity analysis; STL decomposition~\citep{cleveland1990stl}
+requires several weeks minimum and is ineffective here (V6 experiment,
+AUC$_{\text{STL}} < $ AUC$_{\text{raw}}$ for all channel/period combinations).
+Second, all traffic originates from 127.0.0.1, eliminating IP-based
+detection. Third, the heavy T1110 skew means aggregate AUC is dominated
+by T1110 performance.
+
+%% ---------------------------------------------------------------------------
+\subsection{SMD Benchmark}\label{ssec:smd}
+
+For cross-domain validation, we evaluate on the Server Machine
+Dataset~\citep{su2019omnianomaly}: 28~servers (machine-1-1 through
+machine-3-11) with 38-dimensional metrics (CPU utilization, memory, disk I/O,
+network throughput) over approximately 5 weeks. Each server has a training
+split (${\sim}28$K timesteps) and a labeled test split of equal length with
+binary point-level anomaly labels. We apply PCA+SPE independently per server
+with optimal $k$ selected by grid search ($k \in \{5, 10, 15\}$) on the
+training split, and report Point-Adjust F1 (PA-F1)~\citep{su2019omnianomaly}
+and raw AUC averaged over all 28~servers.
+
+PA-F1 treats a contiguous anomalous segment as correctly detected if any
+point within it is flagged, which is more lenient than raw F1. We report
+both metrics; our PCA+SPE achieves raw F1\,=\,0.484 and PA-F1\,=\,0.916.
+The gap between raw and PA-F1 reflects conservative per-point thresholding
+and is consistent with other published methods on SMD.
+
+%% ---------------------------------------------------------------------------
+\subsection{Evaluation Protocol}\label{ssec:metrics}
+
+\paragraph{Primary metrics.}
+We use AUC-ROC as the primary metric for DB-Forensic-Hybrid because it is
+threshold-independent and handles class imbalance robustly. PR-AUC (area
+under the precision-recall curve) is reported as a complementary metric
+sensitive to false positives. Max-F1 (F1 at the optimal threshold) and
+TPR at 1\% FPR are reported for operational context.
+
+\paragraph{Statistical significance.}
+All comparisons are validated by:
+\begin{itemize}
+  \item \textit{Bootstrap 95\% CI}: 1{,}000 iterations with stratified
+    50K-event subsampling, providing AUC confidence intervals.
+  \item \textit{DeLong test}~\citep{delong1988comparing}: 2{,}000 bootstrap
+    iterations for pairwise AUC comparison, with $p$-values reported.
+  \item \textit{Non-overlapping CI criterion}: two configurations are
+    considered significantly different when bootstrap 95\% CIs do not overlap.
+\end{itemize}
+
+All four unsupervised/knowledge separation configurations (\S\ref{ssec:separation})
+are evaluated on the same 1{,}919{,}768-event test split with the same
+normal-only training data (2M events), ensuring fair pairwise comparison.
+
+%% ---------------------------------------------------------------------------
+\subsection{Baselines}\label{ssec:baselines}
+
+All methods are trained exclusively on normal data following the unsupervised
+anomaly detection protocol.
+
+\paragraph{Traditional unsupervised methods.}
+\begin{itemize}
+  \item \textit{Isolation Forest}~\citep{liu2008isolation}: 100 trees, 256
+    subsampling size, trained on 200K normal events.
+  \item \textit{One-Class SVM}~\citep{scholkopf2001ocsvm}: RBF kernel, $\nu{=}0.01$,
+    trained on 50K normal events (memory constraints).
+\end{itemize}
+
+\paragraph{Deep learning baselines.}
+\begin{itemize}
+  \item \textit{DeepLog}~\citep{du2017deeplog}: LSTM predicting the next event
+    type in the log sequence, window size 10, trained on normal event-type
+    sequences.
+  \item \textit{Feedforward Autoencoder (FAE)}: architecture
+    $46\to32\to24\to16\to24\to32\to46$, 5{,}422 parameters, trained on 200K
+    normal events for 50 epochs with early stopping (patience 5).
+  \item \textit{LSTM-AE}~\citep{malhotra2016lstm}: BiLSTM encoder (hidden 32,
+    bidirectional) with repeat-vector decoder, trained on 206 normal time
+    series windows (32 timesteps $\times$ 6 event channels), CUSUM
+    post-processing.
+\end{itemize}
+
+\paragraph{Proposed method variants.}
+\begin{itemize}
+  \item \textit{PCA+SPE ($k{=}30$, 46-dim)}: baseline per-event scoring.
+  \item \textit{Pure Unsupervised (16-dim)}: Channel~A with Tier~1 features only,
+    no domain knowledge.
+  \item \textit{Weak Knowledge (21-dim)}: adds SQL markers and session
+    pattern (Tier~2).
+  \item \textit{Knowledge-Only (7-dim)}: Tier~2+3 features without
+    Tier~1 statistical features.
+  \item \textit{Full Breakthrough / Knowledge-Augmented (23-dim)}: all three
+    feature tiers combined.
+  \item \textit{Multi-modal Ensemble (A+B)}: weighted fusion
+    $\alpha{=}0.9$, AUC\,=\,0.970.
+\end{itemize}
+
+\paragraph{SMD baselines.}
+For SMD, we compare against published results for
+OmniAnomaly~\citep{su2019omnianomaly} (PA-F1\,=\,0.850),
+USAD~\citep{audibert2020usad} (PA-F1\,=\,0.880),
+Anomaly Transformer~\citep{xu2022anomaly} (PA-F1\,=\,0.920), and
+TranAD~\citep{tuli2022tranad} (PA-F1\,=\,0.900).
+
+%% ---------------------------------------------------------------------------
+\subsection{Hyperparameter Tuning}\label{ssec:hyperparams}
+
+A systematic hyperparameter sweep was conducted across all 9~experiments
+(V1--V9), totaling 913+ parameter combinations. Table~\ref{tab:hparam_summary}
+summarizes the key findings.
+
+\begin{table}[t]
+  \centering\small
+  \caption{Hyperparameter tuning summary across V1--V9 experiments.
+    ``Default'' is the out-of-box configuration; ``Tuned'' is the best
+    across the sweep. V6 and V8 changed verdict from FAIL to PASS with tuning.}
+  \label{tab:hparam_summary}
+  \begin{tabular}{llrrl}
+    \toprule
+    \textbf{Exp.} & \textbf{Metric} & \textbf{Default} & \textbf{Tuned Best} & \textbf{Key Change} \\
+    \midrule
+    V1 & Fisher $p$ & $4.4{\times}10^{-32}$ & $4.7{\times}10^{-208}$ & bin=10s \\
+    V2 & AUC        & 0.814 & 0.846 & window=96, SampEn \\
+    V3 & AUC        & 0.936 & 0.937 & $k{=}35$, Track~B \\
+    V4 & AUC        & 0.847 & 0.847 & robust (CUSUM) \\
+    V5 & macro-F1   & 0.889 & 0.925 & $n_{\text{fft\_bins}}{=}5$ \\
+    V6 & AUC$_\Delta$ & $-0.111$ & $+0.034$ & period=180, AUTH\_FAILURE \\
+    V7 & trans.\ AUC & 0.642 & 0.966 & $\lambda{=}0.01$, warmup=180 \\
+    V8 & Cohen's $d$ & 0.16 & 0.62 & snap=15\,min, event\_type\_db \\
+    V9 & M-W $p$ & $9.2{\times}10^{-5}$ & $2.9{\times}10^{-21}$ & $n_{\text{bins}}{=}16$, 30\,s \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Key sensitivity findings.}
+Temporal resolution (bin size, window length) is the single most influential
+parameter class: changing the bin from 60\,s to 10\,s improves the periodicity
+Fisher $p$-value by 176 orders of magnitude (V1), and 30\,s bins outperform
+60\,s for Transfer Entropy (V9). Algorithm selection accounts for less variance
+than resolution: DWT wavelet family (haar through db8) changes AUC by at most
+1\%, while window size changes AUC by up to 3.2\% (SampEn, V2).
+
+EWMA adaptation rate has a counter-intuitive effect: slow adaptation
+($\lambda{=}0.01$) dramatically outperforms fast adaptation ($\lambda{=}0.5$)
+for the transition-period AUC (0.966 vs.\ 0.642, V7). Fast adaptation causes
+the baseline to ``track'' attacks, neutralizing their signal. The correct
+operational setting for attack detection is a slow-adapting baseline that
+does not absorb attack-phase statistics.
+
+The graph spectral method (V8) requires a snapshot granularity of 15~minutes
+or finer and the enriched node set (event\_type\_db, ${\sim}40$ nodes) to
+achieve statistical significance ($p{=}0.025$, Cohen's $d{=}0.62$). With
+30-minute snapshots and simple event-type nodes ($p{=}0.86$, $d{=}0.16$),
+the method fails entirely.

@@ -1,0 +1,231 @@
+{
+  "experiment": "enhanced_pipeline",
+  "description": "Multi-resolution + Transfer Entropy fusion",
+  "elapsed_seconds": 57.95613121986389,
+  "baselines": {
+    "V2 SampEn (default)": 0.814,
+    "V2 SampEn (tuned)": 0.846,
+    "V3 PCA+SPE Track A": 0.769,
+    "V3 PCA+SPE Track B": 0.937,
+    "V4 CUSUM": 0.847
+  },
+  "results": {
+    "10s_k5": {
+      "resolution": "10s",
+      "pca_k": 5,
+      "method": "DWT+SampEn",
+      "auc_spe": 0.8102537831021438,
+      "feature_dim": 36
+    },
+    "10s_k8": {
+      "resolution": "10s",
+      "pca_k": 8,
+      "method": "DWT+SampEn",
+      "auc_spe": 0.8119220260613702,
+      "feature_dim": 36
+    },
+    "10s_k10": {
+      "resolution": "10s",
+      "pca_k": 10,
+      "method": "DWT+SampEn",
+      "auc_spe": 0.811646174863388,
+      "feature_dim": 36
+    },
+    "10s_k15": {
+      "resolution": "10s",
+      "pca_k": 15,
+      "method": "DWT+SampEn",
+      "auc_spe": 0.813885823875578,
+      "feature_dim": 36
+    },
+    "60s_k5": {
+      "resolution": "60s",
+      "pca_k": 5,
+      "method": "DWT+SampEn",
+      "auc_spe": 0.7233705387901337,
+      "feature_dim": 36
+    },
+    "60s_k8": {
+      "resolution": "60s",
+      "pca_k": 8,
+      "method": "DWT+SampEn",
+      "auc_spe": 0.7228882458316108,
+      "feature_dim": 36
+    },
+    "60s_k10": {
+      "resolution": "60s",
+      "pca_k": 10,
+      "method": "DWT+SampEn",
+      "auc_spe": 0.7227504478434614,
+      "feature_dim": 36
+    },
+    "60s_k15": {
+      "resolution": "60s",
+      "pca_k": 15,
+      "method": "DWT+SampEn",
+      "auc_spe": 0.7247485186716274,
+      "feature_dim": 36
+    },
+    "300s_k5": {
+      "resolution": "300s",
+      "pca_k": 5,
+      "method": "DWT+SampEn",
+      "auc_spe": 0.6505681818181819,
+      "feature_dim": 36
+    },
+    "300s_k8": {
+      "resolution": "300s",
+      "pca_k": 8,
+      "method": "DWT+SampEn",
+      "auc_spe": 0.6505681818181819,
+      "feature_dim": 36
+    },
+    "300s_k10": {
+      "resolution": "300s",
+      "pca_k": 10,
+      "method": "DWT+SampEn",
+      "auc_spe": 0.6505681818181819,
+      "feature_dim": 36
+    },
+    "300s_k15": {
+      "resolution": "300s",
+      "pca_k": 15,
+      "method": "DWT+SampEn",
+      "auc_spe": 0.6505681818181819,
+      "feature_dim": 36
+    },
+    "fused_k5": {
+      "method": "multi-res fusion",
+      "pca_k": 5,
+      "auc_spe": NaN,
+      "feature_dim": 108
+    },
+    "fused_k8": {
+      "method": "multi-res fusion",
+      "pca_k": 8,
+      "auc_spe": NaN,
+      "feature_dim": 108
+    },
+    "fused_k10": {
+      "method": "multi-res fusion",
+      "pca_k": 10,
+      "auc_spe": NaN,
+      "feature_dim": 108
+    },
+    "fused_k15": {
+      "method": "multi-res fusion",
+      "pca_k": 15,
+      "auc_spe": NaN,
+      "feature_dim": 108
+    },
+    "fused_k20": {
+      "method": "multi-res fusion",
+      "pca_k": 20,
+      "auc_spe": NaN,
+      "feature_dim": 108
+    },
+    "fused_k30": {
+      "method": "multi-res fusion",
+      "pca_k": 30,
+      "auc_spe": NaN,
+      "feature_dim": 108
+    },
+    "fused_cusum": {
+      "method": "multi-res fusion + CUSUM",
+      "pca_k": 5,
+      "auc_cusum": NaN
+    },
+    "ensemble_avg": {
+      "method": "ensemble (avg Z-scores)",
+      "auc": NaN
+    },
+    "ensemble_weighted": {
+      "method": "ensemble (AUC-weighted)",
+      "auc": NaN,
+      "weights": {
+        "10s": 0.37146876379083094,
+        "300s": 0.29774767102466104,
+        "60s": 0.33078356518450797
+      }
+    },
+    "ensemble_cusum": {
+      "method": "ensemble + CUSUM",
+      "auc": NaN
+    },
+    "te_60s_k5": {
+      "method": "DWT+SampEn+TE (60s)",
+      "pca_k": 5,
+      "auc_spe": 0.732327408019843,
+      "feature_dim": 66
+    },
+    "te_60s_k8": {
+      "method": "DWT+SampEn+TE (60s)",
+      "pca_k": 8,
+      "auc_spe": 0.7317762160672454,
+      "feature_dim": 66
+    },
+    "te_60s_k10": {
+      "method": "DWT+SampEn+TE (60s)",
+      "pca_k": 10,
+      "auc_spe": 0.7319829130494695,
+      "feature_dim": 66
+    },
+    "te_60s_k15": {
+      "method": "DWT+SampEn+TE (60s)",
+      "pca_k": 15,
+      "auc_spe": 0.731638418079096,
+      "feature_dim": 66
+    },
+    "te_60s_k20": {
+      "method": "DWT+SampEn+TE (60s)",
+      "pca_k": 20,
+      "auc_spe": 0.7313628221027972,
+      "feature_dim": 66
+    },
+    "te_60s_cusum": {
+      "method": "DWT+SampEn+TE + CUSUM",
+      "pca_k": 5,
+      "auc": 0.8451495108171421
+    },
+    "full_k5": {
+      "method": "full fusion (multi-res+TE)",
+      "pca_k": 5,
+      "auc_spe": NaN,
+      "feature_dim": 174
+    },
+    "full_k10": {
+      "method": "full fusion (multi-res+TE)",
+      "pca_k": 10,
+      "auc_spe": NaN,
+      "feature_dim": 174
+    },
+    "full_k15": {
+      "method": "full fusion (multi-res+TE)",
+      "pca_k": 15,
+      "auc_spe": NaN,
+      "feature_dim": 174
+    },
+    "full_k20": {
+      "method": "full fusion (multi-res+TE)",
+      "pca_k": 20,
+      "auc_spe": NaN,
+      "feature_dim": 174
+    },
+    "full_k30": {
+      "method": "full fusion (multi-res+TE)",
+      "pca_k": 30,
+      "auc_spe": NaN,
+      "feature_dim": 174
+    },
+    "full_cusum": {
+      "method": "full fusion + CUSUM",
+      "pca_k": 5,
+      "auc": NaN
+    }
+  },
+  "best": {
+    "key": "10s_k15",
+    "method": "DWT+SampEn",
+    "auc": 0.813885823875578
+  }
+}

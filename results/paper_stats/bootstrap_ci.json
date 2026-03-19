@@ -1,0 +1,44 @@
+{
+  "PCA+SPE (k=30)": {
+    "auc_mean": 0.926053,
+    "ci_lower": 0.92302,
+    "ci_upper": 0.92899,
+    "ci_width": 0.00597,
+    "note": "features_v3 test set (binary labels)"
+  },
+  "Breakthrough Ensemble": {
+    "auc_mean": 0.969806,
+    "ci_lower": 0.968512,
+    "ci_upper": 0.971024,
+    "ci_width": 0.002512,
+    "note": "labeled/test parquet (binary labels)"
+  },
+  "Channel A (Ext-PCA)": {
+    "auc_mean": 0.949992,
+    "ci_lower": 0.947657,
+    "ci_upper": 0.952302,
+    "ci_width": 0.004645,
+    "note": "labeled/test parquet"
+  },
+  "Channel B (Temporal)": {
+    "auc_mean": 0.931035,
+    "ci_lower": 0.927716,
+    "ci_upper": 0.934367,
+    "ci_width": 0.006651,
+    "note": "labeled/test parquet"
+  },
+  "FAE": {
+    "auc_mean": 0.837466,
+    "ci_lower": null,
+    "ci_upper": null,
+    "ci_width": null,
+    "note": "stored AUC from autoencoder run; raw scores not available"
+  },
+  "LSTM-AE+CUSUM": {
+    "auc_mean": 0.865371,
+    "ci_lower": null,
+    "ci_upper": null,
+    "ci_width": null,
+    "note": "stored AUC from lstm_ae run; raw scores not available"
+  }
+}

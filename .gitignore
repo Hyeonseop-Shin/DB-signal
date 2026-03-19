@@ -1,0 +1,32 @@
+# Large data directories
+data/
+.venv/
+
+# LaTeX build artifacts
+paper_writing/*.aux
+paper_writing/*.bbl
+paper_writing/*.blg
+paper_writing/*.log
+paper_writing/*.out
+paper_writing/*.synctex.gz
+paper_writing/*.fls
+paper_writing/*.fdb_latexmk
+paper_writing/*.toc
+arxiv_writing/*.aux
+arxiv_writing/*.bbl
+arxiv_writing/*.blg
+arxiv_writing/*.log
+arxiv_writing/*.out
+arxiv_writing/*.synctex.gz
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# OMC state
+.omc/

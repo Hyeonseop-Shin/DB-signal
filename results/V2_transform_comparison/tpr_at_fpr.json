@@ -1,0 +1,122 @@
+{
+  "dwt": {
+    "QUERY": {
+      "fpr_1pct": 0.04,
+      "fpr_01pct": 0.04
+    },
+    "CONNECT": {
+      "fpr_1pct": 0.29,
+      "fpr_01pct": 0.29
+    },
+    "AUTH_FAILURE": {
+      "fpr_1pct": 0.3,
+      "fpr_01pct": 0.3
+    },
+    "CONNECT_FAILED": {
+      "fpr_1pct": 0.3,
+      "fpr_01pct": 0.3
+    },
+    "SERVER_WARNING": {
+      "fpr_1pct": 0.3,
+      "fpr_01pct": 0.3
+    },
+    "QUIT": {
+      "fpr_1pct": 0.1,
+      "fpr_01pct": 0.1
+    },
+    "combined": {
+      "fpr_1pct": 0.3,
+      "fpr_01pct": 0.3
+    }
+  },
+  "fft": {
+    "QUERY": {
+      "fpr_1pct": 0.1,
+      "fpr_01pct": 0.1
+    },
+    "CONNECT": {
+      "fpr_1pct": 0.25,
+      "fpr_01pct": 0.25
+    },
+    "AUTH_FAILURE": {
+      "fpr_1pct": 0.21,
+      "fpr_01pct": 0.21
+    },
+    "CONNECT_FAILED": {
+      "fpr_1pct": 0.24,
+      "fpr_01pct": 0.24
+    },
+    "SERVER_WARNING": {
+      "fpr_1pct": 0.3,
+      "fpr_01pct": 0.3
+    },
+    "QUIT": {
+      "fpr_1pct": 0.1,
+      "fpr_01pct": 0.1
+    },
+    "combined": {
+      "fpr_1pct": 0.21,
+      "fpr_01pct": 0.21
+    }
+  },
+  "sampen": {
+    "QUERY": {
+      "fpr_1pct": 0.01,
+      "fpr_01pct": 0.01
+    },
+    "CONNECT": {
+      "fpr_1pct": 0.09,
+      "fpr_01pct": 0.09
+    },
+    "AUTH_FAILURE": {
+      "fpr_1pct": 0.05,
+      "fpr_01pct": 0.05
+    },
+    "CONNECT_FAILED": {
+      "fpr_1pct": 0.1,
+      "fpr_01pct": 0.1
+    },
+    "SERVER_WARNING": {
+      "fpr_1pct": 0.02,
+      "fpr_01pct": 0.02
+    },
+    "QUIT": {
+      "fpr_1pct": 0.21,
+      "fpr_01pct": 0.21
+    },
+    "combined": {
+      "fpr_1pct": 0.05,
+      "fpr_01pct": 0.05
+    }
+  },
+  "mp": {
+    "QUERY": {
+      "fpr_1pct": 0.022400000000000003,
+      "fpr_01pct": 0.0022400000000000002
+    },
+    "CONNECT": {
+      "fpr_1pct": 0.009800000000000001,
+      "fpr_01pct": 0.0009800000000000002
+    },
+    "AUTH_FAILURE": {
+      "fpr_1pct": 0.020533333333333337,
+      "fpr_01pct": 0.0020533333333333337
+    },
+    "CONNECT_FAILED": {
+      "fpr_1pct": 0.0175,
+      "fpr_01pct": 0.00175
+    },
+    "SERVER_WARNING": {
+      "fpr_1pct": 0.030800000000000004,
+      "fpr_01pct": 0.0030800000000000007
+    },
+    "QUIT": {
+      "fpr_1pct": 0.042,
+      "fpr_01pct": 0.004200000000000001
+    },
+    "combined": {
+      "fpr_1pct": 0.0,
+      "fpr_01pct": 0.0
+    }
+  }
+}

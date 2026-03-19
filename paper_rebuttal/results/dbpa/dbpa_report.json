@@ -1,0 +1,207 @@
+{
+  "experiment": "DBPA Cross-Domain Validation",
+  "dataset": "DBPA (PostgreSQL Performance Anomaly) \u2014 SIGMOD 2023",
+  "timestamp": "2026-03-18T22:19:09",
+  "elapsed_sec": 8.7,
+  "data_summary": {
+    "normal_segments": 720,
+    "anomaly_segments": 3070,
+    "n_anomaly_types": 9,
+    "feature_dim": 275,
+    "feature_type": "segment statistics (mean, std, min, max per metric)",
+    "n_raw_metrics": 110,
+    "train_normal": 503,
+    "test_normal": 217,
+    "test_anomaly": 3070
+  },
+  "pca_spe_k_sweep": {
+    "5": {
+      "k": 5,
+      "explained_variance_ratio": 0.5605915537188706,
+      "auc_roc": 1.0,
+      "pr_auc": 1.0,
+      "best_f1": 0.9995116392642032,
+      "precision_at_best_f1": 0.9990237552879921,
+      "recall_at_best_f1": 1.0,
+      "threshold": 1817.0779535767986,
+      "auc_ci_95": [
+        0.9999999999999999,
+        1.0
+      ]
+    },
+    "10": {
+      "k": 10,
+      "explained_variance_ratio": 0.700727416134299,
+      "auc_roc": 1.0,
+      "pr_auc": 1.0,
+      "best_f1": 0.9995116392642032,
+      "precision_at_best_f1": 0.9990237552879921,
+      "recall_at_best_f1": 1.0,
+      "threshold": 1737.0938984822878
+    },
+    "15": {
+      "k": 15,
+      "explained_variance_ratio": 0.7864659545256467,
+      "auc_roc": 1.0,
+      "pr_auc": 1.0,
+      "best_f1": 0.9995116392642032,
+      "precision_at_best_f1": 0.9990237552879921,
+      "recall_at_best_f1": 1.0,
+      "threshold": 1572.1513806196692
+    },
+    "20": {
+      "k": 20,
+      "explained_variance_ratio": 0.8419922797875576,
+      "auc_roc": 1.0,
+      "pr_auc": 1.0,
+      "best_f1": 0.9995116392642032,
+      "precision_at_best_f1": 0.9990237552879921,
+      "recall_at_best_f1": 1.0,
+      "threshold": 1323.2557738136381
+    },
+    "25": {
+      "k": 25,
+      "explained_variance_ratio": 0.882280494248851,
+      "auc_roc": 1.0,
+      "pr_auc": 1.0,
+      "best_f1": 0.9995116392642032,
+      "precision_at_best_f1": 0.9990237552879921,
+      "recall_at_best_f1": 1.0,
+      "threshold": 781.0343941118101
+    },
+    "30": {
+      "k": 30,
+      "explained_variance_ratio": 0.9128990040427059,
+      "auc_roc": 1.0,
+      "pr_auc": 1.0,
+      "best_f1": 0.9995116392642032,
+      "precision_at_best_f1": 0.9990237552879921,
+      "recall_at_best_f1": 1.0,
+      "threshold": 523.6089405366758
+    }
+  },
+  "best_pca_spe": {
+    "k": 5,
+    "auc_roc": 1.0,
+    "auc_ci_95": [
+      0.9999999999999999,
+      1.0
+    ],
+    "pr_auc": 1.0,
+    "best_f1": 0.9995116392642032,
+    "precision": 0.9990237552879921,
+    "recall": 1.0
+  },
+  "baselines": {
+    "isolation_forest": {
+      "method": "Isolation Forest",
+      "auc_roc": 0.9969738362929494,
+      "pr_auc": 0.9997772592441413,
+      "best_f1": 0.9967511371020142,
+      "precision": 0.9941672067401166,
+      "recall": 0.9993485342019544
+    },
+    "ocsvm": {
+      "method": "One-Class SVM",
+      "auc_roc": 1.0,
+      "pr_auc": 1.0,
+      "best_f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0
+    }
+  },
+  "per_anomaly_type": {
+    "Concurrent Inserts": {
+      "count": 576,
+      "tpr_pca_spe": 1.0,
+      "tpr_pca_spe_fpr5": 1.0,
+      "tpr_if": 1.0,
+      "tpr_if_fpr5": 1.0,
+      "tpr_ocsvm": 1.0,
+      "tpr_ocsvm_fpr5": 1.0
+    },
+    "Missing Indexes": {
+      "count": 288,
+      "tpr_pca_spe": 1.0,
+      "tpr_pca_spe_fpr5": 1.0,
+      "tpr_if": 1.0,
+      "tpr_if_fpr5": 1.0,
+      "tpr_ocsvm": 1.0,
+      "tpr_ocsvm_fpr5": 1.0
+    },
+    "Heavy Workloads": {
+      "count": 180,
+      "tpr_pca_spe": 1.0,
+      "tpr_pca_spe_fpr5": 1.0,
+      "tpr_if": 1.0,
+      "tpr_if_fpr5": 1.0,
+      "tpr_ocsvm": 1.0,
+      "tpr_ocsvm_fpr5": 1.0
+    },
+    "Vacuum": {
+      "count": 576,
+      "tpr_pca_spe": 1.0,
+      "tpr_pca_spe_fpr5": 1.0,
+      "tpr_if": 1.0,
+      "tpr_if_fpr5": 1.0,
+      "tpr_ocsvm": 1.0,
+      "tpr_ocsvm_fpr5": 1.0
+    },
+    "Concurrent Commits": {
+      "count": 576,
+      "tpr_pca_spe": 1.0,
+      "tpr_pca_spe_fpr5": 1.0,
+      "tpr_if": 1.0,
+      "tpr_if_fpr5": 1.0,
+      "tpr_ocsvm": 1.0,
+      "tpr_ocsvm_fpr5": 1.0
+    },
+    "Lock Waits": {
+      "count": 30,
+      "tpr_pca_spe": 1.0,
+      "tpr_pca_spe_fpr5": 1.0,
+      "tpr_if": 1.0,
+      "tpr_if_fpr5": 1.0,
+      "tpr_ocsvm": 1.0,
+      "tpr_ocsvm_fpr5": 1.0
+    },
+    "Too Many Indexes": {
+      "count": 768,
+      "tpr_pca_spe": 1.0,
+      "tpr_pca_spe_fpr5": 1.0,
+      "tpr_if": 0.9973958333333334,
+      "tpr_if_fpr5": 0.9466145833333334,
+      "tpr_ocsvm": 1.0,
+      "tpr_ocsvm_fpr5": 1.0
+    },
+    "Small Shared Buffer": {
+      "count": 16,
+      "tpr_pca_spe": 1.0,
+      "tpr_pca_spe_fpr5": 1.0,
+      "tpr_if": 1.0,
+      "tpr_if_fpr5": 1.0,
+      "tpr_ocsvm": 1.0,
+      "tpr_ocsvm_fpr5": 1.0
+    },
+    "I/O Saturation": {
+      "count": 60,
+      "tpr_pca_spe": 1.0,
+      "tpr_pca_spe_fpr5": 1.0,
+      "tpr_if": 1.0,
+      "tpr_if_fpr5": 0.9833333333333333,
+      "tpr_ocsvm": 1.0,
+      "tpr_ocsvm_fpr5": 1.0
+    }
+  },
+  "thresholds": {
+    "best_f1": 1817.0779535767986,
+    "fpr_5pct": 534.4112937521942,
+    "fpr_1pct": 1855.7518139291496
+  },
+  "success_criteria": {
+    "auc_above_0.65": true,
+    "types_above_50pct_tpr_fpr5": 9,
+    "types_above_50pct_tpr_f1": 9,
+    "pca_spe_competitive": true
+  }
+}

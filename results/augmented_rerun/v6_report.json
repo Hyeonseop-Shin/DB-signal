@@ -1,0 +1,101 @@
+{
+  "experiment": "V6_stl_decomposition_augmented",
+  "parameters": {
+    "bin_size": "60s",
+    "periods_tested": [
+      60,
+      180
+    ],
+    "channels": [
+      "QUERY",
+      "CONNECT",
+      "AUTH_FAILURE"
+    ],
+    "stl_robust": true,
+    "n_bins": 2096,
+    "attack_fraction": 0.44656488549618323
+  },
+  "metrics": {
+    "aggregate_period60": {
+      "auc_raw": 0.60941091954023,
+      "auc_stl_remainder": 0.618922229590333,
+      "improvement": 0.009511310050103083,
+      "seasonal_strength": 0.22133434310837652,
+      "trend_strength": 0.687774147782218
+    },
+    "per_series": {
+      "aggregate_period60": {
+        "auc_raw": 0.60941091954023,
+        "auc_stl_remainder": 0.618922229590333,
+        "improvement": 0.009511310050103083,
+        "seasonal_strength": 0.22133434310837652,
+        "trend_strength": 0.687774147782218
+      },
+      "aggregate_period180": {
+        "auc_raw": 0.60941091954023,
+        "auc_stl_remainder": 0.6568827365163572,
+        "improvement": 0.047471816976127235,
+        "seasonal_strength": 0.0032793214491083633,
+        "trend_strength": 0.452870168958567
+      },
+      "QUERY_period60": {
+        "auc_raw": 0.6558037687886825,
+        "auc_stl_remainder": 0.5694490495137047,
+        "improvement": -0.08635471927497784,
+        "seasonal_strength": 0.0,
+        "trend_strength": 0.31703653955136
+      },
+      "QUERY_period180": {
+        "auc_raw": 0.6558037687886825,
+        "auc_stl_remainder": 0.5498811892130858,
+        "improvement": -0.1059225795755967,
+        "seasonal_strength": 0.0,
+        "trend_strength": 0.1747786042735392
+      },
+      "CONNECT_period60": {
+        "auc_raw": 0.6762640915119363,
+        "auc_stl_remainder": 0.6074519230769231,
+        "improvement": -0.06881216843501325,
+        "seasonal_strength": 0.0013449099794797803,
+        "trend_strength": 0.5756212354413011
+      },
+      "CONNECT_period180": {
+        "auc_raw": 0.6762640915119363,
+        "auc_stl_remainder": 0.6635075891541409,
+        "improvement": -0.012756502357795463,
+        "seasonal_strength": 0.006779968390253077,
+        "trend_strength": 0.4831376941712776
+      },
+      "AUTH_FAILURE_period60": {
+        "auc_raw": 0.5719012488947834,
+        "auc_stl_remainder": 0.533078212496316,
+        "improvement": -0.0388230363984674,
+        "seasonal_strength": 0.0,
+        "trend_strength": 0.7157078144235631
+      },
+      "AUTH_FAILURE_period180": {
+        "auc_raw": 0.5719012488947834,
+        "auc_stl_remainder": 0.6069803639846743,
+        "improvement": 0.03507911508989081,
+        "seasonal_strength": 1.4265314186800993e-05,
+        "trend_strength": 0.0
+      }
+    },
+    "aggregate_period180": {
+      "auc_raw": 0.60941091954023,
+      "auc_stl_remainder": 0.6568827365163572,
+      "improvement": 0.047471816976127235,
+      "seasonal_strength": 0.0032793214491083633,
+      "trend_strength": 0.452870168958567
+    }
+  },
+  "verdict": "PARTIAL_PASS",
+  "verdict_reason": "STL improvement exists (+0.0095) but < 0.03",
+  "baseline_tuned_delta": 0.034,
+  "delta_vs_baseline": -0.0245,
+  "criteria": {
+    "seasonal_strength_gt_0.05": true,
+    "improvement_gt_0.0": true,
+    "improvement_gte_0.03": false
+  }
+}

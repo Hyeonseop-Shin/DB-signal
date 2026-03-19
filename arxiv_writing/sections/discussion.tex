@@ -1,0 +1,189 @@
+\section{Discussion}\label{sec:discussion}
+
+%% ---------------------------------------------------------------------------
+\subsection{Why PCA Outperforms Deep Learning}\label{ssec:pca_vs_dl}
+
+PCA+SPE (AUC\,=\,0.926) substantially outperforms deep autoencoder variants:
+FAE (0.838) and LSTM-AE (0.770; CUSUM-smoothed 0.865). This result,
+consistent with findings in the tabular anomaly detection
+literature~\citep{deep_isolation_forest2023}, has a clear mechanistic
+explanation.
+
+The 46 pre-extracted features (\texttt{query\_time}, \texttt{rows\_examined},
+\texttt{bytes\_sent}, etc.) are hand-engineered by database system designers
+to expose anomalous query behavior. The resulting feature space is
+approximately linear: normal traffic occupies a low-dimensional subspace
+(26 PCA components at 95\% variance), and attack events project off this
+subspace with clear residuals. PCA computes the exact analytical solution
+to this subspace identification via the covariance eigendecomposition, using
+all 4.58M available normal events.
+
+Feedforward autoencoders face a structural disadvantage: (1) they learn the
+manifold approximation via SGD on 200K events rather than the exact 4.58M
+covariance, (2) they use a 16-dim bottleneck (more aggressive than PCA's
+$k{=}30$) and may lose discriminative information, and (3) they are
+susceptible to the reconstruction trade-off---a bottleneck generous enough
+to reconstruct normal events well may also reconstruct anomalies, while a
+restrictive bottleneck produces high reconstruction error on diverse normal
+events (increasing FPR). Linear PCA avoids this trade-off entirely.
+
+\paragraph{Practical implication.}
+For database monitoring with well-designed numerical features, practitioners
+should default to PCA+SPE rather than deep autoencoders. Reserve deep models
+for settings where: (1) features are raw or high-dimensional ($d > 200$),
+(2) the normal manifold is demonstrably nonlinear (confirmed by residual
+analysis), or (3) temporal modeling is the primary requirement (LSTM-AE
+achieves higher TPR@1\%FPR: 32.8\% vs.\ 2.3\%). Our full ensemble
+(AUC\,=\,0.970) uses no neural network component.
+
+%% ---------------------------------------------------------------------------
+\subsection{SCSSAD: A Principled Negative Result}\label{ssec:scssad}
+
+Signal-Conditioned Session Spectral Anomaly Detection (SCSSAD) was motivated
+by the observation that session-level feature sequences may carry spectral
+structure invisible to per-event analysis. The method extracts a
+48-dimensional session signature comprising session-mean features (16 dims),
+inter-event transition dynamics (16 dims), and DWT spectral energy (16 dims)
+computed via Haar wavelets over the sequence of per-event feature vectors
+within each session.
+
+\paragraph{Results.}
+SCSSAD with session-level denoising achieves AUC\,=\,0.951, marginally above
+the Pure Unsupervised baseline (0.949). Ablation over four configurations
+reveals the source of this gain:
+
+\begin{table}[t]
+\centering\small
+\caption{SCSSAD ablation. ``Session denoising'' assigns a uniform session-level
+score to all events within a session. ``Spectral'' adds the 16-dim DWT energy
+block to the session signature.}
+\label{tab:scssad_ablation}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Configuration} & \textbf{AUC} & \textbf{PR-AUC} & \textbf{Max-F1} \\
+\midrule
+Baseline 16-dim PCA (no denoising) & 0.947 & 0.932 & 0.952 \\
+Mean-only signature (denoising only) & 0.944 & 0.926 & 0.953 \\
+Full SCSSAD (denoising + spectral)  & 0.951 & 0.936 & 0.952 \\
+Full SCSSAD + TE conditioning ($\alpha{=}0$) & 0.951 & 0.936 & 0.952 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Session-mean score denoising (assigning the session-level mean SPE to all
+constituent events) accounts for $\Delta\text{AUC} = +0.004$. The spectral
+energy block adds \emph{zero marginal improvement}: AUC\,=\,0.951 with or
+without the 16-dim DWT block.
+
+\paragraph{Root cause: session length degeneracy.}
+The reason is structural: 97\% of sessions in the DB-Forensic-Hybrid dataset
+have length $L\!=\!1$ (a single event). Haar wavelet decomposition requires
+$L \geq 2$; for $L{=}1$ sessions the spectral block is forced to zero,
+contributing no signal. The 3\% of sessions with $L \geq 2$ are insufficient
+to drive aggregate AUC improvement.
+
+The session length distribution reflects a genuine property of database
+transaction logs: most user operations complete in a single logged event.
+The T1110 brute-force sessions are the exception (always $L{=}3$:
+CONNECT$\to$CONNECT\_FAILED$\to$AUTH\_FAILURE), but their session structure
+is already captured by Channel~B's session pattern detector without
+spectral analysis.
+
+\paragraph{Transfer Entropy conditioning.}
+The optimal TE conditioning weight is $\alpha{=}0.0$ (no conditioning):
+adding TE causal divergence as a multiplicative weight provides no improvement.
+This is consistent with the SMD finding that TE is domain-specific;
+within-session TE is not informative when sessions are dominated by $L{=}1$
+events.
+
+\paragraph{Broader implication.}
+SCSSAD establishes a general prerequisite for spectral analysis in session-based
+anomaly detection: the session length distribution must have sufficient diversity
+to support wavelet decomposition. Specifically, a meaningful fraction of
+sessions (we recommend $> 20\%$) should have $L \geq 4$ to enable meaningful
+multi-level DWT analysis. This prerequisite is unlikely to be met in
+transaction log settings with atomically logged operations, but may be satisfied
+in network session logs (where sessions span many packets) or application logs
+(where user sessions span many actions).
+
+The SCSSAD negative result also demonstrates the value of systematic ablation:
+without per-component attribution, the headline AUC improvement (0.947
+$\to$ 0.951) might be attributed to spectral analysis when it is entirely
+due to score denoising. Ablation-confirmed attribution is essential for
+understanding what works and why.
+
+%% ---------------------------------------------------------------------------
+\subsection{Limitations}\label{ssec:limitations}
+
+Our evaluation has five principal limitations.
+
+\textbf{(1) Synthetic dataset.} The DB-Forensic-Hybrid dataset, while
+large-scale and realistic in structure, is a synthetic simulation.
+Same-domain validation on additional benchmarks (\eg,
+DBPA~\citep{huang2023dbpa}) and on production database logs from real
+enterprise environments would strengthen confidence. The DBPA benchmark
+focuses on performance anomalies (slow queries, resource exhaustion) rather
+than security attacks, limiting direct comparison.
+
+\textbf{(2) Short observation window.} The 17-hour normal observation window
+is insufficient for capturing weekly and monthly periodicity patterns, as
+confirmed by V6 STL decomposition failure. Long-running deployments with
+weeks of normal-phase data would enable seasonal decomposition and potentially
+improve baseline stability.
+
+\textbf{(3) Single-source traffic.} All traffic originates from 127.0.0.1,
+eliminating IP-based detection available in production deployments. Real
+systems would benefit from combining our signal-domain scores with IP
+reputation and geolocation features.
+
+\textbf{(4) Attack distribution skew.} T1110 accounts for 87.2\% of attacks,
+heavily weighting aggregate AUC metrics toward brute-force detection. The 12
+rare attack techniques (fewer than 400 events each) are effectively
+undetectable with per-event unsupervised methods; knowledge-based rules
+achieve 100\% TPR on these rare types, highlighting the value of
+knowledge-augmented approaches for comprehensive coverage.
+
+\textbf{(5) Knowledge feature generalizability.} The knowledge-augmented
+features include dataset-specific indicators (MY-010926 error code, specific
+dictionary username list). These require adaptation for other DBMS platforms
+(e.g., PostgreSQL, Oracle) and organizational user naming conventions. The
+unsupervised configuration (AUC\,=\,0.949) avoids this limitation entirely.
+
+%% ---------------------------------------------------------------------------
+\subsection{Practical Deployment}\label{ssec:deployment}
+
+\paragraph{Computational complexity.}
+PCA+SPE scoring requires $O(d \cdot k)$ operations per event
+($d{=}46$, $k{=}30$)---well within real-time latency requirements
+($<1$\,ms per event on a single CPU core). Channel~B temporal scoring
+requires only $O(1)$ hash lookups per event (pre-computed rolling statistics).
+Channel~C query content scoring requires $O(|\text{query}|)$ for
+regex matching ($1$--$5$\,ms for typical queries). The full ensemble
+scores a 1.9M-event test set in approximately 330 seconds on 56 CPU cores,
+or an effective throughput of ${\sim}50{,}000$ events/second per core.
+
+\paragraph{Operational recommendations.}
+We recommend the following deployment sequence:
+\begin{enumerate}
+  \item Deploy the Pure Unsupervised ensemble (AUC\,=\,0.949) as the default,
+    requiring only normal-phase training data (no domain expertise needed).
+  \item Add knowledge-augmented features (AUC\,=\,0.976) when domain expertise
+    or attack signature libraries are available and regularly maintained.
+  \item Monitor the Transfer Entropy causal graph as an interpretability layer;
+    significant TE increases (beyond $2\times$ the normal baseline) provide
+    early warning of coordinated multi-event attacks.
+  \item Tune temporal resolution first (bin size $\in \{10, 30, 60\}$\,s)
+    before algorithm selection; resolution parameters dominate performance
+    variation.
+  \item Use slow-adapting EWMA ($\lambda{=}0.01$, warmup\,=\,180 bins)
+    during system transition periods to suppress false positives without
+    neutralizing attack detection.
+\end{enumerate}
+
+\paragraph{Threshold calibration.}
+We recommend setting thresholds at the operating point matching the
+organization's FPR tolerance. At 1\%~FPR, the ensemble achieves
+TPR\,=\,66.3\% (versus 2.3\% for per-event PCA+SPE alone). At 5\%~FPR,
+TPR reaches 88.8\%. For forensic investigation contexts (high recall
+acceptable), the Max-F1 threshold (FPR~$\approx 9\%$, F1\,=\,0.928)
+provides the best precision-recall balance.

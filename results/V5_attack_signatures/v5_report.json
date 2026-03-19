@@ -1,0 +1,74 @@
+{
+  "experiment": "V5_attack_signatures",
+  "parameters": {
+    "window_sizes_used": {
+      "T1110": 64,
+      "T1213": 8,
+      "T1190": 4,
+      "Normal": 64
+    },
+    "step": 1,
+    "dwt_level": 4,
+    "n_fft_bins": 20,
+    "wavelet": "db4",
+    "knn_k": 5,
+    "train_ratio": 0.7,
+    "bin_size": "60s"
+  },
+  "window_counts": {
+    "T1110": 138,
+    "T1213": 97,
+    "T1190": 16,
+    "Normal": 469
+  },
+  "techniques_with_data": [
+    "T1110",
+    "T1213",
+    "T1190",
+    "Normal"
+  ],
+  "n_classes_classified": 4,
+  "metrics": {
+    "macro_f1": 0.8894920868605078,
+    "accuracy": 0.9678899082568807,
+    "weighted_avg_f1": 0.9667142771923073,
+    "per_technique": {
+      "T1110": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 42
+      },
+      "T1213": {
+        "precision": 0.9629629629629629,
+        "recall": 0.8666666666666667,
+        "f1": 0.9122807017543859,
+        "support": 30
+      },
+      "T1190": {
+        "precision": 0.75,
+        "recall": 0.6,
+        "f1": 0.6666666666666666,
+        "support": 5
+      },
+      "Normal": {
+        "precision": 0.9655172413793104,
+        "recall": 0.9929078014184397,
+        "f1": 0.9790209790209791,
+        "support": 141
+      }
+    }
+  },
+  "cosine_similarities": {
+    "T1110_vs_T1213": 0.9243315469876952,
+    "T1110_vs_T1190": 0.8114897786693956,
+    "T1110_vs_Normal": 0.8683789123385051,
+    "T1213_vs_T1190": 0.9136823878147166,
+    "T1213_vs_Normal": 0.8587657190888246,
+    "T1190_vs_Normal": 0.8356330721611286
+  },
+  "n_distinguishable_pairs": 0,
+  "verdict": "PASS",
+  "note": "T1213 and T1190 lacked contiguous 64-bin segments; adaptive window sizes used per technique.",
+  "elapsed_seconds": 10.7
+}

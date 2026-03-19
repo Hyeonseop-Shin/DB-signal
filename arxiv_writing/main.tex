@@ -1,0 +1,122 @@
+% arXiv preprint -- submitted to RAID 2026
+% Full uncompressed version (no page limit)
+
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,centering]{geometry}
+\tolerance=1000
+\emergencystretch=1em
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{xcolor}
+\usepackage{subcaption}
+\usepackage{natbib}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{parskip}
+
+% --- Hyperref setup ---
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+% --- Custom commands ---
+\newcommand{\ie}{\textit{i.e.}}
+\newcommand{\eg}{\textit{e.g.}}
+\newcommand{\etal}{\textit{et al.}}
+\newcommand{\spe}{\text{SPE}}
+\newcommand{\auc}{\text{AUC}}
+
+% --- Title ---
+\title{\textbf{Breaking the Per-Event Detection Ceiling\\
+in Database Monitoring via Multi-Modal Signal Analysis}}
+
+\author{
+  Hyeonseop Shin\thanks{ORCID: 0009-0002-8807-8576} \\
+  Department of Electrical and Computer Engineering\\
+  Seoul National University, Seoul, South Korea\\
+  \texttt{hyeonseop.shin@snu.ac.kr}
+  \and
+  Seyeon Kim \\
+  Independent Researcher
+}
+
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Database anomaly detection based on per-event features faces a fundamental
+detection ceiling: 66.7\% of attack events in a large-scale transaction log are
+statistically indistinguishable from normal traffic at the event level, with the
+dominant brute-force attack (MITRE T1110, 87.2\% of attacks) producing an SPE
+ratio of only $1.7\times$. We propose a multi-modal signal analysis framework
+with three orthogonal channels: extended PCA on enriched features, temporal and
+session-level scoring, and query content analysis. Our systematic evaluation of
+seven signal-domain methods across 9~experiments and 913+ hyperparameter
+configurations establishes the first comprehensive assessment for database transaction monitoring.
+On DB-Forensic-Hybrid (14.5M events, 14~MITRE ATT\&CK techniques), the
+unsupervised configuration achieves AUC\,=\,0.949 (CI: $[0.947, 0.951]$) and the
+knowledge-augmented ensemble reaches AUC\,=\,0.976 (CI: $[0.975, 0.977]$),
+validated by LOSO 8-fold cross-validation (mean AUC\,=\,$0.937 \pm 0.039$) and
+cross-domain evaluation on the Server Machine Dataset
+(PA-F1\,=\,0.916, exceeding OmniAnomaly and USAD).
+All improvements are statistically significant (DeLong $p < 0.001$, Bootstrap
+95\% CI non-overlapping). A principled negative result---Signal-Conditioned
+Session Spectral Anomaly Detection (SCSSAD)---demonstrates that spectral
+transforms require sufficient sequence length diversity, with 97\% of sessions
+having length $L\!=\!1$ rendering wavelet decomposition degenerate.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+% --- Main sections ---
+\input{sections/introduction}
+\input{sections/related_work}
+\input{sections/problem_analysis}
+\input{sections/methodology}
+\input{sections/experimental_setup}
+\input{sections/results}
+\input{sections/discussion}
+\input{sections/conclusion}
+
+% --- Ethics, Data, Reproducibility ---
+\section*{Ethics Statement}
+This work analyzes database audit logs for security monitoring. All experiments
+use synthetic benchmark datasets (DB-Forensic-Hybrid, SMD) with no real user
+data. Deployment of such systems should consider privacy implications of query
+monitoring and comply with relevant data protection regulations.
+
+\section*{Data and Code Availability}
+The DB-Forensic-Hybrid dataset is available at
+\url{https://huggingface.co/datasets/golfoscar/db-forensic-hybrid}. The SMD
+dataset is available at \url{https://github.com/NetManAIOps/OmniAnomaly}.
+Code for all experiments will be released upon publication.
+
+\section*{Reproducibility}
+All experiments use fixed random seeds (42), StandardScaler fitted on training
+data only, and held-out test evaluation. Bootstrap confidence intervals use
+1{,}000 stratified iterations with 50K subsamples. Full hyperparameter
+configurations are provided in Appendix~\ref{app:hyperparams}.
+
+% --- References ---
+\bibliographystyle{plainnat}
+\bibliography{references/references}
+
+% --- Appendix ---
+\newpage
+\appendix
+\renewcommand{\thesection}{\Alph{section}}
+\setcounter{section}{0}
+
+\input{sections/appendix}
+
+\end{document}

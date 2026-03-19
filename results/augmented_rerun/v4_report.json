@@ -1,0 +1,70 @@
+{
+  "experiment": "V4_anomaly_metrics_augmented",
+  "verdict": "PARTIAL_PASS",
+  "best_metric": "cusum",
+  "best_auc": 0.8619951477094334,
+  "best_tpr_at_1pct_fpr": 0.39802197802197803,
+  "auc_per_metric": {
+    "zscore": 0.7173540744969316,
+    "mahalanobis": 0.7169972884258599,
+    "hotelling_t2": 0.7169972884258599,
+    "itakura_saito": 0.7010846296560582,
+    "log_spectral_distance": 0.2827172827172827,
+    "cusum": 0.8619951477094334
+  },
+  "tpr_per_metric": {
+    "zscore": {
+      "0.001": 0.29120879120879123,
+      "0.01": 0.29120879120879123,
+      "0.05": 0.29120879120879123
+    },
+    "mahalanobis": {
+      "0.001": 0.29120879120879123,
+      "0.01": 0.29120879120879123,
+      "0.05": 0.29120879120879123
+    },
+    "hotelling_t2": {
+      "0.001": 0.29120879120879123,
+      "0.01": 0.29120879120879123,
+      "0.05": 0.29120879120879123
+    },
+    "itakura_saito": {
+      "0.001": 0.17032967032967034,
+      "0.01": 0.17032967032967034,
+      "0.05": 0.17032967032967034
+    },
+    "log_spectral_distance": {
+      "0.001": 0.0,
+      "0.01": 0.0,
+      "0.05": 0.0
+    },
+    "cusum": {
+      "0.001": 0.39584615384615385,
+      "0.01": 0.39802197802197803,
+      "0.05": 0.4076923076923077
+    }
+  },
+  "cusum_drift": 1.1388845231267388,
+  "zscore_std_normal": 2.2777690462534776,
+  "n_normal_windows": 124,
+  "n_test_windows": 259,
+  "n_attack_windows": 182,
+  "attack_fraction": 0.7027027027027027,
+  "channels": [
+    "QUERY",
+    "CONNECT",
+    "AUTH_FAILURE",
+    "CONNECT_FAILED",
+    "SERVER_WARNING",
+    "QUIT"
+  ],
+  "window_size": 32,
+  "step": 8,
+  "fpr_levels": [
+    0.001,
+    0.01,
+    0.05
+  ],
+  "baseline_cusum_auc": 0.847,
+  "delta_cusum_vs_baseline": 0.015
+}

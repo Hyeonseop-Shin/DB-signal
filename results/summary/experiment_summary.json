@@ -1,0 +1,75 @@
+{
+  "project": "DBSignal: Signal-Space Anomaly Detection for Database Transactions",
+  "date": "2026-03-16",
+  "dataset": {
+    "normal_only": "515,986 events, 16.97 hours",
+    "labeled_train": "14,497,692 events, 34.93 hours",
+    "features_v3": "6,326,705 x 46-dim pre-extracted features"
+  },
+  "experiments": {
+    "V1_periodicity": {
+      "verdict": "PARTIAL_PASS",
+      "key_metric": "Fisher p=0.0 for QUERY channels, but dominant periods > 60min (span harmonics)",
+      "note": "Strong power concentration (53%) confirms structured signal, but 17h span too short for sub-hourly periodicity discovery"
+    },
+    "V2_transform_comparison": {
+      "verdict": "PASS",
+      "key_metric": "SampEn AUC=0.814, MP=0.772 (AB-join), DWT=0.674, FFT=0.644",
+      "note": "All 4 methods above 0.60. SampEn best for combined-channel anomaly detection. DWT >= FFT confirmed."
+    },
+    "V3_composite_pca": {
+      "verdict": "PASS",
+      "key_metric": "Track A: 95% variance in 8 components (<=10), SPE AUC=0.769. Track B: SPE AUC=0.936",
+      "note": "Normal DB traffic lives in low-dimensional PCA subspace. Attacks project outside it with 299x reconstruction error ratio."
+    },
+    "V4_anomaly_metrics": {
+      "verdict": "PARTIAL_PASS",
+      "key_metric": "CUSUM AUC=0.847, TPR@1%FPR=0.452. T2/Mahalanobis=0.737 > Z-score=0.727",
+      "note": "CUSUM temporal accumulation is strongest. Multivariate > univariate confirmed. TPR just under 0.50 threshold."
+    },
+    "V5_attack_signatures": {
+      "verdict": "PASS",
+      "key_metric": "4-class KNN macro-F1=0.889. T1110 F1=1.0, T1213 F1=0.91, Normal F1=0.98",
+      "note": "DWT+FFT spectral signatures clearly distinguish attack techniques. T1190 limited by short segments (F1=0.67)."
+    },
+    "V6_stl_decomposition": {
+      "verdict": "FAIL",
+      "key_metric": "STL remainder AUC=0.523 < raw AUC=0.544 (negative improvement)",
+      "note": "35h span insufficient for meaningful STL seasonality removal. Seasonal strength=0.25 exists but removal hurts detection."
+    },
+    "V7_ewma_baseline": {
+      "verdict": "PASS",
+      "key_metric": "At lambda=0.5: EWMA FP=0.006 < static FP=0.012, transition AUC=0.642 >= 0.60",
+      "note": "High lambda (0.5) achieves lower FP rate and adequate transition detection. Lower lambdas fail due to slow adaptation. Static still has higher overall AUC (0.845 vs 0.725)."
+    },
+    "V8_graph_spectral": {
+      "verdict": "FAIL",
+      "key_metric": "Mann-Whitney p=0.86 (event_type), p=0.28 (event_type+db). No significant spectral gap difference.",
+      "note": "10-node graph too coarse for spectral analysis. Need richer graph structure (session-based, table-level) for this approach."
+    },
+    "V9_transfer_entropy": {
+      "verdict": "PASS",
+      "key_metric": "Normal TE=0.587 -> Attack TE=1.404 bits. Mann-Whitney p=0.0001. AUTH_FAILURE->CONNECT +420% change.",
+      "note": "Causal structure between event types exists and is significantly disrupted during attacks. Novel finding for DB monitoring."
+    }
+  },
+  "summary": {
+    "total_experiments": 9,
+    "pass": 5,
+    "partial_pass": 2,
+    "fail": 2,
+    "pass_rate": "78% (PASS + PARTIAL)",
+    "core_findings": [
+      "DB transaction time series ARE structured signals amenable to transform-domain analysis",
+      "SampEn and Matrix Profile are the most effective single transforms for anomaly detection (AUC > 0.75)",
+      "Normal traffic occupies a low-dimensional PCA subspace (8 components capture 95% variance)",
+      "Attack techniques produce distinguishable spectral signatures (F1=0.89)",
+      "Transfer Entropy reveals causal structure disrupted by attacks (p=0.0001)",
+      "CUSUM temporal accumulation is the strongest anomaly metric (AUC=0.847)",
+      "Graph spectral approach needs richer graph structure than event_type co-occurrence",
+      "EWMA with high lambda (0.5) reduces false positives while maintaining transition detection",
+      "STL requires longer observation periods than available in this dataset"
+    ],
+    "recommended_pipeline": "Time series binning (60s) -> SampEn/DWT features -> PCA dimensionality reduction -> CUSUM-based detection"
+  }
+}

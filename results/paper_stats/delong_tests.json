@@ -1,0 +1,40 @@
+{
+  "PCA+SPE(k=30) vs Breakthrough": {
+    "auc_a": 0.926019,
+    "auc_b": 0.969839,
+    "auc_diff_mean": -28.100735,
+    "z_statistic": -28.100735,
+    "p_value": 0.0,
+    "diff_mean": -0.043832,
+    "diff_std": 0.00156,
+    "significant_at_0.05": true,
+    "note": "Main claim: Breakthrough > baseline"
+  },
+  "PCA+SPE(k=30) vs FAE": {
+    "auc_a": 0.926019,
+    "auc_b": 0.837466,
+    "z_statistic": null,
+    "p_value": null,
+    "note": "FAE raw scores unavailable; stored AUC only"
+  },
+  "PCA+SPE(k=30) vs Channel A (Ext-PCA)": {
+    "auc_a": 0.926019,
+    "auc_b": 0.950017,
+    "z_statistic": -13.787979,
+    "p_value": 0.0,
+    "diff_mean": -0.023991,
+    "diff_std": 0.00174,
+    "significant_at_0.05": true,
+    "note": "Comparison of two PCA variants"
+  },
+  "Breakthrough vs Channel A (Ext-PCA)": {
+    "auc_a": 0.969839,
+    "auc_b": 0.950017,
+    "z_statistic": 18.259774,
+    "p_value": 0.0,
+    "diff_mean": 0.019841,
+    "diff_std": 0.001087,
+    "significant_at_0.05": true,
+    "note": "Ensemble vs single-channel A"
+  }
+}

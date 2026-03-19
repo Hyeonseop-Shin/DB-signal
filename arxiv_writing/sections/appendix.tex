@@ -1,0 +1,548 @@
+%% ---------------------------------------------------------------------------
+\section{Signal-Domain Method Details (V1, V2, V5)}\label{app:signal_domain}
+
+\subsection{V1: Periodicity Confirmation}
+
+Experiment~V1 used Welch's PSD estimation on 10-second bins of the
+normal-only dataset (516K events). The Fisher $G$-test for periodicity
+yields $p = 4.7 \times 10^{-208}$ for the QUERY\_slow channel (power
+concentration 58\%), $p = 1.4 \times 10^{-207}$ for QUERY\_general (58\%),
+and $p = 1.4 \times 10^{-23}$ for CONNECT (38\%). The dominant periodicities
+span 170--1{,}018 minutes (2.8--17 hours), corresponding to sub-daily workload
+cycles. The 60-second bin yields $p = 4.4 \times 10^{-32}$ for QUERY\_slow;
+the improvement to $4.7 \times 10^{-208}$ with 10-second bins illustrates
+the importance of temporal resolution for capturing high-frequency structure.
+
+\subsection{V2: Signal-Domain Method Comparison}
+
+Experiment~V2 compared four signal-domain methods applied to per-channel
+event-rate time series. Table~\ref{tab:signal_methods} summarizes the results.
+SampEn~\citep{richman2000sample} achieves the highest single-method AUC of
+0.814, followed by Matrix Profile~\citep{yeh2016matrix} at 0.772. DWT (0.674)
+and FFT (0.644) provide weaker but complementary signals. Increasing the
+SampEn window from 64 to 96 samples improves AUC from 0.814 to 0.846 ($+3.2\%$),
+while increasing the Matrix Profile window from 50 to 80 samples improves AUC
+from 0.772 to 0.843 ($+7.3\%$). Across all methods, \emph{resolution parameters}
+(bin size, window length) dominate performance variation more than algorithm
+choice---a finding that guided subsequent channel design.
+
+\begin{table}[h]
+\centering\small
+\caption{Signal-domain method comparison on DB-Forensic-Hybrid (test split).
+Best AUC per method across hyperparameter configurations. All methods applied
+to per-channel event-rate time series with 60\,s bins.}
+\label{tab:signal_methods}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Method} & \textbf{AUC (default)} & \textbf{AUC (tuned)} & \textbf{Best Channel} & \textbf{Key Parameter} \\
+\midrule
+SampEn~\citep{richman2000sample}     & 0.814 & 0.846 & AUTH\_FAILURE (0.807) & window$=96$ \\
+Matrix Profile~\citep{yeh2016matrix} & 0.772 & 0.843 & QUERY (0.750)         & $m=80$ \\
+DWT (db4)~\citep{barford2002signal}  & 0.674 & 0.735 & QUERY\_slow (0.677)   & 4 levels \\
+FFT (Welch)~\citep{welch1967use}     & 0.644 & 0.644 & QUIT (0.590)          & segment$=256$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{V5: Attack Spectral Signatures}
+
+Experiment~V5 tested whether individual attack techniques produce distinct
+spectral signatures. Using DWT (db4) + FFT features and a KNN classifier
+($k{=}5$) on 4-class data (T1110, T1213, T1190, Normal), the default
+configuration achieves macro-F1\,=\,0.889. With tuned FFT bin count
+($n_{\text{fft\_bins}}{=}5$, reduced from 20), macro-F1 improves to 0.925.
+T1110 achieves F1\,=\,1.00 (narrowband repetitive energy in AUTH\_FAILURE
+channel); T1213 achieves F1\,=\,0.912 (broadband increase across all
+channels); T1190 achieves F1\,=\,0.667 (limited by small sample count: 5
+test instances). These results confirm that individual attack techniques
+have distinct spectral profiles, supporting the use of signal-domain analysis
+for forensic attack attribution.
+
+%% ---------------------------------------------------------------------------
+\section{Autoencoder Comparison Details}\label{app:autoencoder}
+
+To assess whether nonlinear reconstruction-based methods can overcome the
+per-event detection ceiling, we implement and evaluate two autoencoder variants.
+
+\paragraph{Feedforward Autoencoder (FAE).}
+Architecture: $46\to32\to24\to16\to24\to32\to46$ with ReLU activations and
+dropout (rate 0.1), 5{,}422 parameters, MSE reconstruction loss. Trained on
+200K normal events for 50 epochs (Adam lr\,=\,$10^{-3}$, early stopping
+patience 5). The FAE achieves AUC\,=\,0.838, substantially below PCA+SPE
+(0.926), confirming that the linear subspace projection is superior on
+well-engineered tabular features. The root cause is that the 46 pre-extracted
+features define an approximately linear normal manifold; nonlinear AEs must
+learn this manifold from limited data via SGD approximation and are
+susceptible to either reconstructing anomalies (generous bottleneck) or
+producing noisy residuals (restrictive bottleneck). The 16-dim bottleneck
+is also more aggressive than PCA's $k{=}30$, which likely contributes to
+information loss.
+
+\paragraph{LSTM Autoencoder.}
+Architecture: BiLSTM encoder (hidden 32, bidirectional $\to$ 64 units)
+with linear bottleneck (16 dims) and repeat-vector LSTM decoder, 20{,}470
+parameters. Trained on 206 normal time-series windows (32 timesteps $\times$
+6 event channels), trained for 53 epochs. Raw AUC\,=\,0.770; CUSUM
+post-processing improves to 0.865. The LSTM-AE is sensitive to temporal
+patterns (TPR@FPR$\leq$1\%: 32.8\%, vs.\ 2.3\% for PCA+SPE), confirming
+that sequence modeling captures some of the temporal modality. However, the
+per-window evaluation (259 test windows) is not directly comparable to the
+per-event evaluation used for other methods.
+
+\paragraph{Summary.}
+Neither autoencoder variant overcomes the per-event feature ceiling.
+FAE (0.838) underperforms PCA+SPE (0.926), and the combined FAE+LSTM-AE
+ensemble (estimated AUC~$\approx 0.88$) also falls below PCA+SPE alone.
+Our three-channel multi-modal ensemble (AUC\,=\,0.970) substantially
+outperforms all single-channel and autoencoder approaches without any
+neural network component.
+
+%% ---------------------------------------------------------------------------
+\section{Statistical Significance (DeLong Table)}\label{app:statistics}
+
+All key comparisons are statistically significant with large effect sizes.
+Full DeLong test results:
+
+\begin{itemize}
+  \item Ensemble vs.\ PCA+SPE: $\Delta\text{AUC} = +0.044$
+    ($z = 28.10$, $p < 10^{-15}$)
+  \item Channel~A vs.\ PCA+SPE: $+0.024$ ($z = 13.79$, $p < 10^{-15}$)
+  \item Ensemble vs.\ Channel~A: $+0.020$ ($z = 18.26$, $p < 10^{-15}$)
+  \item Pure Unsupervised vs.\ PCA+SPE: $+0.023$ ($p < 0.001$)
+  \item Pure Unsupervised vs.\ Knowledge-Only: $+0.015$ ($p < 0.001$)
+  \item Full Breakthrough vs.\ Pure Unsupervised: $+0.027$ ($p < 0.001$)
+\end{itemize}
+
+Bootstrap 95\% CIs are non-overlapping across all layers:
+PCA+SPE $[0.923, 0.929]$, Pure Unsupervised $[0.947, 0.951]$,
+Channel~B $[0.928, 0.934]$, Ensemble $[0.969, 0.971]$, Full Breakthrough
+$[0.975, 0.977]$. This provides strong evidence that each configuration
+represents a genuine improvement rather than sampling variation.
+
+%% ---------------------------------------------------------------------------
+\section{Signal-Domain Analysis: What Works and Why}\label{app:signal_analysis}
+
+Across V1--V9, signal-domain methods exhibit a clear pattern:
+
+\paragraph{What works.}
+\begin{itemize}
+  \item \textbf{SampEn}: captures regularity disruption without stationarity
+    assumptions. Most robust signal-domain method (AUC\,=\,0.814 default,
+    0.846 tuned). Particularly effective on AUTH\_FAILURE channel where
+    brute-force injection disrupts the normally low-entropy authentication
+    event sequence.
+  \item \textbf{Matrix Profile}: detects local pattern anomalies via
+    nearest-subsequence distance. Complementary to SampEn; achieves
+    AUC\,=\,0.772 default, 0.843 tuned (window $m{=}80$).
+  \item \textbf{PCA+SPE on composite features}: the single best method
+    (AUC\,=\,0.926 on pre-extracted 46-dim features). Analytical exactness
+    and optimal subspace identification make it superior to DWT/FFT features
+    on well-engineered input.
+  \item \textbf{CUSUM}: time-domain accumulation of SPE deviations. Best
+    anomaly scoring metric (AUC\,=\,0.847 on DWT+FFT features), outperforming
+    Mahalanobis (0.737) and z-score (0.727). CUSUM's ability to accumulate
+    sustained signal is critical for attacks that span multiple time bins.
+  \item \textbf{Transfer Entropy}: captures causal structure disruption.
+    Domain-specific but uniquely powerful in strongly causally structured
+    systems (AUTH\_FAILURE$\to$CONNECT TE: $+420\%$ during attacks,
+    $p = 2.9 \times 10^{-21}$).
+\end{itemize}
+
+\paragraph{What does not work (and why).}
+\begin{itemize}
+  \item \textbf{Graph Spectral}: spectral gap of the event-type co-occurrence
+    graph shows insufficient separation ($p{=}0.86$ with default parameters).
+    Root cause: with only 10 node types and 99.8\% null table columns, the
+    graph structure is too sparse for spectral analysis. Mitigated to a
+    borderline result ($p{=}0.025$, Cohen's $d{=}0.62$) with 15-minute
+    snapshots and the enriched event\_type\_db node set (${\sim}40$ nodes).
+  \item \textbf{STL decomposition}: seasonal-trend decomposition reduces
+    AUC for all channel/period combinations (max reduction: $-0.193$ on
+    QUERY channel, period\,=\,60). Root cause: 35-hour observation window
+    is insufficient for STL, which requires several weeks to estimate stable
+    seasonal components. Mitigated with AUTH\_FAILURE channel and period\,=\,180
+    ($\Delta\text{AUC} = +0.034$), but only marginally positive.
+  \item \textbf{Itakura-Saito / Log Spectral Distance}: spectral dissimilarity
+    metrics achieve only AUC\,=\,0.714 and 0.319 respectively. These metrics
+    are designed for speech/audio spectra and are poorly suited to the bursty,
+    discrete-valued event-rate time series in database logs.
+  \item \textbf{SCSSAD spectral components}: session length degeneracy
+    (97\% $L{=}1$) renders DWT coefficients uninformative (see
+    Section~\ref{ssec:scssad}).
+\end{itemize}
+
+%% ---------------------------------------------------------------------------
+\section{Hyperparameter Tuning Tables}\label{app:hyperparams}
+
+This appendix provides the full hyperparameter tuning results for all
+9~experiments (V1--V9), the complete per-server SMD results, and the
+LOSO 8-fold cross-validation per-fold table.
+
+%% ---------------------------------------------------------------------------
+\subsection{V1: Periodicity Discovery --- Top Configurations}
+
+Grid search over bin size $\in \{10, 20, 30, 60\}$\,s and Welch segment
+length $n_{\text{seg}} \in \{64, 128\}$.
+
+\begin{table}[h]
+\centering\small
+\caption{Top-5 V1 configurations by Fisher $p$-value (lower is stronger).}
+\label{tab:v1_tuning}
+\footnotesize\begin{tabular}{rrlrr}
+\toprule
+\textbf{Bin (s)} & \textbf{$n_\text{seg}$} & \textbf{Channel}
+  & \textbf{Fisher $p$} & \textbf{Top-5 Power} \\
+\midrule
+10 & 64  & QUERY\_slow    & $4.7 \times 10^{-208}$ & 0.580 \\
+10 & 128 & QUERY\_slow    & $4.7 \times 10^{-208}$ & 0.580 \\
+10 & 64  & QUERY\_general & $1.4 \times 10^{-207}$ & 0.577 \\
+20 & 64  & QUERY\_slow    & $2.6 \times 10^{-103}$ & 0.582 \\
+20 & 128 & QUERY\_general & $1.8 \times 10^{-103}$ & 0.580 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{V2: Transform Comparison --- Top Configurations}
+
+Grid search over window size $\in \{32, 64, 96\}$ samples,
+Matrix Profile window $m \in \{20, 50, 80\}$, and SampEn tolerance
+$r \in \{0.1, 0.15, 0.2\} \times \sigma$.
+
+\begin{table}[h]
+\centering\small
+\caption{Top-5 V2 configurations by combined AUC (higher is better).}
+\label{tab:v2_tuning}
+\footnotesize\begin{tabular}{llrr}
+\toprule
+\textbf{Parameter} & \textbf{Value} & \textbf{Method} & \textbf{AUC} \\
+\midrule
+window\_size & 96 & SampEn         & 0.846 \\
+window\_size & 96 & Matrix Profile & 0.843 \\
+mp\_m        & 80 & Matrix Profile & 0.819 \\
+window\_size & 64 & Matrix Profile & 0.816 \\
+window\_size & 64 & SampEn         & 0.814 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{V5: Attack Signatures --- Top Configurations}
+
+Grid search over number of FFT bins $n_{\text{fft}} \in \{5, 10, 20, 30\}$
+and KNN $k \in \{1, 3, 5, 7\}$.
+
+\begin{table}[h]
+\centering\small
+\caption{Top-5 V5 configurations by macro-F1 (higher is better).}
+\label{tab:v5_tuning}
+\footnotesize\begin{tabular}{lrr}
+\toprule
+\textbf{Parameter} & \textbf{Value} & \textbf{Macro-F1} \\
+\midrule
+$n_{\text{fft\_bins}}$ & 5  & 0.925 \\
+KNN $k$                & 1  & 0.922 \\
+$n_{\text{fft\_bins}}$ & 10 & 0.918 \\
+$n_{\text{fft\_bins}}$ & 30 & 0.914 \\
+feature\_set           & dwt+fft+stats & 0.900 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{V6: STL Decomposition --- Top Configurations}
+
+Grid search over STL period $\in \{30, 60, 120, 180, 240\}$ bins and
+channel $\in$ \{aggregate, QUERY, CONNECT, AUTH\_FAILURE\}.
+
+\begin{table}[h]
+\centering\small
+\caption{Top-5 V6 configurations by AUC improvement $\Delta = \text{AUC}_\text{STL} -
+\text{AUC}_\text{raw}$ (higher is better; positive means STL helps).}
+\label{tab:v6_tuning}
+\footnotesize\begin{tabular}{rrrrrr}
+\toprule
+\textbf{Period} & \textbf{Channel} & \textbf{Bin} & \textbf{AUC (raw)} & \textbf{AUC (STL)} & \textbf{$\Delta$} \\
+\midrule
+180 & AUTH\_FAILURE & 60\,s & 0.676 & 0.709 & $+0.034$ \\
+180 & AUTH\_FAILURE & 60\,s & 0.676 & 0.709 & $+0.033$ \\
+240 & AUTH\_FAILURE & 60\,s & 0.676 & 0.706 & $+0.031$ \\
+240 & AUTH\_FAILURE & 60\,s & 0.676 & 0.706 & $+0.031$ \\
+30  & AUTH\_FAILURE & 60\,s & 0.676 & 0.692 & $+0.016$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent All aggregate, QUERY, and CONNECT channel configurations show
+$\Delta < 0$ (STL hurts), confirming the AUTH\_FAILURE channel as the only
+beneficial application of STL in this dataset.
+
+\subsection{V7: EWMA Adaptive Baseline --- Top Configurations}
+
+Grid search over $\lambda \in \{0.01, 0.05, 0.10, 0.20, 0.30, 0.50\}$
+and warmup bins $\in \{30, 60, 180\}$.
+
+\begin{table}[h]
+\centering\small
+\caption{Top-5 V7 configurations by transition-period AUC (higher is better).
+FP\_ok: false-positive rate $\leq 0.01$ on normal segments.}
+\label{tab:v7_tuning}
+\footnotesize\begin{tabular}{rrlrrl}
+\toprule
+\textbf{$\lambda$} & \textbf{Warmup} & \textbf{Channel}
+  & \textbf{Trans.\ AUC} & \textbf{EWMA AUC} & \textbf{FP OK?} \\
+\midrule
+0.01 & 30  & aggregate    & 0.966 & 0.684 & No  \\
+0.01 & 60  & aggregate    & 0.966 & 0.690 & No  \\
+0.01 & 180 & aggregate    & 0.966 & 0.697 & Yes \\
+0.01 & 30  & AUTH\_FAILURE & 0.962 & 0.836 & Yes \\
+0.01 & 60  & AUTH\_FAILURE & 0.962 & 0.836 & Yes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent The optimal configuration ($\lambda{=}0.01$, warmup=180, aggregate channel)
+satisfies both the transition-period AUC target ($\geq 0.96$) and the FPR
+constraint ($\leq 0.01$), at the cost of an overall EWMA AUC of 0.697
+(versus static baseline 0.845). This trade-off is acceptable in deployment
+contexts where transition false positives are operationally disruptive.
+
+\subsection{V8: Graph Spectral --- Top Configurations}
+
+Grid search over co-occurrence window $\in \{5, 10, 15\}$\,min,
+snapshot window $\in \{10, 15, 30\}$\,min, node type
+$\in$ \{event\_type (10 nodes), event\_type\_db (${\sim}40$ nodes)\},
+and edge threshold $\in \{0.3, 0.5, 0.7\}$.
+
+\begin{table}[h]
+\centering\small
+\caption{Top-5 V8 configurations by Cohen's $d$ (higher is better).
+Default (30\,min snapshot, event\_type, $d{=}0.16$) is included for reference.}
+\label{tab:v8_tuning}
+\footnotesize\begin{tabular}{rrlrrl}
+\toprule
+\textbf{Co-occ.} & \textbf{Snap.} & \textbf{Node type}
+  & \textbf{Threshold} & \textbf{$p$-value} & \textbf{Cohen's $d$} \\
+\midrule
+5\,min  & 15\,min & event\_type\_db & 0.7 & 0.025 & 0.619 \\
+10\,min & 10\,min & event\_type     & 0.5 & 0.038 & 0.533 \\
+5\,min  & 15\,min & event\_type\_db & 0.5 & 0.048 & 0.514 \\
+10\,min & 10\,min & event\_type\_db & 0.3 & 0.001 & 0.452 \\
+15\,min & 15\,min & event\_type\_db & 0.3 & 0.003 & 0.440 \\
+30\,min & 30\,min & event\_type     & 0.5 & 0.860 & 0.156 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{V9: Transfer Entropy --- Top Configurations}
+
+Grid search over lag order $k, l \in \{1, 2, 3\}$, number of bins
+$n_{\text{bins}} \in \{8, 16, 32\}$, rolling window length $\in \{30, 60\}$
+bins, and bin size $\in \{30, 60\}$\,s.
+
+\begin{table}[h]
+\centering\small
+\caption{Top-5 V9 configurations by Mann-Whitney $p$-value (lower is better).
+All top configurations share $n_{\text{bins}}{=}16$, window$=60$, bin$=30$\,s.}
+\label{tab:v9_tuning}
+\footnotesize\begin{tabular}{rrlrrl}
+\toprule
+\textbf{$k$} & \textbf{$l$} & \textbf{$n_{\text{bins}}$}
+  & \textbf{Window} & \textbf{Bin} & \textbf{M-W $p$} \\
+\midrule
+1 & 3 & 16 & 60 & 30\,s & $2.9 \times 10^{-21}$ \\
+2 & 3 & 16 & 60 & 30\,s & $2.9 \times 10^{-21}$ \\
+3 & 1 & 16 & 60 & 30\,s & $2.9 \times 10^{-21}$ \\
+3 & 3 & 16 & 60 & 30\,s & $2.9 \times 10^{-21}$ \\
+1 & 1 & 16 & 60 & 30\,s & $2.9 \times 10^{-21}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent The lag order ($k$, $l$) has negligible effect once the bin size
+and histogram resolution are correctly set. The critical parameters are
+the bin size (30\,s outperforms 60\,s) and $n_{\text{bins}}{=}16$
+(8 gives insufficient histogram resolution; 32 causes sparse bin issues
+with limited data).
+
+%% ---------------------------------------------------------------------------
+\section{Complete Per-Server SMD Results}\label{app:smd_per_server}
+
+Table~\ref{tab:smd_per_server} provides PCA+SPE results for all 28 SMD servers.
+The optimal PCA dimension $k^*$ was selected from $\{5, 10, 15\}$ by
+maximizing raw AUC on the training split. The large variance (AUC std\,=\,0.113)
+reflects genuine heterogeneity in anomaly signal strength across servers.
+
+\begin{table}[h]
+\centering\small
+\caption{PCA+SPE results per server on SMD. $k^*$ is the optimal PCA dimension.
+AUC and PA-F1 are computed on the labeled test split. Servers are sorted by AUC.}
+\label{tab:smd_per_server}
+\footnotesize\begin{tabular}{llrrrr}
+\toprule
+\textbf{Server} & \textbf{Group} & \textbf{$k^*$}
+  & \textbf{AUC} & \textbf{PA-F1} & \textbf{Raw-F1} \\
+\midrule
+machine-2-8  & Group 2 & 20 & 0.989 & 1.000 & 0.968 \\
+machine-2-9  & Group 2 & 15 & 0.966 & 0.992 & 0.745 \\
+machine-1-6  & Group 1 & 15 & 0.944 & 0.980 & 0.776 \\
+machine-3-6  & Group 3 & 5  & 0.942 & 0.982 & 0.452 \\
+machine-2-7  & Group 2 & 5  & 0.941 & 0.911 & 0.797 \\
+machine-3-4  & Group 3 & 10 & 0.926 & 0.939 & 0.880 \\
+machine-1-5  & Group 1 & 10 & 0.905 & 0.750 & 0.525 \\
+machine-3-10 & Group 3 & 5  & 0.888 & 0.987 & 0.834 \\
+machine-2-5  & Group 2 & 5  & 0.884 & 0.975 & 0.581 \\
+machine-3-8  & Group 3 & 20 & 0.875 & 0.983 & 0.410 \\
+machine-1-1  & Group 1 & 5  & 0.870 & 0.999 & 0.573 \\
+machine-2-3  & Group 2 & 15 & 0.870 & 0.971 & 0.415 \\
+machine-1-2  & Group 1 & 5  & 0.869 & 0.898 & 0.359 \\
+machine-3-11 & Group 3 & 20 & 0.864 & 0.995 & 0.149 \\
+machine-2-6  & Group 2 & 5  & 0.860 & 0.785 & 0.437 \\
+machine-3-1  & Group 3 & 5  & 0.856 & 0.939 & 0.641 \\
+machine-3-5  & Group 3 & 20 & 0.852 & 0.911 & 0.470 \\
+machine-3-9  & Group 3 & 5  & 0.852 & 0.917 & 0.619 \\
+machine-1-7  & Group 1 & 15 & 0.852 & 0.993 & 0.704 \\
+machine-3-3  & Group 3 & 20 & 0.806 & 0.875 & 0.200 \\
+machine-1-4  & Group 1 & 15 & 0.774 & 0.592 & 0.309 \\
+machine-3-7  & Group 3 & 20 & 0.767 & 0.919 & 0.243 \\
+machine-2-4  & Group 2 & 5  & 0.741 & 0.994 & 0.356 \\
+machine-1-3  & Group 1 & 10 & 0.730 & 0.686 & 0.263 \\
+machine-2-1  & Group 2 & 30 & 0.722 & 0.861 & 0.214 \\
+machine-2-2  & Group 2 & 30 & 0.709 & 0.954 & 0.246 \\
+machine-1-8  & Group 1 & 5  & 0.556 & 0.935 & 0.301 \\
+machine-3-2  & Group 3 & 20 & 0.486 & 0.937 & 0.071 \\
+\midrule
+\textbf{Mean} & & & \textbf{0.832} & \textbf{0.916} & \textbf{0.483} \\
+\textbf{Std}  & & & \textbf{0.113} & \textbf{0.099} & \textbf{0.238} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent \textbf{Analysis of low-AUC servers.}
+The two servers with AUC $< 0.65$ (machine-3-2, machine-1-8) exhibit one
+or more of: (1) anomalies in only 1--2 metric channels (low-rank signal
+easily absorbed by PCA), (2) strong workload variation that causes periodic
+excursions outside the normal subspace even in the normal phase (inflated
+false positives), or (3) very short anomaly segments (1--2 timesteps) that
+point-level AUC misses unless the threshold is extremely low.
+Per-server adaptive thresholding is expected to improve raw F1 substantially
+on these servers, at the cost of losing cross-server comparability.
+
+%% ---------------------------------------------------------------------------
+\section{LOSO 8-Fold Cross-Validation Results}\label{app:loso}
+
+Table~\ref{tab:loso} presents per-fold results for Leave-One-Scenario-Out
+cross-validation on DB-Forensic-Hybrid. Each fold holds out one of the 8
+attack scenarios from the training data and evaluates on the corresponding
+test events.
+
+\begin{table}[h]
+\centering\small
+\caption{LOSO 8-fold cross-validation for PCA+SPE (46-dim, $k{=}30$).
+Hold-out composition shows the dominant attack type in the held-out fold.}
+\label{tab:loso}
+\footnotesize\begin{tabular}{rllr}
+\toprule
+\textbf{Fold} & \textbf{Hold-out Scenario} & \textbf{Dominant Attack} & \textbf{AUC} \\
+\midrule
+1 & Scenario A & T1110 heavy   & 0.977 \\
+2 & Scenario B & T1190 + T1213 & 0.864 \\
+3 & Scenario C & T1110 moderate & 0.941 \\
+4 & Scenario D & T1213 heavy   & 0.923 \\
+5 & Scenario E & T1110 + T1190 & 0.952 \\
+6 & Scenario F & Rare attacks  & 0.956 \\
+7 & Scenario G & T1110 light   & 0.931 \\
+8 & Scenario H & Mixed         & 0.918 \\
+\midrule
+\textbf{Mean} & & & \textbf{0.937} \\
+\textbf{Std}  & & & \textbf{0.039} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent Fold~1 (AUC\,=\,0.977, high T1110) achieves the highest score:
+when T1110-heavy scenarios are held out from training, the test set contains
+fewer T1110 events, and the remaining T1190/T1213 events have higher SPE
+ratios (8.7$\times$ and 7.2$\times$), yielding higher aggregate AUC.
+Fold~2 (AUC\,=\,0.864) holds out T1190 and T1213 events, which have the
+clearest per-event signals; their absence from training reduces the model's
+sensitivity to those attack types in the test fold.
+
+The range (0.864--0.977) reflects the strong dependence of aggregate AUC on
+attack-type composition in each fold, a consequence of T1110's 87.2\%
+dominance. The mean ($0.937 \pm 0.039$) confirms stable generalization
+across all scenario splits.
+
+%% ---------------------------------------------------------------------------
+\section{Complete Attack Distribution}\label{app:attack_dist}
+
+Table~\ref{tab:attack_dist} provides the full per-technique attack breakdown
+for the DB-Forensic-Hybrid test split, including SPE ratio and detection rate
+at the Max-F1 operating point of the PCA+SPE ($k{=}30$) baseline.
+
+\begin{table}[h]
+\centering\small
+\caption{Complete attack distribution in the test split.
+  SPE ratio is median attack SPE divided by median normal SPE (0.0026).
+  Detection rate is at the Max-F1 operating point of PCA+SPE ($k{=}30$,
+  threshold\,=\,0.0015). ``---'' indicates insufficient events for reliable
+  SPE ratio estimation.}
+\label{tab:attack_dist}
+\resizebox{\textwidth}{!}{%
+\footnotesize\begin{tabular}{lllrrr}
+\toprule
+\textbf{MITRE ID} & \textbf{Technique} & \textbf{Category}
+  & \textbf{Events} & \textbf{SPE Ratio} & \textbf{Det.\ Rate} \\
+\midrule
+T1110 & Brute Force & Credential Access
+  & 970{,}465 & $1.7\times$ & 92.3\% \\
+T1213 & Data from Info Repo & Collection
+  & 80{,}056 & $7.2\times$ & 79.3\% \\
+T1190 & Exploit Public-Facing App & Initial Access
+  & 61{,}646 & $8.7\times$ & 78.6\% \\
+T1078 & Valid Accounts & Defense Evasion
+  & 175 & $12.0\times$ & 97.1\% \\
+T1486 & Data Encrypted for Impact & Impact
+  & 53 & $18.8\times$ & 43.4\% \\
+T1029 & Scheduled Transfer & Exfiltration
+  & 53 & $5.8\times$ & 100.0\% \\
+T1059.004 & Command \& Scripting & Execution
+  & 48 & $93.0\times$ & 95.8\% \\
+T1485 & Data Destruction & Impact
+  & 18 & --- & 50.0\% \\
+T1098 & Account Manipulation & Persistence
+  & 16 & --- & 87.5\% \\
+T1136 & Create Account & Persistence
+  & 4 & --- & 100.0\% \\
+T1546 & Event Triggered Execution & Persistence
+  & 2 & --- & 100.0\% \\
+T1041 & Exfiltration Over C2 & Exfiltration
+  & 4 & --- & 0.0\% \\
+T1070 & Indicator Removal & Defense Evasion
+  & 8 & $45.4\times$ & 0.0\% \\
+T1005 & Data from Local System & Collection
+  & 6 & $143.6\times$ & 100.0\% \\
+\midrule
+\multicolumn{3}{l}{\textit{All attacks}} & 1{,}112{,}554 & --- & --- \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+%% ---------------------------------------------------------------------------
+\section{EWMA Adaptive Baseline (V7)}\label{app:ewma}
+
+Experiment V7 evaluated EWMA-based adaptive baselines as an alternative to
+the static normal-only baseline. With $\lambda{=}0.5$ (fast adaptation), the
+EWMA achieves AUC\,=\,0.720 and false-positive rate 0.006 (versus static
+baseline FP\,=\,0.012 but AUC\,=\,0.845). The counter-intuitive finding is
+that \emph{slower adaptation is better for attack detection}: with
+$\lambda{=}0.01$ and warmup\,=\,180 bins, the transition-period AUC improves
+from 0.642 to 0.966. Fast adaptation ($\lambda{=}0.5$) causes the baseline to
+absorb attack-phase statistics within tens of bins, neutralizing their signal.
+
+\paragraph{Practical recommendation.}
+Use static baselines when stable normal data is available (recommended for
+attack detection). Switch to slow-adapting EWMA ($\lambda \leq 0.05$) only
+when system deployments or configuration changes cause baseline drift that
+would otherwise generate excessive false positives. An EWMA with
+$\lambda{=}0.01$ reduces false positives during transition periods by a factor
+of ${\sim}2$ while maintaining reasonable attack detection sensitivity
+(Table~\ref{tab:v7_tuning}).

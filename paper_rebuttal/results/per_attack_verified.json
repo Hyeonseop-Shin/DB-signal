@@ -1,0 +1,310 @@
+{
+  "description": "Per-attack TPR at Max-F1 threshold, verified computation",
+  "baseline_46dim_pca_spe_k30": {
+    "auc": 0.925558,
+    "max_f1": 0.9181,
+    "threshold": 0.001716,
+    "per_attack": {
+      "T1190": {
+        "n_events": 61646,
+        "n_detected": 48458,
+        "tpr": 0.7861
+      },
+      "T1110": {
+        "n_events": 970465,
+        "n_detected": 895381,
+        "tpr": 0.9226
+      },
+      "T1078": {
+        "n_events": 175,
+        "n_detected": 170,
+        "tpr": 0.9714
+      },
+      "T1059.004": {
+        "n_events": 48,
+        "n_detected": 46,
+        "tpr": 0.9583
+      },
+      "T1136": {
+        "n_events": 4,
+        "n_detected": 4,
+        "tpr": 1.0
+      },
+      "T1098": {
+        "n_events": 16,
+        "n_detected": 16,
+        "tpr": 1.0
+      },
+      "T1546": {
+        "n_events": 2,
+        "n_detected": 2,
+        "tpr": 1.0
+      },
+      "T1213": {
+        "n_events": 80056,
+        "n_detected": 63482,
+        "tpr": 0.793
+      },
+      "T1005": {
+        "n_events": 6,
+        "n_detected": 6,
+        "tpr": 1.0
+      },
+      "T1029": {
+        "n_events": 53,
+        "n_detected": 53,
+        "tpr": 1.0
+      },
+      "T1041": {
+        "n_events": 4,
+        "n_detected": 4,
+        "tpr": 1.0
+      },
+      "T1486": {
+        "n_events": 53,
+        "n_detected": 23,
+        "tpr": 0.434
+      },
+      "T1485": {
+        "n_events": 18,
+        "n_detected": 18,
+        "tpr": 1.0
+      },
+      "T1070": {
+        "n_events": 8,
+        "n_detected": 8,
+        "tpr": 1.0
+      }
+    }
+  },
+  "breakthrough_23dim_full": {
+    "auc": 0.975905,
+    "max_f1": 0.9495,
+    "threshold": 0.439454,
+    "per_attack": {
+      "T1190": {
+        "n_events": 61646,
+        "n_detected": 49639,
+        "tpr": 0.8052
+      },
+      "T1213": {
+        "n_events": 80056,
+        "n_detected": 54786,
+        "tpr": 0.6843
+      },
+      "T1110": {
+        "n_events": 970465,
+        "n_detected": 965757,
+        "tpr": 0.9951
+      },
+      "T1078": {
+        "n_events": 175,
+        "n_detected": 18,
+        "tpr": 0.1029
+      },
+      "T1098": {
+        "n_events": 16,
+        "n_detected": 4,
+        "tpr": 0.25
+      },
+      "T1029": {
+        "n_events": 53,
+        "n_detected": 11,
+        "tpr": 0.2075
+      },
+      "T1136": {
+        "n_events": 4,
+        "n_detected": 2,
+        "tpr": 0.5
+      },
+      "T1546": {
+        "n_events": 2,
+        "n_detected": 1,
+        "tpr": 0.5
+      },
+      "T1059.004": {
+        "n_events": 48,
+        "n_detected": 3,
+        "tpr": 0.0625
+      },
+      "T1005": {
+        "n_events": 6,
+        "n_detected": 0,
+        "tpr": 0.0
+      },
+      "T1486": {
+        "n_events": 53,
+        "n_detected": 1,
+        "tpr": 0.0189
+      },
+      "T1485": {
+        "n_events": 18,
+        "n_detected": 7,
+        "tpr": 0.3889
+      },
+      "T1070": {
+        "n_events": 8,
+        "n_detected": 0,
+        "tpr": 0.0
+      },
+      "T1041": {
+        "n_events": 4,
+        "n_detected": 0,
+        "tpr": 0.0
+      }
+    }
+  },
+  "ensemble_weighted_09E_01B": {
+    "auc": 0.969839,
+    "max_f1": 0.928,
+    "per_attack": {
+      "T1190": {
+        "n_events": 61646,
+        "n_detected": 61557,
+        "tpr": 0.9986
+      },
+      "T1213": {
+        "n_events": 80056,
+        "n_detected": 79953,
+        "tpr": 0.9987
+      },
+      "T1110": {
+        "n_events": 970465,
+        "n_detected": 970465,
+        "tpr": 1.0
+      },
+      "T1078": {
+        "n_events": 175,
+        "n_detected": 82,
+        "tpr": 0.4686
+      },
+      "T1098": {
+        "n_events": 16,
+        "n_detected": 14,
+        "tpr": 0.875
+      },
+      "T1029": {
+        "n_events": 53,
+        "n_detected": 22,
+        "tpr": 0.4151
+      },
+      "T1136": {
+        "n_events": 4,
+        "n_detected": 4,
+        "tpr": 1.0
+      },
+      "T1546": {
+        "n_events": 2,
+        "n_detected": 2,
+        "tpr": 1.0
+      },
+      "T1059.004": {
+        "n_events": 48,
+        "n_detected": 36,
+        "tpr": 0.75
+      },
+      "T1005": {
+        "n_events": 6,
+        "n_detected": 6,
+        "tpr": 1.0
+      },
+      "T1486": {
+        "n_events": 53,
+        "n_detected": 22,
+        "tpr": 0.4151
+      },
+      "T1485": {
+        "n_events": 18,
+        "n_detected": 9,
+        "tpr": 0.5
+      },
+      "T1070": {
+        "n_events": 8,
+        "n_detected": 0,
+        "tpr": 0.0
+      },
+      "T1041": {
+        "n_events": 4,
+        "n_detected": 2,
+        "tpr": 0.5
+      }
+    }
+  },
+  "ext_pca_14dim_k3": {
+    "auc": 0.950017,
+    "max_f1": 0.9527,
+    "per_attack": {
+      "T1190": {
+        "n_events": 61646,
+        "n_detected": 60762,
+        "tpr": 0.9857
+      },
+      "T1213": {
+        "n_events": 80056,
+        "n_detected": 79384,
+        "tpr": 0.9916
+      },
+      "T1110": {
+        "n_events": 970465,
+        "n_detected": 970465,
+        "tpr": 1.0
+      },
+      "T1078": {
+        "n_events": 175,
+        "n_detected": 82,
+        "tpr": 0.4686
+      },
+      "T1098": {
+        "n_events": 16,
+        "n_detected": 14,
+        "tpr": 0.875
+      },
+      "T1029": {
+        "n_events": 53,
+        "n_detected": 22,
+        "tpr": 0.4151
+      },
+      "T1136": {
+        "n_events": 4,
+        "n_detected": 4,
+        "tpr": 1.0
+      },
+      "T1546": {
+        "n_events": 2,
+        "n_detected": 2,
+        "tpr": 1.0
+      },
+      "T1059.004": {
+        "n_events": 48,
+        "n_detected": 18,
+        "tpr": 0.375
+      },
+      "T1005": {
+        "n_events": 6,
+        "n_detected": 3,
+        "tpr": 0.5
+      },
+      "T1486": {
+        "n_events": 53,
+        "n_detected": 22,
+        "tpr": 0.4151
+      },
+      "T1485": {
+        "n_events": 18,
+        "n_detected": 9,
+        "tpr": 0.5
+      },
+      "T1070": {
+        "n_events": 8,
+        "n_detected": 0,
+        "tpr": 0.0
+      },
+      "T1041": {
+        "n_events": 4,
+        "n_detected": 2,
+        "tpr": 0.5
+      }
+    }
+  },
+  "elapsed_seconds": 2.2
+}

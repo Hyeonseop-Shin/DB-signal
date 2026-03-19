@@ -1,0 +1,93 @@
+{
+  "experiment": "enhanced_pipeline_v2",
+  "elapsed": 70.21080780029297,
+  "baselines": {
+    "V2 SampEn (tuned)": 0.846,
+    "V3 PCA+SPE Track A": 0.769,
+    "V3 PCA+SPE Track B": 0.937,
+    "V4 CUSUM (tuned)": 0.847
+  },
+  "results": {
+    "single_10s": {
+      "method": "PCA+SPE (10s)",
+      "auc": 0.811646174863388,
+      "dim": 36
+    },
+    "single_30s": {
+      "method": "PCA+SPE (30s)",
+      "auc": 0.782702538379693,
+      "dim": 36
+    },
+    "single_60s": {
+      "method": "PCA+SPE (60s)",
+      "auc": 0.7227504478434614,
+      "dim": 36
+    },
+    "single_60s+TE": {
+      "method": "PCA+SPE (60s+TE)",
+      "auc": 0.7319829130494695,
+      "dim": 66
+    },
+    "single_300s": {
+      "method": "PCA+SPE (300s)",
+      "auc": 0.6505681818181819,
+      "dim": 36
+    },
+    "ensemble_all": {
+      "method": "ensemble (all)",
+      "auc_avg": 0.6637729089155299,
+      "auc_cusum": 0.5640071654953838,
+      "components": [
+        "10s",
+        "30s",
+        "60s",
+        "60s+TE",
+        "300s"
+      ]
+    },
+    "ensemble_multi-res (no TE)": {
+      "method": "ensemble (multi-res (no TE))",
+      "auc_avg": 0.6586743833540031,
+      "auc_cusum": 0.5640071654953838,
+      "components": [
+        "10s",
+        "30s",
+        "60s",
+        "300s"
+      ]
+    },
+    "ensemble_60s+TE only": {
+      "method": "ensemble (60s+TE only)",
+      "auc_avg": 0.7306738321620504,
+      "auc_cusum": 0.6146479261402782,
+      "components": [
+        "60s",
+        "60s+TE"
+      ]
+    },
+    "ensemble_10s+60s": {
+      "method": "ensemble (10s+60s)",
+      "auc_avg": 0.7255753066005236,
+      "auc_cusum": 0.6186440677966101,
+      "components": [
+        "10s",
+        "60s"
+      ]
+    },
+    "ensemble_10s+60s+TE": {
+      "method": "ensemble (10s+60s+TE)",
+      "auc_avg": 0.7306738321620504,
+      "auc_cusum": 0.6186440677966101,
+      "components": [
+        "10s",
+        "60s",
+        "60s+TE"
+      ]
+    }
+  },
+  "best": {
+    "key": "single_10s",
+    "method": "PCA+SPE (10s)",
+    "auc": 0.811646174863388
+  }
+}

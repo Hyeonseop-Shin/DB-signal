@@ -1,0 +1,42 @@
+\section{Conclusion}\label{sec:conclusion}
+
+Per-event feature analysis faces an empirical detection ceiling in database
+anomaly detection: 66.7\% of attack events are statistically
+indistinguishable from normal traffic, with T1110 brute-force (87.2\% of
+attacks) exhibiting an SPE ratio of only $1.7\times$. The ceiling is
+structural---Isolation Forest (0.818), OCSVM (0.665), and deep autoencoders
+(FAE: 0.837, LSTM-AE: 0.770) all fall below PCA+SPE (0.926)---and arises
+because discriminative signal resides in temporal, session, and content
+modalities discarded by per-event extraction.
+
+Our analysis yields four contributions:
+(1)~a \emph{per-event detection ceiling} empirically bounded at
+AUC\,=\,0.926, confirmed by agreement of eight algorithms with different
+inductive biases (including three deep learning models)---the root cause is
+66.7\% feature-space overlap driven by
+brute-force attacks (T1110) with near-unity SPE ratios;
+(2)~a \emph{modality decomposition} of the missing attack signal into three
+candidate modalities---temporal (set-level event rates), session
+(sequence-level patterns), and content (query text markers)---of which the
+first two prove effective, with per-modality contributions quantified
+through ablation~\cite{delong1988comparing};
+(3)~\emph{cross-dataset validation} of the PCA+SPE core across three
+datasets---DB-Forensic-Hybrid (14.5M events, 14 MITRE ATT\&CK
+techniques~\cite{mitre2024attack}), SMD~\cite{su2019omnianomaly}
+(PA-F1\,=\,0.916), and DBPA~\cite{huang2023dbpa}---exceeding OmniAnomaly
+and USAD~\cite{audibert2020usad} without deep learning; the multi-modal
+ensemble framework is further validated on SMD (mean AUC $+$0.065, 28/28
+servers improved);
+(4)~a \emph{spectral applicability criterion}: session-level spectral
+analysis yields zero marginal gain when 97\% of sessions have $L{=}1$,
+establishing a transferable prerequisite ($\Pr[L \geq 4] > 0.20$) for
+spectral methods on session-structured data.
+
+\paragraph{Future work.}
+Future directions include:
+validation on production database logs and additional platforms beyond PostgreSQL,
+online deployment with streaming PCA and adaptive thresholding, extension to
+distributed databases where Transfer
+Entropy~\cite{schreiber2000transfer} across nodes could detect coordinated
+attacks, and integration with LLM-based query understanding for improved
+SQL injection detection beyond keyword matching.

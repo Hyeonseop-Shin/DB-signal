@@ -1,0 +1,154 @@
+{
+  "experiment": "V9_transfer_entropy_augmented",
+  "data": "labeled_train + augmented (include_augmented=True)",
+  "parameters": {
+    "normal_bins": 799,
+    "normal_channels": [
+      "CONNECT",
+      "CONNECT_FAILED",
+      "QUERY__general",
+      "QUERY__slow"
+    ],
+    "normal_n_bins": 8,
+    "labeled_channels": [
+      "QUERY",
+      "CONNECT",
+      "AUTH_FAILURE",
+      "CONNECT_FAILED",
+      "SERVER_WARNING",
+      "QUIT"
+    ],
+    "labeled_bins_total": 2096,
+    "rolling_window": 120,
+    "rolling_step": 30,
+    "rolling_n_bins": 4
+  },
+  "normal_te_matrix": {
+    "channels": [
+      "CONNECT",
+      "CONNECT_FAILED",
+      "QUERY__general",
+      "QUERY__slow"
+    ],
+    "values": [
+      [
+        0.0,
+        0.041309556614564036,
+        0.1389396666921996,
+        0.13939646866788946
+      ],
+      [
+        0.01093782029467194,
+        0.0,
+        0.13092068804041412,
+        0.1288021611335084
+      ],
+      [
+        0.050179294225963456,
+        0.04073374076627034,
+        0.0,
+        0.010090186128852263
+      ],
+      [
+        0.043735054796053774,
+        0.03907545438475113,
+        0.0034683659344355577,
+        0.0
+      ]
+    ],
+    "total_te": 0.7775884576795741,
+    "pairs_above_01": 4
+  },
+  "attack_te_matrix": {
+    "channels": [
+      "QUERY",
+      "CONNECT",
+      "AUTH_FAILURE",
+      "CONNECT_FAILED",
+      "SERVER_WARNING",
+      "QUIT"
+    ],
+    "values": [
+      [
+        0.0,
+        0.015550805000630774,
+        0.05107693190469442,
+        0.05107693190469442,
+        0.05493719409037068,
+        0.044428205695823175
+      ],
+      [
+        0.13348505147422252,
+        0.0,
+        0.2024940896749854,
+        0.2024940896749854,
+        0.07484592445573401,
+        0.10771876172003703
+      ],
+      [
+        0.13182810419952506,
+        0.1578995397215892,
+        0.0,
+        0.0,
+        0.12446506234581323,
+        0.14298658567634748
+      ],
+      [
+        0.13182810419952506,
+        0.1578995397215892,
+        0.0,
+        0.0,
+        0.12446506234581323,
+        0.14298658567634748
+      ],
+      [
+        0.07638061663435414,
+        0.22830491563670963,
+        0.30912295372036525,
+        0.30912295372036525,
+        0.0,
+        0.06157756401438963
+      ],
+      [
+        0.0622596750133847,
+        0.046795597616459794,
+        0.04985885792402467,
+        0.04985885792402467,
+        0.040262100580893634,
+        0.0
+      ]
+    ],
+    "window_index": 11
+  },
+  "rolling_analysis": {
+    "n_windows": 66,
+    "n_normal_windows": 32,
+    "n_attack_windows": 34,
+    "normal_total_te_mean": 0.7888980319601274,
+    "normal_total_te_std": 0.9097780466738601,
+    "attack_total_te_mean": 0.8382676367429422,
+    "attack_total_te_std": 0.8355786347933997,
+    "mannwhitney_stat": 487.0,
+    "mannwhitney_p": 0.46831826329927073
+  },
+  "best_changing_pair": {
+    "source": "CONNECT_FAILED",
+    "target": "AUTH_FAILURE",
+    "normal_mean_te": 0.003776295939892472,
+    "attack_mean_te": 0.012221354778138625,
+    "relative_change": 2.236333896769021
+  },
+  "criteria": {
+    "te_nontrivial": true,
+    "te_significant_change": "False",
+    "pair_change_gt_50pct": true
+  },
+  "comparison_vs_original": {
+    "mannwhitney_p": {
+      "original": 9.2e-05,
+      "augmented": 0.46831826329927073,
+      "both_significant": false
+    }
+  },
+  "verdict": "PARTIAL_PASS"
+}

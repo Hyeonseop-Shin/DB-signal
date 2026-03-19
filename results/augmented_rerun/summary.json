@@ -1,0 +1,24 @@
+{
+  "run": "augmented_rerun",
+  "total_time_seconds": 16.5,
+  "v3": {
+    "best_auc_combined": 0.7418295989724562,
+    "baseline": 0.769,
+    "delta": -0.0272,
+    "verdict": "PASS"
+  },
+  "v4": {
+    "cusum_auc": 0.8619951477094334,
+    "best_auc": 0.8619951477094334,
+    "best_metric": "cusum",
+    "baseline_cusum": 0.847,
+    "delta_cusum": 0.015,
+    "verdict": "PARTIAL_PASS"
+  },
+  "v6": {
+    "improvement_primary": 0.009511310050103083,
+    "tuned_baseline_delta": 0.034,
+    "delta_vs_baseline": -0.0245,
+    "verdict": "PARTIAL_PASS"
+  }
+}

@@ -1,0 +1,120 @@
+\section{Introduction}\label{sec:introduction}
+
+Database systems are primary custodians of sensitive data, and their compromise
+constitutes one of the most consequential security incidents an organization
+can face. As attacks grow in sophistication---from credential brute-forcing
+(MITRE ATT\&CK T1110)~\citep{mitre2024attack} through SQL injection (T1190) to
+insider data staging (T1213)---traditional rule-based monitoring proves
+increasingly brittle, requiring continuous manual update to match evolving
+adversary tactics. Consequently, data-driven anomaly detection on transaction
+logs has been widely pursued, extracting per-event feature vectors and applying
+unsupervised scoring such as Isolation Forest~\citep{liu2008isolation},
+One-Class SVM~\citep{scholkopf2001ocsvm}, or deep models like
+DeepLog~\citep{du2017deeplog} and LogBERT~\citep{guo2021logbert}.
+
+\paragraph{The per-event detection ceiling.}
+We demonstrate that per-event feature analysis faces a fundamental
+\emph{detection ceiling} in database transaction monitoring. Extracting a
+46-dimensional feature vector $\mathbf{x}_i \in \mathbb{R}^{46}$ per event
+(query timing, row counts, byte volumes, protocol metadata) and fitting
+PCA+SPE on normal-only data yields AUC~$= 0.926$---yet \textbf{66.7\% of
+attack events} produce SPE values below the 95th percentile of the normal
+distribution. The root cause is attack-type composition: brute-force attacks
+(T1110, 87.2\% of all attacks) exhibit an SPE ratio of only $1.7\times$
+relative to normal events. This is not a failure of the particular algorithm
+chosen---Isolation Forest achieves AUC\,=\,0.818, OCSVM 0.665, Feedforward
+AE 0.838, LSTM-AE 0.770---but a property of the \emph{feature space} itself.
+
+\paragraph{Key insight: multi-modal signatures.}
+The attack signal for dominant techniques resides not in per-event features but
+in orthogonal modalities. T1110 manifests as a \emph{temporal burst} of up to
+5{,}568 authentication events within a 10-second window (versus ${\sim}1$
+normally), a rate ratio exceeding $4{,}000\times$ that is entirely invisible to
+any per-event scoring function. T1190 (SQL injection) is revealed through
+\emph{query content}---\texttt{UNION SELECT}, \texttt{SLEEP()},
+\texttt{information\_schema} references that appear with lift ratios of up to
+$334\times$ over normal traffic but whose presence leaves numeric features
+(query timing, row counts) unchanged. T1213 (data staging) shows anomalous user
+concentration (99.9\% of events from a single account \texttt{dvwa}), a
+session-level property inaccessible from any per-event feature. These three
+modalities---temporal, session, content---are systematically discarded by
+per-event extraction, and their absence constitutes the detection ceiling.
+
+\paragraph{Signal-domain analysis for database transactions.}
+Signal processing transforms---DWT~\citep{barford2002signal},
+FFT~\citep{welch1967use}, entropy
+measures~\citep{richman2000sample}---have been extensively validated for
+network traffic anomaly
+detection~\citep{barford2002signal,lakhina2004diagnosing}, yet never
+systematically applied to database transaction monitoring, where structured,
+multi-typed events and causal dependencies create unique challenges and
+opportunities. We carry out the first systematic evaluation of seven
+signal-domain methods (DWT, FFT, SampEn, Transfer Entropy, Matrix Profile,
+Graph Spectral, PCA subspace) across 9 experiments and 913+ parameter
+configurations, establishing which methods work, why they work, and---equally
+importantly---why some fail.
+
+\paragraph{Our approach and results.}
+We propose a multi-modal signal analysis framework with three orthogonal
+channels: (A)~extended PCA with signal-domain features, (B)~temporal and
+session-level scoring, and (C)~query content analysis, combined through
+z-normalized weighted fusion. On DB-Forensic-Hybrid (14.5M events, 14 MITRE
+ATT\&CK techniques), the unsupervised configuration achieves
+AUC~$= 0.949$ (CI: $[0.947, 0.951]$), breaking the $0.926$ ceiling without
+any domain-specific knowledge. The knowledge-augmented ensemble reaches
+AUC~$= 0.976$ (CI: $[0.975, 0.977]$), with ablation demonstrating that
+unsupervised signal alone is stronger than knowledge-only (AUC\,=\,0.934),
+confirming domain knowledge \emph{complements} rather than \emph{drives}
+performance. Both are validated by LOSO 8-fold cross-validation (mean
+AUC~$= 0.937 \pm 0.039$) and cross-domain evaluation on the Server Machine
+Dataset~\citep{su2019omnianomaly} (PA-F1~$= 0.916$). All improvements are
+statistically significant (DeLong $p < 0.001$)~\citep{delong1988comparing}.
+
+We additionally report a principled negative result: Signal-Conditioned Session
+Spectral Anomaly Detection (SCSSAD), which applies wavelet transforms to
+within-session feature sequences, achieves AUC\,=\,0.951 but ablation reveals
+the spectral components contribute zero marginal gain---the improvement is
+entirely attributable to session-mean denoising, because 97\% of sessions have
+length $L\!=\!1$ making DWT coefficients degenerate. This negative result
+carries a general implication: spectral transforms require sufficient sequence
+length diversity in the training data.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+  \item \textbf{Modality gap analysis}: first quantitative characterization of
+    the per-event detection ceiling---66.7\% of attacks indistinguishable at
+    the event level---with identification of the responsible modalities (temporal,
+    session, content) and per-attack SPE analysis across all 14 MITRE ATT\&CK
+    techniques in the dataset.
+  \item \textbf{Signal-domain verification}: first systematic evaluation of
+    seven signal-domain methods for database monitoring, spanning 9~experiments
+    with 913+ hyperparameter configurations; establishes
+    that \emph{resolution parameters} dominate performance variation over
+    algorithm choice.
+  \item \textbf{Multi-modal ensemble}: three-channel architecture achieving
+    AUC\,=\,0.976 (knowledge-augmented) and 0.949 (unsupervised), with
+    ablation confirming complementary channel contributions and a
+    four-configuration unsupervised/knowledge separation study confirming genuine
+    signal-domain contribution.
+  \item \textbf{Cross-domain validation}: PA-F1~$= 0.916$ on SMD
+    (28~servers), exceeding OmniAnomaly and USAD without deep learning or
+    domain-specific tuning.
+  \item \textbf{Principled negative result}: SCSSAD demonstrates that
+    session-length distribution is a prerequisite for spectral analysis;
+    97\% $L\!=\!1$ sessions cause degenerate DWT coefficients, with
+    session-mean denoising accounting for the entire apparent gain.
+\end{enumerate}
+
+\paragraph{Paper organization.}
+Section~\ref{sec:related_work} surveys related work.
+Section~\ref{sec:problem_analysis} formalizes the detection ceiling with
+distribution overlap analysis.
+Section~\ref{sec:methodology} presents the multi-modal framework.
+Section~\ref{sec:experimental_setup} describes datasets, baselines, and
+evaluation protocol.
+Section~\ref{sec:results} reports main results, ablation, separation study,
+and cross-domain validation.
+Section~\ref{sec:discussion} analyzes SCSSAD, limitations, and deployment
+considerations.
+Section~\ref{sec:conclusion} concludes with future work.
+Appendices provide full hyperparameter tuning tables and per-server SMD results.

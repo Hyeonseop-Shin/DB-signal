@@ -1,0 +1,186 @@
+DBSignal Hyperparameter Tuning: V3 + V4
+======================================================================
+Output directory: /workspace/dbsignal/results/tuning
+
+######################################################################
+V3 HYPERPARAMETER TUNING: Composite PCA
+######################################################################
+
+============================================================
+V3 Track A: DWT Feature Sweeps
+============================================================
+  Loading normal_only data...
+  Loading labeled/train data...
+  Normal TS shape: (1019, 6)  Labeled TS shape: (2096, 6)
+
+  [A1] Sweeping window_size (pca_k=8, wavelet=db4)...
+/workspace/dbsignal/.venv/lib/python3.12/site-packages/pywt/_multilevel.py:43: UserWarning: Level value of 4 is too high: all coefficients will experience boundary effects.
+  warnings.warn(
+/workspace/dbsignal/.venv/lib/python3.12/site-packages/pywt/_multilevel.py:43: UserWarning: Level value of 4 is too high: all coefficients will experience boundary effects.
+  warnings.warn(
+    win= 16 step=4: AUC_SPE=0.7828  AUC_T2=0.7236  AUC_comb=0.7526  (6.9s)
+/workspace/dbsignal/.venv/lib/python3.12/site-packages/pywt/_multilevel.py:43: UserWarning: Level value of 4 is too high: all coefficients will experience boundary effects.
+  warnings.warn(
+    win= 24 step=6: AUC_SPE=0.7584  AUC_T2=0.7440  AUC_comb=0.7479  (6.7s)
+/workspace/dbsignal/.venv/lib/python3.12/site-packages/pywt/_multilevel.py:43: UserWarning: Level value of 4 is too high: all coefficients will experience boundary effects.
+  warnings.warn(
+    win= 32 step=8: AUC_SPE=0.7257  AUC_T2=0.7374  AUC_comb=0.7197  (6.6s)
+/workspace/dbsignal/.venv/lib/python3.12/site-packages/pywt/_multilevel.py:43: UserWarning: Level value of 4 is too high: all coefficients will experience boundary effects.
+  warnings.warn(
+    win= 48 step=12: AUC_SPE=0.7032  AUC_T2=0.7179  AUC_comb=0.7016  (6.6s)
+/workspace/dbsignal/.venv/lib/python3.12/site-packages/pywt/_multilevel.py:43: UserWarning: Level value of 4 is too high: all coefficients will experience boundary effects.
+  warnings.warn(
+    win= 64 step=16: AUC_SPE=0.6475  AUC_T2=0.6725  AUC_comb=0.6450  (6.5s)
+
+  [A2] Sweeping pca_k (window=32, step=8, wavelet=db4)...
+/workspace/dbsignal/.venv/lib/python3.12/site-packages/pywt/_multilevel.py:43: UserWarning: Level value of 4 is too high: all coefficients will experience boundary effects.
+  warnings.warn(
+    k=  2: AUC_SPE=0.7249  AUC_T2=0.7152  AUC_comb=0.7068  n95=8  (0.0s)
+    k=  3: AUC_SPE=0.7228  AUC_T2=0.7121  AUC_comb=0.7096  n95=8  (0.0s)
+    k=  4: AUC_SPE=0.7227  AUC_T2=0.7092  AUC_comb=0.7151  n95=8  (0.0s)
+    k=  5: AUC_SPE=0.7246  AUC_T2=0.7147  AUC_comb=0.7140  n95=8  (0.0s)
+    k=  6: AUC_SPE=0.7248  AUC_T2=0.7210  AUC_comb=0.7153  n95=8  (0.0s)
+    k=  7: AUC_SPE=0.7250  AUC_T2=0.7211  AUC_comb=0.7178  n95=8  (0.0s)
+    k=  8: AUC_SPE=0.7257  AUC_T2=0.7374  AUC_comb=0.7197  n95=8  (0.0s)
+    k= 10: AUC_SPE=0.7267  AUC_T2=0.7480  AUC_comb=0.7201  n95=8  (0.0s)
+    k= 12: AUC_SPE=0.7293  AUC_T2=0.7635  AUC_comb=0.7241  n95=8  (0.0s)
+    k= 15: AUC_SPE=0.7316  AUC_T2=0.7633  AUC_comb=0.7277  n95=8  (0.0s)
+    k= 20: AUC_SPE=0.7387  AUC_T2=0.7659  AUC_comb=0.7331  n95=8  (0.0s)
+    k= 25: AUC_SPE=0.7314  AUC_T2=0.7409  AUC_comb=0.7364  n95=8  (0.0s)
+
+  [A3] Sweeping wavelet (window=32, step=8, pca_k=8)...
+    haar    : AUC_SPE=0.7345  AUC_T2=0.7667  AUC_comb=0.7271  (0.1s)
+/workspace/dbsignal/.venv/lib/python3.12/site-packages/pywt/_multilevel.py:43: UserWarning: Level value of 4 is too high: all coefficients will experience boundary effects.
+  warnings.warn(
+    db2     : AUC_SPE=0.7227  AUC_T2=0.7446  AUC_comb=0.7239  (0.1s)
+/workspace/dbsignal/.venv/lib/python3.12/site-packages/pywt/_multilevel.py:43: UserWarning: Level value of 4 is too high: all coefficients will experience boundary effects.
+  warnings.warn(
+    db4     : AUC_SPE=0.7257  AUC_T2=0.7374  AUC_comb=0.7197  (0.1s)
+/workspace/dbsignal/.venv/lib/python3.12/site-packages/pywt/_multilevel.py:43: UserWarning: Level value of 4 is too high: all coefficients will experience boundary effects.
+  warnings.warn(
+    db8     : AUC_SPE=0.7312  AUC_T2=0.7389  AUC_comb=0.7264  (0.1s)
+
+  [A4] Scoring method comparison across all pca_k (window=32, db4)...
+    scoring=spe      k=  2: AUC=0.7249
+    scoring=t2       k=  2: AUC=0.7152
+    scoring=combined k=  2: AUC=0.7068
+    scoring=spe      k=  3: AUC=0.7228
+    scoring=t2       k=  3: AUC=0.7121
+    scoring=combined k=  3: AUC=0.7096
+    scoring=spe      k=  4: AUC=0.7227
+    scoring=t2       k=  4: AUC=0.7092
+    scoring=combined k=  4: AUC=0.7151
+    scoring=spe      k=  5: AUC=0.7246
+    scoring=t2       k=  5: AUC=0.7147
+    scoring=combined k=  5: AUC=0.7140
+    scoring=spe      k=  6: AUC=0.7248
+    scoring=t2       k=  6: AUC=0.7210
+    scoring=combined k=  6: AUC=0.7153
+    scoring=spe      k=  7: AUC=0.7250
+    scoring=t2       k=  7: AUC=0.7211
+    scoring=combined k=  7: AUC=0.7178
+    scoring=spe      k=  8: AUC=0.7257
+    scoring=t2       k=  8: AUC=0.7374
+    scoring=combined k=  8: AUC=0.7197
+    scoring=spe      k= 10: AUC=0.7267
+    scoring=t2       k= 10: AUC=0.7480
+    scoring=combined k= 10: AUC=0.7201
+    scoring=spe      k= 12: AUC=0.7293
+    scoring=t2       k= 12: AUC=0.7635
+    scoring=combined k= 12: AUC=0.7241
+    scoring=spe      k= 15: AUC=0.7316
+    scoring=t2       k= 15: AUC=0.7633
+    scoring=combined k= 15: AUC=0.7277
+    scoring=spe      k= 20: AUC=0.7387
+    scoring=t2       k= 20: AUC=0.7659
+    scoring=combined k= 20: AUC=0.7331
+    scoring=spe      k= 25: AUC=0.7314
+    scoring=t2       k= 25: AUC=0.7409
+    scoring=combined k= 25: AUC=0.7364
+
+============================================================
+V3 Track B: features_v3 Sweeps
+============================================================
+  Loading features_v3/train_features.npy (mmap)...
+  Shape: (6326705, 46), labels: (6326705,)
+  Normal: 4581535, Attack: 1745170
+  continuous_only dims: 27 features (excluding one-hot dims 0-7, 32-42)
+
+  [B1] Sweeping pca_k × normal_sample_size × feature_subset...
+
+    subset=all_46 (d=46), n_normal=10000
+      k=  2: AUC_SPE=0.9043  AUC_T2=0.8145  AUC_comb=0.8311  n95=21
+      k=  3: AUC_SPE=0.9047  AUC_T2=0.8232  AUC_comb=0.8474  n95=21
+      k=  5: AUC_SPE=0.9165  AUC_T2=0.8324  AUC_comb=0.8535  n95=21
+      k=  8: AUC_SPE=0.9263  AUC_T2=0.8310  AUC_comb=0.8572  n95=21
+      k= 10: AUC_SPE=0.9273  AUC_T2=0.8333  AUC_comb=0.8682  n95=21
+      k= 15: AUC_SPE=0.9383  AUC_T2=0.8772  AUC_comb=0.8873  n95=21
+      k= 20: AUC_SPE=0.8924  AUC_T2=0.9046  AUC_comb=0.9075  n95=21
+      k= 25: AUC_SPE=0.8682  AUC_T2=0.9261  AUC_comb=0.9322  n95=21
+      k= 30: AUC_SPE=0.9080  AUC_T2=0.9355  AUC_comb=0.9365  n95=21
+      k= 35: AUC_SPE=0.9097  AUC_T2=0.9356  AUC_comb=0.9366  n95=21
+
+    subset=continuous_only (d=27), n_normal=10000
+      k=  2: AUC_SPE=0.8984  AUC_T2=0.7994  AUC_comb=0.8209  n95=11
+      k=  3: AUC_SPE=0.9021  AUC_T2=0.8324  AUC_comb=0.8550  n95=11
+      k=  5: AUC_SPE=0.9052  AUC_T2=0.8317  AUC_comb=0.8610  n95=11
+      k=  8: AUC_SPE=0.9274  AUC_T2=0.8319  AUC_comb=0.8685  n95=11
+      k= 10: AUC_SPE=0.8736  AUC_T2=0.8904  AUC_comb=0.9041  n95=11
+      k= 15: AUC_SPE=0.8540  AUC_T2=0.9096  AUC_comb=0.9067  n95=11
+/workspace/dbsignal/src/experiments/run_tuning_v3_v4.py:181: RuntimeWarning: invalid value encountered in divide
+  normal_t2 = np.sum(normal_scores_t ** 2 / eigenvalues, axis=1)
+/workspace/dbsignal/src/experiments/run_tuning_v3_v4.py:182: RuntimeWarning: divide by zero encountered in divide
+  test_t2 = np.sum(test_scores_t ** 2 / eigenvalues, axis=1)
+/workspace/dbsignal/src/experiments/run_tuning_v3_v4.py:182: RuntimeWarning: invalid value encountered in divide
+  test_t2 = np.sum(test_scores_t ** 2 / eigenvalues, axis=1)
+/workspace/dbsignal/.venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:83: RuntimeWarning: invalid value encountered in reduce
+  return ufunc.reduce(obj, axis, dtype, out, **passkwargs)
+Traceback (most recent call last):
+  File "/workspace/dbsignal/src/experiments/run_tuning_v3_v4.py", line 934, in <module>
+    main()
+  File "/workspace/dbsignal/src/experiments/run_tuning_v3_v4.py", line 913, in main
+    v3_report = run_v3_tuning()
+                ^^^^^^^^^^^^^^^
+  File "/workspace/dbsignal/src/experiments/run_tuning_v3_v4.py", line 480, in run_v3_tuning
+    track_b = run_v3_track_b_sweep()
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/dbsignal/src/experiments/run_tuning_v3_v4.py", line 437, in run_v3_track_b_sweep
+    result = pca_scores_fast(ns, ts_data, test_labels, k=k, pca_full_cached=pca_full)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/dbsignal/src/experiments/run_tuning_v3_v4.py", line 191, in pca_scores_fast
+    auc_t2 = float(roc_auc_score(test_labels, test_t2))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/dbsignal/.venv/lib/python3.12/site-packages/sklearn/utils/_param_validation.py", line 218, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/dbsignal/.venv/lib/python3.12/site-packages/sklearn/metrics/_ranking.py", line 683, in roc_auc_score
+    y_score = check_array(y_score, ensure_2d=False)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/dbsignal/.venv/lib/python3.12/site-packages/sklearn/utils/validation.py", line 1074, in check_array
+    _assert_all_finite(
+  File "/workspace/dbsignal/.venv/lib/python3.12/site-packages/sklearn/utils/validation.py", line 133, in _assert_all_finite
+    _assert_all_finite_element_wise(
+  File "/workspace/dbsignal/.venv/lib/python3.12/site-packages/sklearn/utils/validation.py", line 182, in _assert_all_finite_element_wise
+    raise ValueError(msg_err)
+ValueError: Input contains NaN.
+054  (0.1s)
+    feature_set=fft_only            : macro_f1=0.8895  (0.1s)
+    feature_set=dwt+fft             : macro_f1=0.8895  (0.1s)
+    feature_set=dwt+fft+stats       : macro_f1=0.9003  (0.2s)
+
+[Sweep 5/5] n_fft_bins (window=default, db4, k=5, dwt+fft)
+    n_fft_bins=  5: macro_f1=0.9253  (0.1s)
+    n_fft_bins= 10: macro_f1=0.9178  (0.1s)
+    n_fft_bins= 20: macro_f1=0.8895  (0.1s)
+    n_fft_bins= 30: macro_f1=0.9144  (0.1s)
+Saved: /workspace/dbsignal/results/tuning/v5_tuning.json
+
+  V5 tuning complete: 21 entries across 5 sweeps
+
+============================================================
+All tuning complete in 81.1s (1.4 min)
+Results saved to: /workspace/dbsignal/results/tuning
+  /workspace/dbsignal/results/tuning/v1_tuning.json
+  /workspace/dbsignal/results/tuning/v2_tuning.json
+  /workspace/dbsignal/results/tuning/v5_tuning.json
+============================================================

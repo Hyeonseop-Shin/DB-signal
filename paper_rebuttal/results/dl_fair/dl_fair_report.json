@@ -1,0 +1,113 @@
+{
+  "experiment": "Fair DL Baseline Comparison with Optuna HP Tuning",
+  "purpose": "Address reviewer concern: give DL models 200K training events and 30 Optuna trials each to show ceiling holds",
+  "timestamp": "2026-03-19T23:18:48",
+  "elapsed_sec": 11566.6,
+  "device": "cuda:0",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "config": {
+    "n_train": 200000,
+    "n_trials_per_model": 30,
+    "max_epochs": 200,
+    "early_stop_patience": 20,
+    "val_fraction": 0.2,
+    "seed": 42,
+    "feature_dim": 46
+  },
+  "data_summary": {
+    "train_normal_fit": 200000,
+    "train_split": 160000,
+    "val_split": 40000,
+    "test_total": 1919768,
+    "test_normal": 807214,
+    "test_anomaly": 1112554
+  },
+  "results": {
+    "FAE": {
+      "auc_roc": 0.7524628303796552,
+      "pr_auc": 0.8115712604942686,
+      "best_f1": 0.7812451425474808,
+      "tpr_at_fpr1pct": 0.010889359078300919,
+      "auc_ci_95": [
+        0.7498328731912501,
+        0.7540790599512499
+      ],
+      "tune_time_sec": 1708.3,
+      "retrain_time_sec": 41.9,
+      "best_params": {
+        "hidden_dims_idx": 1,
+        "lr": 0.0018246792148607178,
+        "dropout": 0.06709515298517008,
+        "batch_size": 1024
+      },
+      "original_auc": 0.837,
+      "n_trials": 30
+    },
+    "Deep SVDD": {
+      "auc_roc": 0.5659119097567111,
+      "pr_auc": 0.7506993628982546,
+      "best_f1": 0.7390206328342407,
+      "tpr_at_fpr1pct": 0.22004504949872097,
+      "auc_ci_95": [
+        0.5645718619650001,
+        0.5693381186637502
+      ],
+      "tune_time_sec": 2693.0,
+      "retrain_time_sec": 95.5,
+      "best_params": {
+        "hidden_dims_idx": 0,
+        "lr": 0.00016396893992003973,
+        "weight_decay": 0.0001237305154472639,
+        "batch_size": 1024
+      },
+      "original_auc": 0.763,
+      "n_trials": 30
+    },
+    "Transformer AE": {
+      "auc_roc": 0.9058243064426846,
+      "pr_auc": 0.856744956660727,
+      "best_f1": 0.9292517024453719,
+      "tpr_at_fpr1pct": 0.007974444386519666,
+      "auc_ci_95": [
+        0.9039623073524999,
+        0.9069775596162499
+      ],
+      "tune_time_sec": 6706.9,
+      "retrain_time_sec": 37.6,
+      "best_params": {
+        "d_model": 64,
+        "n_heads": 2,
+        "n_layers": 1,
+        "lr": 0.005120208159145386,
+        "dropout": 0.06636508579489783,
+        "batch_size": 2048
+      },
+      "original_auc": 0.818,
+      "n_trials": 30
+    }
+  },
+  "comparison": {
+    "FAE": {
+      "original_auc": 0.837,
+      "tuned_auc": 0.7524628303796552,
+      "improvement": -0.0845
+    },
+    "Deep SVDD": {
+      "original_auc": 0.763,
+      "tuned_auc": 0.5659119097567111,
+      "improvement": -0.1971
+    },
+    "Transformer AE": {
+      "original_auc": 0.818,
+      "tuned_auc": 0.9058243064426846,
+      "improvement": 0.0878
+    }
+  },
+  "ceiling_analysis": {
+    "pca_spe_auc": 0.926,
+    "best_tuned_model": "Transformer AE",
+    "best_tuned_auc": 0.9058243064426846,
+    "ceiling_broken": false,
+    "verdict": "Ceiling CONFIRMED: even with 200K events and 30 Optuna trials, best DL model (Transformer AE) achieves AUC=0.9058 <= 0.926"
+  }
+}

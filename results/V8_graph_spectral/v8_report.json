@@ -1,0 +1,38 @@
+{
+  "experiment": "V8_graph_spectral",
+  "parameters": {
+    "cooccurrence_window": "5min",
+    "snapshot_window": "30min",
+    "attack_fraction_threshold": 0.5
+  },
+  "results": {
+    "event_type_graph": {
+      "label": "event_type",
+      "n_normal_snapshots": 33,
+      "n_attack_snapshots": 29,
+      "normal_spectral_gap_mean": 1.0994131647944607,
+      "normal_spectral_gap_std": 0.16705887715319603,
+      "attack_spectral_gap_mean": 1.078147687557216,
+      "attack_spectral_gap_std": 0.08314775930762744,
+      "mannwhitney_statistic": 465.5,
+      "mannwhitney_p": 0.8599826803720769,
+      "cohens_d": 0.15554468829248438,
+      "verdict": "FAIL"
+    },
+    "event_type_db_graph": {
+      "label": "event_type_db",
+      "n_normal_snapshots": 57,
+      "n_attack_snapshots": 5,
+      "normal_spectral_gap_mean": 0.9876589781043092,
+      "normal_spectral_gap_std": 0.18650670309230177,
+      "attack_spectral_gap_mean": 0.9075963857087294,
+      "attack_spectral_gap_std": 0.0812823142937953,
+      "mannwhitney_statistic": 186.0,
+      "mannwhitney_p": 0.275491183591042,
+      "cohens_d": 0.4368027265434499,
+      "verdict": "FAIL"
+    }
+  },
+  "verdict": "FAIL",
+  "verdict_reason": "PASS if p<0.05 AND Cohen's d>0.5; PARTIAL_PASS if p<0.05 and 0.2<=d<=0.5; FAIL otherwise"
+}

@@ -1,0 +1,102 @@
+{
+  "experiment": "V6_stl_decomposition",
+  "parameters": {
+    "bin_size": "60s",
+    "periods_tested": [
+      60,
+      120
+    ],
+    "channels": [
+      "QUERY",
+      "CONNECT",
+      "AUTH_FAILURE"
+    ],
+    "stl_robust": true,
+    "baseline_window": "first 25% of series",
+    "n_bins": 2096,
+    "attack_fraction": 0.31059160305343514
+  },
+  "metrics": {
+    "aggregate_period60": {
+      "auc_raw": 0.8087685168944239,
+      "auc_stl_remainder": 0.6977022307974423,
+      "improvement": -0.11106628609698155,
+      "seasonal_strength": 0.2501186115144861,
+      "trend_strength": 0.7290973762651547
+    },
+    "aggregate_period120": {
+      "auc_raw": 0.8087685168944239,
+      "auc_stl_remainder": 0.6927856531606951,
+      "improvement": -0.11598286373372879,
+      "seasonal_strength": 0.0013787780663636617,
+      "trend_strength": 0.4751326530420026
+    },
+    "per_series": {
+      "aggregate_period60": {
+        "auc_raw": 0.8087685168944239,
+        "auc_stl_remainder": 0.6977022307974423,
+        "improvement": -0.11106628609698155,
+        "seasonal_strength": 0.2501186115144861,
+        "trend_strength": 0.7290973762651547
+      },
+      "QUERY_period60": {
+        "auc_raw": 0.8385108882262581,
+        "auc_stl_remainder": 0.6450390402840454,
+        "improvement": -0.19347184794221273,
+        "seasonal_strength": 0.0,
+        "trend_strength": 0.3411495375654712
+      },
+      "CONNECT_period60": {
+        "auc_raw": 0.8152137515347694,
+        "auc_stl_remainder": 0.6780550550390934,
+        "improvement": -0.13715869649567602,
+        "seasonal_strength": 0.0013449099794797803,
+        "trend_strength": 0.5756212354413011
+      },
+      "AUTH_FAILURE_period60": {
+        "auc_raw": 0.6756860619010412,
+        "auc_stl_remainder": 0.6018741462429373,
+        "improvement": -0.07381191565810385,
+        "seasonal_strength": 0.0,
+        "trend_strength": 0.7157078144235631
+      },
+      "aggregate_period120": {
+        "auc_raw": 0.8087685168944239,
+        "auc_stl_remainder": 0.6927856531606951,
+        "improvement": -0.11598286373372879,
+        "seasonal_strength": 0.0013787780663636617,
+        "trend_strength": 0.4751326530420026
+      },
+      "QUERY_period120": {
+        "auc_raw": 0.8385108882262581,
+        "auc_stl_remainder": 0.6276157521832262,
+        "improvement": -0.2108951360430319,
+        "seasonal_strength": 0.0,
+        "trend_strength": 0.18535797261025355
+      },
+      "CONNECT_period120": {
+        "auc_raw": 0.8152137515347694,
+        "auc_stl_remainder": 0.7333184507199464,
+        "improvement": -0.08189530081482299,
+        "seasonal_strength": 0.0,
+        "trend_strength": 0.4945828630537662
+      },
+      "AUTH_FAILURE_period120": {
+        "auc_raw": 0.6756860619010412,
+        "auc_stl_remainder": 0.667455445176173,
+        "improvement": -0.008230616724868245,
+        "seasonal_strength": 0.06425706820478738,
+        "trend_strength": 0.0
+      }
+    }
+  },
+  "verdict": "FAIL",
+  "verdict_reason": "STL remainder AUC (0.6977) not better than raw (0.8088)",
+  "criteria": {
+    "seasonal_strength_gt_0.05": true,
+    "seasonal_strength_gt_0.10": true,
+    "improvement_gt_0.0": false,
+    "improvement_gte_0.03": false
+  },
+  "data_limitation_note": "35-hour labeled span gives ~35 hourly repetitions (period=60). Daily seasonality is out of scope. STL robust=True mitigates attack outliers."
+}

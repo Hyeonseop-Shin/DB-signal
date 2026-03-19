@@ -1,0 +1,88 @@
+\section{Introduction}\label{sec:introduction}
+
+Database systems are primary custodians of sensitive data, and their
+compromise constitutes one of the most consequential security incidents an
+organization can face. The standard approach to data-driven anomaly
+detection extracts a per-event feature vector from each transaction log entry
+and applies unsupervised scoring---Isolation Forest~\cite{liu2008isolation},
+One-Class SVM~\cite{scholkopf2001ocsvm}, autoencoders, or deep
+sequence models such as DeepLog~\cite{du2017deeplog} and
+LogBERT~\cite{guo2021logbert}. This paradigm implicitly assumes that attack
+events are distinguishable from normal events \emph{within a single event's
+feature space}. We demonstrate that this assumption is violated
+in database transaction monitoring: \textbf{66.7\% of attack events are
+statistically indistinguishable from normal traffic} at the per-event level,
+creating a detection ceiling that eight tested algorithms with different inductive biases all fail to exceed.
+This structural blind spot is adversarially exploitable: attacks that remain
+within the indistinguishable region evade per-event detection without
+requiring sophisticated evasion techniques.
+
+\paragraph{The per-event detection ceiling.}
+We demonstrate that per-event feature analysis faces an empirical
+\emph{detection ceiling} in database transaction monitoring. Extracting a
+46-dimensional feature vector $\mathbf{x}_i \in \mathbb{R}^{46}$ per event
+(query timing, row counts, byte volumes, protocol metadata) and fitting
+PCA+SPE on normal-only data yields AUC~$= 0.926$---yet \textbf{66.7\% of
+attack events} produce SPE values below the 95th percentile of the normal
+distribution. The root cause is attack-type composition: brute-force attacks
+(T1110, 87.2\% of all attacks) exhibit an SPE ratio of only $1.7\times$
+relative to normal events. This is not a failure of any particular algorithm
+but a property of the \emph{feature space} itself.
+
+\paragraph{Key insight: multi-modal signatures.}
+The attack signal resides in orthogonal modalities invisible to per-event
+scoring. T1110 manifests as \emph{temporal bursts} (up to 5{,}568 events per
+10\,s window vs.\ ${\sim}671$ normally, a rate ratio exceeding $8\times$). T1190
+is revealed through \emph{query content} (\texttt{UNION SELECT},
+\texttt{SLEEP()}, lift ratios up to $334\times$) that leave numeric features
+unchanged. T1213 shows anomalous \emph{session-level} user concentration
+(99.9\% from one account). These three modalities---temporal, session,
+content---are systematically discarded by per-event extraction.
+
+\paragraph{Signal-domain analysis for database transactions.}
+Signal processing transforms (DWT~\cite{barford2002signal},
+FFT~\cite{welch1967use}, entropy~\cite{richman2000sample}) are validated for
+network anomaly detection~\cite{lakhina2004diagnosing} but have never been
+systematically applied to database transaction monitoring.
+
+\paragraph{Our approach and results.}
+We propose a multi-modal signal analysis framework with three candidate channels---two of which prove effective in ablation---(A)~extended PCA with signal-domain features, (B)~temporal and
+session-level scoring, and (C)~query content analysis, combined through
+z-normalized weighted fusion. On DB-Forensic-Hybrid (14.5M events, 14 MITRE
+ATT\&CK techniques), the unsupervised configuration achieves AUC~$= 0.949$
+(CI: $[0.947, 0.951]$), breaking the $0.926$ ceiling without attack-specific knowledge.
+The knowledge-augmented ensemble (23-dim features + temporal scoring) reaches
+AUC~$= 0.976$ (CI: $[0.975, 0.977]$),
+validated by LOSO 8-fold CV (mean AUC~$= 0.937 \pm 0.039$) and cross-domain
+evaluation on SMD~\cite{su2019omnianomaly} (PA-F1~$= 0.916$; multi-modal
+ensemble AUC $+$0.065 on all 28 servers). All improvements
+are statistically significant (DeLong $p < 0.001$)~\cite{delong1988comparing}.
+
+\paragraph{Contributions.}
+(1)~\textbf{Per-event detection ceiling}: we demonstrate that per-event
+anomaly detection on database transactions faces a detection ceiling
+empirically bounded at AUC\,=\,0.926, confirmed by agreement of eight
+algorithms with different inductive biases (PCA+SPE, IF, OCSVM, FAE, LSTM-AE, Deep SVDD, VAE, Transformer AE).
+We trace the root cause to 66.7\% feature-space overlap, driven by
+brute-force attacks (T1110) with near-unity SPE ratios.
+%
+(2)~\textbf{Modality decomposition}: we decompose the missing attack signal
+into three structurally orthogonal modalities---temporal (set-level event
+rates), session (sequence-level patterns), and content (query text
+markers)---each operating on a different data structure inaccessible to
+per-event scoring, with per-modality contributions quantified through
+ablation.
+%
+(3)~\textbf{Cross-dataset validation}: the PCA+SPE core generalizes across three
+datasets---DB-Forensic-Hybrid (14.5M events, 14 MITRE ATT\&CK techniques),
+SMD (28~servers), and DBPA~\cite{huang2023dbpa}---achieving PA-F1\,=\,0.916
+on SMD without deep learning or domain-specific tuning, exceeding
+OmniAnomaly~\cite{su2019omnianomaly} and USAD~\cite{audibert2020usad}.
+The multi-modal ensemble framework is additionally validated on SMD, where
+it improves mean AUC by $+$0.065 on all 28 servers.
+%
+(4)~\textbf{Spectral applicability criterion}: session-level spectral
+analysis (SCSSAD) yields zero marginal gain when 97\% of sessions have
+$L{=}1$, establishing a transferable prerequisite
+($\Pr[L \geq 4] > 0.20$) for future application of spectral methods to
+session-structured data.

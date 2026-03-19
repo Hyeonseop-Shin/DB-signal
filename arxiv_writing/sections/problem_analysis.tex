@@ -1,0 +1,133 @@
+\section{Problem Analysis: The Per-Event Detection Ceiling}\label{sec:problem_analysis}
+
+\subsection{Formal Problem Definition}\label{sec:problem_def}
+
+We model a database transaction log as an ordered event stream
+$\mathcal{E} = \{e_1, \ldots, e_N\}$, where each event is a tuple:
+\begin{equation}\label{eq:event}
+  e_i = (t_i,\; \textit{type}_i,\; \textit{user}_i,\; \textit{thread}_i,\;
+  \textit{query}_i,\; \mathbf{x}_i),
+\end{equation}
+with timestamp $t_i$, event type $\textit{type}_i \in \{\textsc{connect},
+\textsc{query}, \textsc{auth\_failure}, \ldots\}$ (10 types), user and session
+identifiers, raw query string, and a pre-extracted feature vector
+$\mathbf{x}_i \in \mathbb{R}^{46}$ comprising query timing, row counts, byte
+volumes, and protocol metadata.
+
+The anomaly detection task is to learn a scoring function
+$s: \mathbb{R}^{46} \to \mathbb{R}$ from a training set
+$\mathcal{X}_{\text{train}}$ of exclusively normal events such that $s(\mathbf{x})$
+is high for anomalous events and low for normal events. In the PCA+SPE
+framework~\citep{jackson1979control}, we fit PCA on $\mathcal{X}_{\text{train}}$
+retaining $k$ components and compute the Squared Prediction Error:
+\begin{equation}\label{eq:spe}
+  \spe(\mathbf{x}_i) = \| \mathbf{x}_i - \mathbf{P}_k \mathbf{P}_k^\top
+  \mathbf{x}_i \|^2,
+\end{equation}
+where $\mathbf{P}_k \in \mathbb{R}^{46 \times k}$ contains the first $k$
+principal component loadings. With $k=30$ (explaining 95\% of variance
+in normal data), this baseline achieves AUC~$= 0.926$---a strong result
+that nonetheless conceals a fundamental detection ceiling.
+
+\subsection{Distribution Overlap Analysis}\label{sec:overlap}
+
+On the test set ($n = 1{,}919{,}768$; 807K normal, 1{,}113K attack), the
+normal SPE distribution has 95th percentile $\text{SPE}_{95} = 0.0059$
+(mean\,=\,0.0026, right-skewed). Of the 1{,}112{,}554 attack events,
+\textbf{66.7\%} produce SPE values below $\text{SPE}_{95}$---they are
+statistically indistinguishable from the upper tail of normal traffic.
+Table~\ref{tab:spe_overlap} decomposes this by attack type.
+
+\begin{table}[t]
+  \centering\small
+  \caption{Per-attack SPE characteristics. The SPE ratio measures mean
+    attack SPE relative to the normal mean (0.0026). T1110 dominates
+    overall AUC due to its volume (87.2\%) and near-unity SPE ratio.}
+  \label{tab:spe_overlap}
+  \begin{tabular}{lrrrl}
+    \toprule
+    \textbf{Attack (MITRE)} & \textbf{Events} & \textbf{\%} & \textbf{SPE Ratio} & \textbf{Difficulty} \\
+    \midrule
+    Brute Force (T1110)    & 970{,}465 & 87.2 & $1.7\times$ & Near-invisible \\
+    SQL Injection (T1190)  &  61{,}646 &  5.6 & $8.7\times$ & Moderate \\
+    Data Staging (T1213)   &  80{,}056 &  7.2 & $7.2\times$ & Moderate \\
+    Other (12 techniques)  &       387 &  0.03 & $5.8$--$305\times$ & Easy--Hard \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+T1110 brute-force events (87.2\% of attacks, SPE ratio $1.7\times$) exert
+overwhelming influence on the aggregate AUC. At FPR~$\leq 1\%$, the per-event
+detector achieves only 2.3\% detection of T1110. The moderate-signal attacks
+(T1190, T1213) reach approximately 79\% TPR at the Max-F1 point but cannot be
+pushed higher due to distributional tail overlap: approximately 35\% of T1190
+events fall below the normal 95th percentile SPE.
+
+The ceiling is not PCA-specific: Isolation Forest achieves AUC~$= 0.818$,
+OCSVM $0.665$, Feature AE $0.838$, LSTM-AE $0.770$. PCA+SPE outperforms
+all alternatives, consistent with findings that linear methods match or exceed
+deep learning on well-engineered tabular
+features~\citep{deep_isolation_forest2023}. The ceiling is a property of the
+\emph{feature space}: no model on per-event $\mathbb{R}^{46}$ can overcome
+the 66.7\% distribution overlap, because that overlap is inherent to the
+information content of the individual event features.
+
+Figure~\ref{fig:overlap} illustrates the SPE distribution overlap, showing
+the near-complete superposition of T1110 attack events with the upper tail
+of normal traffic.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.85\linewidth]{figures/fig_overlap.pdf}
+  \caption{SPE distribution overlap on the test set. Normal events
+    (blue) follow a right-skewed distribution with 95th percentile
+    $= 0.0059$. T1110 events (orange) are nearly indistinguishable,
+    with 87.2\% falling below the 95th normal percentile. T1190
+    (green) and T1213 (red) show moderate elevation but with
+    substantial overlap with the normal tail. The 66.7\% overlap
+    is structural and cannot be overcome by threshold adjustment.}
+  \label{fig:overlap}
+\end{figure}
+
+\subsection{Modality Gap Identification}\label{sec:modality_gap}
+
+Three information modalities orthogonal to $\mathbf{x}_i$ carry
+discriminative signal for the undetectable attack types.
+
+\paragraph{Temporal modality.}
+The per-event vector carries no temporal context. T1110 produces bursts of
+up to 5{,}568 events per 10-second window versus ${\sim}671$ normally---a
+rate ratio exceeding $8\times$ at peak and exceeding $4{,}000\times$ for
+AUTH\_FAILURE events specifically. The event rate function
+\begin{equation}\label{eq:rate}
+  \lambda(t, \Delta) = \frac{|\{e_i : t_i \in [t, t{+}\Delta)\}|}{\Delta}
+\end{equation}
+is a set-level property inaccessible from any per-event score $s(\mathbf{x}_i)$,
+no matter how expressive the model. This is a mathematical impossibility:
+$s(\mathbf{x}_i)$ depends only on event $i$'s features, while
+$\lambda(t, \Delta)$ aggregates over all events in a time window.
+
+\paragraph{Session modality.}
+T1110 produces a deterministic 3-event session pattern---\textsc{connect}
+$\to$ \textsc{connect\_failed} $\to$ \textsc{auth\_failure}---repeated
+identically across hundreds of thousands of sessions. This rigid sequential
+structure is invisible to per-event features encoding only individual event
+properties. Under normal operation, this triple occurs with probability
+$< 0.001$ per session; under T1110, it occurs with probability $\approx 1.0$.
+
+\paragraph{Content modality.}
+The 46-dim features capture query \emph{metadata} but not \emph{content}.
+T1190 SQL injection markers (\texttt{UNION SELECT}, \texttt{SLEEP()},
+\texttt{information\_schema}) are invisible to the numeric feature space
+but have lift ratios of $43\times$--$334\times$ over normal queries.
+A simple keyword scanner achieves 100\% TPR on T1190 events containing
+these markers, but this information is entirely absent from $\mathbf{x}_i$.
+
+The three missing modalities are not merely ``additional features'' but
+represent fundamentally different information types: temporal (set-level
+over windows), session (sequence-level within threads), and content
+(text-level from queries). Each requires its own extraction and scoring
+logic, motivating the multi-channel architecture in
+Section~\ref{sec:methodology}. The ceiling at AUC~$= 0.926$ is
+\emph{structural}: it can only be overcome by incorporating these missing
+modalities.

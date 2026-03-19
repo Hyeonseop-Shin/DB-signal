@@ -1,0 +1,123 @@
+{
+  "experiment": "V7_ewma_baseline",
+  "verdict": "PASS",
+  "parameters": {
+    "bin_size": "60s",
+    "channels": [
+      "QUERY",
+      "CONNECT",
+      "AUTH_FAILURE",
+      "CONNECT_FAILED",
+      "SERVER_WARNING",
+      "QUIT"
+    ],
+    "lambda_values_tested": [
+      0.05,
+      0.1,
+      0.2,
+      0.3,
+      0.5
+    ],
+    "warmup_bins": 60,
+    "transition_window": 60
+  },
+  "data_stats": {
+    "total_bins": 2096,
+    "normal_bins": 340,
+    "attack_bins": 651,
+    "normal_hours": 5.67
+  },
+  "best_lambda": 0.5,
+  "aggregate_channel": {
+    "auc_static": 0.8453542327747038,
+    "auc_ewma": 0.719864568218179,
+    "auc_static_transition": 1.0,
+    "auc_ewma_transition": 0.6418269230769231,
+    "fp_rate_normal_static": 0.011764705882352941,
+    "fp_rate_normal_ewma": 0.0058823529411764705
+  },
+  "lambda_sweep": [
+    {
+      "lambda": 0.05,
+      "auc_static": 0.8453542327747038,
+      "auc_ewma": 0.6305455009328209,
+      "auc_static_transition": 1.0,
+      "auc_ewma_transition": 0.20913461538461536,
+      "fp_rate_normal_static": 0.011764705882352941,
+      "fp_rate_normal_ewma": 0.023529411764705882
+    },
+    {
+      "lambda": 0.1,
+      "auc_static": 0.8453542327747038,
+      "auc_ewma": 0.691246365718963,
+      "auc_static_transition": 1.0,
+      "auc_ewma_transition": 0.18990384615384615,
+      "fp_rate_normal_static": 0.011764705882352941,
+      "fp_rate_normal_ewma": 0.023529411764705882
+    },
+    {
+      "lambda": 0.2,
+      "auc_static": 0.8453542327747038,
+      "auc_ewma": 0.7255901221968863,
+      "auc_static_transition": 1.0,
+      "auc_ewma_transition": 0.34375,
+      "fp_rate_normal_static": 0.011764705882352941,
+      "fp_rate_normal_ewma": 0.014705882352941176
+    },
+    {
+      "lambda": 0.3,
+      "auc_static": 0.8453542327747038,
+      "auc_ewma": 0.72824985781789,
+      "auc_static_transition": 1.0,
+      "auc_ewma_transition": 0.4591346153846154,
+      "fp_rate_normal_static": 0.011764705882352941,
+      "fp_rate_normal_ewma": 0.0058823529411764705
+    },
+    {
+      "lambda": 0.5,
+      "auc_static": 0.8453542327747038,
+      "auc_ewma": 0.719864568218179,
+      "auc_static_transition": 1.0,
+      "auc_ewma_transition": 0.6418269230769231,
+      "fp_rate_normal_static": 0.011764705882352941,
+      "fp_rate_normal_ewma": 0.0058823529411764705
+    }
+  ],
+  "per_channel_best_lambda": {
+    "QUERY": {
+      "auc_static": 0.9181147981014037,
+      "auc_ewma": 0.7026900323696841,
+      "fp_rate_normal_ewma": 0.0058823529411764705
+    },
+    "CONNECT": {
+      "auc_static": 0.8155613668617352,
+      "auc_ewma": 0.7925544411312911,
+      "fp_rate_normal_ewma": 0.0029411764705882353
+    },
+    "AUTH_FAILURE": {
+      "auc_static": 0.6756860619010412,
+      "auc_ewma": 0.7515172292826048,
+      "fp_rate_normal_ewma": 0.0
+    },
+    "CONNECT_FAILED": {
+      "auc_static": 0.6700694699132025,
+      "auc_ewma": 0.7642801333056942,
+      "fp_rate_normal_ewma": 0.0
+    },
+    "SERVER_WARNING": {
+      "auc_static": 0.6681740627939982,
+      "auc_ewma": 0.765148108579295,
+      "fp_rate_normal_ewma": 0.0
+    },
+    "QUIT": {
+      "auc_static": 0.628832937349513,
+      "auc_ewma": 0.6611696671078298,
+      "fp_rate_normal_ewma": 0.0029411764705882353
+    }
+  },
+  "verdict_criteria": {
+    "fp_criterion_met": true,
+    "transition_auc_criterion_met": true,
+    "description": "PASS if EWMA FP rate <= static FP rate in normal period AND EWMA transition AUC >= 0.60"
+  }
+}

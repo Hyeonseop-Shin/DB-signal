@@ -1,0 +1,521 @@
+{
+  "experiment": "unsupervised_vs_knowledge_separation",
+  "description": "Ablation study: contribution of unsupervised vs domain knowledge features in the Breakthrough ensemble (AUC=0.970)",
+  "configs": {
+    "pure_unsupervised": {
+      "features": [
+        "query_time",
+        "lock_time",
+        "rows_examined",
+        "rows_sent",
+        "bytes_sent",
+        "bytes_received",
+        "is_auth_failure",
+        "is_connect_failed",
+        "is_connect",
+        "is_query",
+        "session_length",
+        "events_10s",
+        "auth_failures_10s",
+        "connect_failed_10s",
+        "unique_users_10s",
+        "query_len_log"
+      ],
+      "n_features": 16,
+      "metrics": {
+        "tag": "pure_unsupervised",
+        "auc_roc": 0.949066,
+        "pr_auc": 0.945301,
+        "best_f1": 0.9459,
+        "best_threshold": 0.446466,
+        "fpr_at_best_f1": 0.0994,
+        "tpr_at_fpr1pct": 0.1739,
+        "tpr_at_fpr5pct": 0.6248,
+        "per_attack": {
+          "T1190": {
+            "n_events": 61646,
+            "n_detected": 49630,
+            "tpr": 0.8051
+          },
+          "T1213": {
+            "n_events": 80056,
+            "n_detected": 54774,
+            "tpr": 0.6842
+          },
+          "T1110": {
+            "n_events": 970465,
+            "n_detected": 965894,
+            "tpr": 0.9953
+          },
+          "T1078": {
+            "n_events": 175,
+            "n_detected": 11,
+            "tpr": 0.0629
+          },
+          "T1098": {
+            "n_events": 16,
+            "n_detected": 1,
+            "tpr": 0.0625
+          },
+          "T1029": {
+            "n_events": 53,
+            "n_detected": 11,
+            "tpr": 0.2075
+          },
+          "T1136": {
+            "n_events": 4,
+            "n_detected": 1,
+            "tpr": 0.25
+          },
+          "T1546": {
+            "n_events": 2,
+            "n_detected": 1,
+            "tpr": 0.5
+          },
+          "T1059.004": {
+            "n_events": 48,
+            "n_detected": 3,
+            "tpr": 0.0625
+          },
+          "T1005": {
+            "n_events": 6,
+            "n_detected": 0,
+            "tpr": 0.0
+          },
+          "T1486": {
+            "n_events": 53,
+            "n_detected": 1,
+            "tpr": 0.0189
+          },
+          "T1485": {
+            "n_events": 18,
+            "n_detected": 7,
+            "tpr": 0.3889
+          },
+          "T1070": {
+            "n_events": 8,
+            "n_detected": 0,
+            "tpr": 0.0
+          },
+          "T1041": {
+            "n_events": 4,
+            "n_detected": 0,
+            "tpr": 0.0
+          }
+        }
+      },
+      "pca_n_components": 5,
+      "pca_explained_variance": 0.6400395972361733,
+      "auc_channel_a": 0.953428,
+      "auc_channel_b": 0.908218,
+      "bootstrap_ci": {
+        "ci_lo": 0.946684,
+        "ci_hi": 0.951363,
+        "boot_mean": 0.949093
+      }
+    },
+    "weak_knowledge": {
+      "features": [
+        "query_time",
+        "lock_time",
+        "rows_examined",
+        "rows_sent",
+        "bytes_sent",
+        "bytes_received",
+        "is_auth_failure",
+        "is_connect_failed",
+        "is_connect",
+        "is_query",
+        "session_length",
+        "events_10s",
+        "auth_failures_10s",
+        "connect_failed_10s",
+        "unique_users_10s",
+        "query_len_log",
+        "has_union",
+        "has_sleep",
+        "has_info_schema",
+        "has_comment",
+        "session_pattern"
+      ],
+      "n_features": 21,
+      "metrics": {
+        "tag": "weak_knowledge",
+        "auc_roc": 0.952698,
+        "pr_auc": 0.941049,
+        "best_f1": 0.952,
+        "best_threshold": 0.712423,
+        "fpr_at_best_f1": 0.0937,
+        "tpr_at_fpr1pct": 0.1171,
+        "tpr_at_fpr5pct": 0.5805,
+        "per_attack": {
+          "T1190": {
+            "n_events": 61646,
+            "n_detected": 50694,
+            "tpr": 0.8223
+          },
+          "T1213": {
+            "n_events": 80056,
+            "n_detected": 62001,
+            "tpr": 0.7745
+          },
+          "T1110": {
+            "n_events": 970465,
+            "n_detected": 966714,
+            "tpr": 0.9961
+          },
+          "T1078": {
+            "n_events": 175,
+            "n_detected": 4,
+            "tpr": 0.0229
+          },
+          "T1098": {
+            "n_events": 16,
+            "n_detected": 3,
+            "tpr": 0.1875
+          },
+          "T1029": {
+            "n_events": 53,
+            "n_detected": 10,
+            "tpr": 0.1887
+          },
+          "T1136": {
+            "n_events": 4,
+            "n_detected": 0,
+            "tpr": 0.0
+          },
+          "T1546": {
+            "n_events": 2,
+            "n_detected": 2,
+            "tpr": 1.0
+          },
+          "T1059.004": {
+            "n_events": 48,
+            "n_detected": 7,
+            "tpr": 0.1458
+          },
+          "T1005": {
+            "n_events": 6,
+            "n_detected": 0,
+            "tpr": 0.0
+          },
+          "T1486": {
+            "n_events": 53,
+            "n_detected": 1,
+            "tpr": 0.0189
+          },
+          "T1485": {
+            "n_events": 18,
+            "n_detected": 5,
+            "tpr": 0.2778
+          },
+          "T1070": {
+            "n_events": 8,
+            "n_detected": 0,
+            "tpr": 0.0
+          },
+          "T1041": {
+            "n_events": 4,
+            "n_detected": 0,
+            "tpr": 0.0
+          }
+        }
+      },
+      "pca_n_components": 10,
+      "pca_explained_variance": 0.918663196511802,
+      "auc_channel_a": 0.945289,
+      "auc_channel_b": 0.969536,
+      "bootstrap_ci": {
+        "ci_lo": 0.950443,
+        "ci_hi": 0.954929,
+        "boot_mean": 0.952705
+      }
+    },
+    "full_breakthrough": {
+      "features": [
+        "query_time",
+        "lock_time",
+        "rows_examined",
+        "rows_sent",
+        "bytes_sent",
+        "bytes_received",
+        "is_auth_failure",
+        "is_connect_failed",
+        "is_connect",
+        "is_query",
+        "session_length",
+        "events_10s",
+        "auth_failures_10s",
+        "connect_failed_10s",
+        "unique_users_10s",
+        "query_len_log",
+        "has_union",
+        "has_sleep",
+        "has_info_schema",
+        "has_comment",
+        "session_pattern",
+        "is_dictionary_user",
+        "has_my010926"
+      ],
+      "n_features": 23,
+      "metrics": {
+        "tag": "full_breakthrough",
+        "auc_roc": 0.975905,
+        "pr_auc": 0.974733,
+        "best_f1": 0.9495,
+        "best_threshold": 0.439454,
+        "fpr_at_best_f1": 0.0885,
+        "tpr_at_fpr1pct": 0.4861,
+        "tpr_at_fpr5pct": 0.8883,
+        "per_attack": {
+          "T1190": {
+            "n_events": 61646,
+            "n_detected": 49639,
+            "tpr": 0.8052
+          },
+          "T1213": {
+            "n_events": 80056,
+            "n_detected": 54786,
+            "tpr": 0.6843
+          },
+          "T1110": {
+            "n_events": 970465,
+            "n_detected": 965757,
+            "tpr": 0.9951
+          },
+          "T1078": {
+            "n_events": 175,
+            "n_detected": 18,
+            "tpr": 0.1029
+          },
+          "T1098": {
+            "n_events": 16,
+            "n_detected": 4,
+            "tpr": 0.25
+          },
+          "T1029": {
+            "n_events": 53,
+            "n_detected": 11,
+            "tpr": 0.2075
+          },
+          "T1136": {
+            "n_events": 4,
+            "n_detected": 2,
+            "tpr": 0.5
+          },
+          "T1546": {
+            "n_events": 2,
+            "n_detected": 1,
+            "tpr": 0.5
+          },
+          "T1059.004": {
+            "n_events": 48,
+            "n_detected": 3,
+            "tpr": 0.0625
+          },
+          "T1005": {
+            "n_events": 6,
+            "n_detected": 0,
+            "tpr": 0.0
+          },
+          "T1486": {
+            "n_events": 53,
+            "n_detected": 1,
+            "tpr": 0.0189
+          },
+          "T1485": {
+            "n_events": 18,
+            "n_detected": 7,
+            "tpr": 0.3889
+          },
+          "T1070": {
+            "n_events": 8,
+            "n_detected": 0,
+            "tpr": 0.0
+          },
+          "T1041": {
+            "n_events": 4,
+            "n_detected": 0,
+            "tpr": 0.0
+          }
+        }
+      },
+      "pca_n_components": 7,
+      "pca_explained_variance": 0.7661267415537956,
+      "auc_channel_a": 0.949951,
+      "auc_channel_b": 0.969536,
+      "bootstrap_ci": {
+        "ci_lo": 0.974521,
+        "ci_hi": 0.977241,
+        "boot_mean": 0.975924
+      }
+    },
+    "knowledge_only": {
+      "features": [
+        "has_union",
+        "has_sleep",
+        "has_info_schema",
+        "has_comment",
+        "session_pattern",
+        "is_dictionary_user",
+        "has_my010926"
+      ],
+      "n_features": 7,
+      "metrics": {
+        "tag": "knowledge_only",
+        "auc_roc": 0.933635,
+        "pr_auc": 0.881286,
+        "best_f1": 0.9437,
+        "best_threshold": 0.268819,
+        "fpr_at_best_f1": 0.1644,
+        "tpr_at_fpr1pct": 0.1476,
+        "tpr_at_fpr5pct": 0.6733,
+        "per_attack": {
+          "T1190": {
+            "n_events": 61646,
+            "n_detected": 61646,
+            "tpr": 1.0
+          },
+          "T1213": {
+            "n_events": 80056,
+            "n_detected": 80051,
+            "tpr": 0.9999
+          },
+          "T1110": {
+            "n_events": 970465,
+            "n_detected": 970465,
+            "tpr": 1.0
+          },
+          "T1078": {
+            "n_events": 175,
+            "n_detected": 175,
+            "tpr": 1.0
+          },
+          "T1098": {
+            "n_events": 16,
+            "n_detected": 16,
+            "tpr": 1.0
+          },
+          "T1029": {
+            "n_events": 53,
+            "n_detected": 53,
+            "tpr": 1.0
+          },
+          "T1136": {
+            "n_events": 4,
+            "n_detected": 4,
+            "tpr": 1.0
+          },
+          "T1546": {
+            "n_events": 2,
+            "n_detected": 2,
+            "tpr": 1.0
+          },
+          "T1059.004": {
+            "n_events": 48,
+            "n_detected": 48,
+            "tpr": 1.0
+          },
+          "T1005": {
+            "n_events": 6,
+            "n_detected": 6,
+            "tpr": 1.0
+          },
+          "T1486": {
+            "n_events": 53,
+            "n_detected": 53,
+            "tpr": 1.0
+          },
+          "T1485": {
+            "n_events": 18,
+            "n_detected": 18,
+            "tpr": 1.0
+          },
+          "T1070": {
+            "n_events": 8,
+            "n_detected": 8,
+            "tpr": 1.0
+          },
+          "T1041": {
+            "n_events": 4,
+            "n_detected": 4,
+            "tpr": 1.0
+          }
+        }
+      },
+      "pca_n_components": 1,
+      "pca_explained_variance": 0.5227958189641431,
+      "auc_channel_a": 0.926238,
+      "auc_channel_b": 0.969536,
+      "bootstrap_ci": {
+        "ci_lo": 0.931345,
+        "ci_hi": 0.935832,
+        "boot_mean": 0.933613
+      }
+    }
+  },
+  "delong_tests": {
+    "pure_unsupervised_vs_weak_knowledge": {
+      "auc_a": 0.949066,
+      "auc_b": 0.952698,
+      "delta": -0.003632,
+      "p_value": 0.0,
+      "significant": true
+    },
+    "pure_unsupervised_vs_full_breakthrough": {
+      "auc_a": 0.949066,
+      "auc_b": 0.975905,
+      "delta": -0.026839,
+      "p_value": 0.0,
+      "significant": true
+    },
+    "pure_unsupervised_vs_knowledge_only": {
+      "auc_a": 0.949066,
+      "auc_b": 0.933635,
+      "delta": 0.015431,
+      "p_value": 0.0,
+      "significant": true
+    },
+    "weak_knowledge_vs_full_breakthrough": {
+      "auc_a": 0.952698,
+      "auc_b": 0.975905,
+      "delta": -0.023207,
+      "p_value": 0.0,
+      "significant": true
+    },
+    "weak_knowledge_vs_knowledge_only": {
+      "auc_a": 0.952698,
+      "auc_b": 0.933635,
+      "delta": 0.019063,
+      "p_value": 0.0,
+      "significant": true
+    },
+    "full_breakthrough_vs_knowledge_only": {
+      "auc_a": 0.975905,
+      "auc_b": 0.933635,
+      "delta": 0.04227,
+      "p_value": 0.0,
+      "significant": true
+    }
+  },
+  "summary": {
+    "pure_unsupervised_auc": 0.949066,
+    "weak_knowledge_auc": 0.952698,
+    "full_breakthrough_auc": 0.975905,
+    "knowledge_only_auc": 0.933635,
+    "pure_vs_full_delta": 0.026839,
+    "knowledge_only_vs_pure_delta": -0.015431,
+    "success_criteria": {
+      "pure_unsupervised_above_0_90": true,
+      "full_minus_pure_below_0_05": true,
+      "knowledge_contribution": 0.026839
+    }
+  },
+  "data_stats": {
+    "train_normal_events": 2000000,
+    "test_events": 1919768,
+    "test_normal": 807214,
+    "test_attack": 1112554
+  },
+  "elapsed_seconds": 387.1
+}

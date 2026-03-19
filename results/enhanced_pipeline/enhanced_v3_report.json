@@ -1,0 +1,99 @@
+{
+  "experiment": "enhanced_v3_hybrid",
+  "elapsed": 46.4036819934845,
+  "baselines": {
+    "V3 Track B per-event (baseline)": 0.937,
+    "V3 Track A time-series": 0.769,
+    "V4 CUSUM": 0.847
+  },
+  "results": {
+    "ts_10s": {
+      "method": "Time-series PCA+SPE (10s)",
+      "auc": 0.811646174863388
+    },
+    "ts_60s": {
+      "method": "Time-series PCA+SPE (60s)",
+      "auc": 0.7227504478434614
+    },
+    "channel_c_te": {
+      "method": "TE divergence",
+      "auc": 0.7583712277800744
+    },
+    "ens_B_60s only": {
+      "method": "Ensemble: B_60s only",
+      "auc_avg": 0.6837880666942263,
+      "auc_cusum": 0.584504616232603,
+      "components": [
+        "B_60s"
+      ]
+    },
+    "ens_A+B (mean+60s)": {
+      "method": "Ensemble: A+B (mean+60s)",
+      "auc_avg": 0.6837880666942263,
+      "auc_cusum": 0.584504616232603,
+      "components": [
+        "B_60s"
+      ]
+    },
+    "ens_A+B (p95+60s)": {
+      "method": "Ensemble: A+B (p95+60s)",
+      "auc_avg": 0.6837880666942263,
+      "auc_cusum": 0.584504616232603,
+      "components": [
+        "B_60s"
+      ]
+    },
+    "ens_A+B+C (mean)": {
+      "method": "Ensemble: A+B+C (mean)",
+      "auc_avg": 0.7871710073032934,
+      "auc_cusum": 0.5853658536585366,
+      "components": [
+        "B_60s",
+        "C_TE"
+      ]
+    },
+    "ens_A+B+C (p95)": {
+      "method": "Ensemble: A+B+C (p95)",
+      "auc_avg": 0.7871710073032934,
+      "auc_cusum": 0.5853658536585366,
+      "components": [
+        "B_60s",
+        "C_TE"
+      ]
+    },
+    "ens_A+B multi-res": {
+      "method": "Ensemble: A+B multi-res",
+      "auc_avg": 0.7142414220752378,
+      "auc_cusum": 0.6080680722061458,
+      "components": [
+        "B_10s",
+        "B_60s"
+      ]
+    },
+    "ens_A+B multi-res+C": {
+      "method": "Ensemble: A+B multi-res+C",
+      "auc_avg": 0.7905815075099902,
+      "auc_cusum": 0.55601488218272,
+      "components": [
+        "B_10s",
+        "B_60s",
+        "C_TE"
+      ]
+    },
+    "ens_Full (p95+10s+60s+TE)": {
+      "method": "Ensemble: Full (p95+10s+60s+TE)",
+      "auc_avg": 0.7905815075099902,
+      "auc_cusum": 0.55601488218272,
+      "components": [
+        "B_10s",
+        "B_60s",
+        "C_TE"
+      ]
+    }
+  },
+  "best": {
+    "key": "ts_10s",
+    "method": "Time-series PCA+SPE (10s)",
+    "auc": 0.811646174863388
+  }
+}

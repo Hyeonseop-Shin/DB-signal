@@ -1,0 +1,62 @@
+\section{Related Work}\label{sec:related_work}
+
+\paragraph{Database and log anomaly detection.}
+Log anomaly detection has progressed along two axes: sequence-based deep
+learning and statistical feature analysis. DeepLog~\cite{du2017deeplog}
+trains an LSTM to predict the next log event type, achieving strong results
+on HDFS but failing on our dataset (AUC\,=\,0.500) because normal and attack
+traffic share the same event-type distribution. LogBERT~\cite{guo2021logbert}
+applies masked language model pre-training to log tokens. Recent work includes
+OneLog~\cite{onelog2024} (character-level CNNs) and
+LogMS~\cite{logms2024} (multi-source fusion).
+On the database side, Fan~\etal~\cite{fan2015workload} mined periodic patterns
+in audit trails using frequency analysis---motivating our signal-domain
+framing---and Huang~\etal~\cite{huang2023dbpa} introduced the DBPA benchmark
+for database performance anomaly detection. The DB forensics
+community~\cite{db_forensics2023,db_forensics_model2022} has surveyed the
+intersection of databases and digital forensics, yet systematic application of
+signal-domain transforms to database transaction logs for intrusion detection
+remains unexplored. FFAD~\cite{ffad2025} combines multi-modal association with
+frequency domain analysis for web service anomaly detection; our work differs by
+targeting database logs, comparing seven signal-domain methods, and providing
+explicit modality gap analysis.
+
+\paragraph{Signal-domain anomaly detection.}
+Barford~\etal~\cite{barford2002signal} established that DWT decomposition of
+network traffic into frequency bands exposes anomalies invisible in the raw time
+domain. Lakhina~\etal~\cite{lakhina2004diagnosing} extended this through PCA
+subspace separation for network-wide anomaly diagnosis, directly inspiring our
+SPE baseline. Recent extensions include
+WETEN~\cite{weten2026wavelet} (wavelet encoding with null-range compensation)
+and DWT with Dual Graph Attention Networks~\cite{dwt_dualgat2024} for IoT
+time series. Comprehensive surveys~\cite{ts_frequency_survey2025,dl_ts_ad_survey2024}
+confirm growing adoption of spectral methods---yet database transaction
+monitoring remains absent from this body of work. Our contribution is a
+systematic \emph{domain transfer} to the structurally distinct setting of
+database transactions, where typed events, session dependencies, and query
+content create both new challenges (session length degeneracy) and new
+opportunities (causal disruption detection via Transfer Entropy).
+
+\paragraph{Multi-modal and ensemble methods.}
+Ensemble approaches combining heterogeneous detectors consistently outperform
+individual methods~\cite{selective_ensemble2024}.
+USAD~\cite{audibert2020usad} employs adversarially trained autoencoders,
+the Anomaly Transformer~\cite{xu2022anomaly} introduces association discrepancy,
+and TranAD~\cite{tuli2022tranad} extends transformer-based detection.
+A gap in existing work is the absence of \emph{principled channel design}
+guided by modality gap analysis: existing ensembles combine models on the same
+features, whereas our approach combines channels capturing fundamentally
+different modalities, with ablation quantifying each channel's contribution.
+
+\paragraph{Transfer Entropy for system monitoring.}
+Transfer Entropy (TE)~\cite{schreiber2000transfer} measures directed
+information flow between time series, generalizing Granger causality.
+CGAD~\cite{cgad2025} demonstrated that TE-derived causal graphs with GCNs
+achieve strong performance on multivariate benchmarks. We apply TE to database
+transactions by computing pairwise TE between event-type series and detecting
+causal disruption during attacks. Under normal operation, connection events
+reliably trigger queries; brute-force attacks break this relationship and
+create an AUTH\_FAILURE~$\to$~CONNECT feedback loop (TE increase 420\%,
+$p = 2.9 \times 10^{-21}$). CUSUM~\cite{page1954cusum} on the TE divergence
+achieves AUC~$= 0.847$ as a standalone detector with interpretable causal
+disruption indicators.

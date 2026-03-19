@@ -1,0 +1,150 @@
+\section{Discussion}\label{sec:discussion}
+
+%% ---------------------------------------------------------------------------
+\subsection{Why PCA Outperforms Deep Learning}\label{ssec:pca_vs_dl}
+
+The 46 pre-extracted features define an approximately linear normal manifold
+(30 components retaining 99.7\% of variance), which PCA identifies analytically via
+eigendecomposition on 4.58M events. Autoencoders approximate this manifold via
+SGD on 200K events and face the reconstruction trade-off: generous bottlenecks
+reconstruct anomalies; restrictive ones produce noisy residuals. For database
+monitoring with well-designed features, PCA+SPE is the recommended default;
+our best ensemble (AUC\,=\,0.976 with 23-dim features, 0.970 with 14-dim)
+uses no neural network component.
+Under fair conditions (200K training events, 30 Optuna trials per model), the
+best tuned DL model (Transformer AE, AUC\,=\,0.906) still falls 0.020 below
+PCA+SPE (Appendix~\ref{app:dl_fair}), confirming the ceiling is not an artifact
+of insufficient tuning.
+
+%% ---------------------------------------------------------------------------
+\subsection{When Spectral Methods Fail: A Transferable Prerequisite}
+\label{ssec:scssad}
+
+Signal-Conditioned Session Spectral Anomaly Detection (SCSSAD) applies DWT
+to within-session feature evolution, extracting 48-dimensional spectral
+signatures per session. The method achieves AUC\,=\,0.951, but ablation
+reveals that \emph{all gain originates from session-mean score denoising},
+not from spectral features (Table~\ref{tab:scssad}).
+
+\begin{table}[t]
+\centering\small
+\caption{SCSSAD ablation. Session-mean denoising accounts for the entire
+  gain; spectral features and Transfer Entropy conditioning ($\alpha{=}0$)
+  add zero marginal information.}
+\label{tab:scssad}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Configuration} & \textbf{AUC} & \textbf{PR-AUC} & \textbf{F1} \\
+\midrule
+Baseline 16-dim (no denoising) & 0.947 & 0.932 & 0.952 \\
+Mean-only (denoising only)     & 0.944 & 0.926 & 0.953 \\
+Full SCSSAD (denoising + spectral) & 0.951 & 0.936 & 0.952 \\
+SCSSAD + TE ($\alpha{=}0$)    & 0.951 & 0.936 & 0.952 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Root cause and transferable prerequisite.}
+In DB-Forensic-Hybrid, 97\% of sessions have $L = 1$; the DWT then
+degenerates to a monotone transformation of per-event scores.
+This yields a \emph{spectral applicability criterion}: meaningful wavelet
+decomposition requires $\Pr[L_{\text{session}} \geq 4] > 0.20$; here
+$\Pr[L \geq 4] < 0.03$, violating the criterion by an order of
+magnitude~\cite{barford2002signal,weten2026wavelet}.
+
+%% ---------------------------------------------------------------------------
+\subsection{Limitations}\label{ssec:limitations}
+
+(1)~DB-Forensic-Hybrid is synthetic; cross-domain results on DBPA, PSM, and
+SMD (28~servers, mean AUC $+$0.065) validate the framework, though SMD
+channel definitions differ (per-point vs.\ temporal PCA).
+(2)~The 17-hour normal window is insufficient for weekly/seasonal
+patterns~\cite{cleveland1990stl}.
+(3)~All traffic originates from 127.0.0.1, eliminating IP-based detection;
+multi-IP traffic would likely \emph{increase} detection power since all
+channels use IP-independent features.
+(4)~T1110 dominance (87.2\%) heavily weights aggregate AUC, reflecting
+real-world distributions~\cite{verizon2024dbir}.
+(5)~Knowledge-augmented features require platform adaptation; the
+unsupervised configuration (AUC\,=\,0.949) avoids this.
+
+%% ---------------------------------------------------------------------------
+\subsection{Evasion Resistance}\label{ssec:evasion}
+
+As defined in the threat model (Section~\ref{sec:threat_model}),
+we analyze gray-box evasion resistance under three scenarios---rate
+reduction (T1110), content mimicry (T1190), and naturally evasive
+attacks (T1070/T1041)---with full details in
+Appendix~\ref{app:evasion}.
+For T1110, evasion exhibits a binary cliff: reducing the attempt rate
+below ${\sim}100$/10\,s window eliminates temporal detection
+(TPR: $75.4\% \to 0\%$), but at $>$$40\times$ throughput loss that
+fundamentally degrades attack utility.  For T1190, keyword obfuscation
+freely evades Channel~C but leaves Channel~A's execution-level
+detection intact (SPE ratio $6.7\times$ on 14-dim Extended PCA features,
+vs.\ $8.7\times$ on the 46-dim baseline in Table~\ref{tab:spe_overlap}).  T1070 and T1041
+evade detection without adversarial intent, as their events are
+statistically indistinguishable from normal traffic; these require
+orthogonal defenses (log integrity, cumulative volume monitoring)
+outside the scope of audit-log anomaly detection.
+A combined low-rate T1110 with obfuscated T1190 would reduce ensemble AUC
+to approximately the Channel~A-only level (${\sim}0.950$), as Channel~B
+is the sole channel affected by rate reduction and Channel~C contributes
+zero marginal gain.
+
+\paragraph{Distributed credential attacks.}
+The rate-reduction analysis above assumes a single-source attacker.
+Distributed password spraying (MITRE T1110.003)---where thousands of
+source IPs each attempt one or two credentials against distinct
+accounts---would evade both Channel~B's temporal burst detection and
+Channel~A's per-event scoring, since each individual event is
+statistically indistinguishable from a legitimate authentication
+failure. Detecting such attacks requires cross-account correlation
+(e.g., monitoring the global authentication failure rate across all
+users), which lies outside the current per-event and per-window
+aggregation scope. This represents a genuine limitation for
+low-and-slow distributed credential attacks at scale.
+
+%% ---------------------------------------------------------------------------
+\subsection{Interpretability}\label{ssec:interpretability}
+
+PCA+SPE provides inherent interpretability: the per-feature residual
+decomposition (Appendix~\ref{app:explainability}) reveals that T1110
+anomaly signal concentrates in \texttt{query\_length} (F8: 41.4\%),
+reflecting the absence of meaningful SQL in authentication-only sessions,
+while T1190 signal distributes across \texttt{query\_length} (F8: 39.5\%)
+and \texttt{is\_business\_hours} (F20: 13.4\%).  Destructive attacks
+(T1486, T1485) shift dominance to \texttt{has\_production\_table} (F43,
+$>$46\%), and T1070 uniquely activates \texttt{has\_log\_manipulation}
+(F27: 20.3\%), a feature negligible for all other attack types.  This
+decomposition requires no post-hoc explanation methods and adds zero
+computational overhead beyond the PCA scoring itself.
+
+%% ---------------------------------------------------------------------------
+\subsection{Practical Deployment}\label{ssec:deployment}
+
+PCA+SPE scoring requires $O(dk)$ per event; benchmarked on a single CPU core
+(Intel Xeon, 2.2\,GHz), the full pipeline processes ${\sim}50{,}000$
+events/s ($<$1\,ms latency). Channels~B and C add $O(1)$ sliding-window
+updates and regex matching respectively; end-to-end latency remains well under
+1\,ms. At DB-Forensic-Hybrid's peak rate of ${\sim}557$ events/s, a single
+core provides $90\times$ headroom. Channel~B detects T1110 bursts within the
+first 10\,s window, bounding worst-case detection delay. We recommend the
+purely unsupervised ensemble (AUC\,=\,0.949) as default, with slow
+EWMA~\cite{roberts1959ewma} ($\lambda = 0.01$): at 1\% FPR,
+TPR\,=\,66.3\% vs.\ 2.3\% for per-event PCA+SPE.
+
+\paragraph{False positive characterization.}
+At the Max-F1 operating point (F1\,=\,0.857, FPR\,=\,8.8\%), 71{,}422 of
+807{,}214 normal events are false alarms.  Clustering ($k{=}4$) reveals two
+dominant sub-populations: \textsc{select}/\textsc{insert} queries accessing
+production tables during business hours (40.6\%, $24{-}50\times$
+over-represented) and non-\textsc{select} queries with production-table
+access and elevated \texttt{query\_length} (38.1\%).  The same three
+features driving true anomalies---\texttt{query\_length} (35.3\%),
+\texttt{has\_production\_table} (21.6\%), \texttt{is\_business\_hours}
+(13.1\%)---also dominate FPs, indicating that most FPs correspond to
+legitimate but operationally intensive traffic (batch jobs, reporting
+queries).  Only 14.5\% are marginal (SPE~$<$~1.5$\times$ threshold).
+A business-hours-aware two-tier threshold could reduce FPR by ${\sim}40$\%
+with minimal TPR loss.

@@ -1,0 +1,210 @@
+{
+  "experiment": "validation",
+  "elapsed_sec": 278.0,
+  "best_k": 30,
+  "train_auc_spe_best_k": 0.9339430382151027,
+  "val_auc_spe_best_k": 0.9222546056039551,
+  "test_auc_spe_best_k": 0.925558069511214,
+  "v3_baseline_train_auc": 0.937,
+  "overfitting_verdict": "NO_OVERFITTING",
+  "gap_train_vs_val": 0.0117,
+  "gap_train_vs_test": 0.0084,
+  "pr_auc_val": 0.902288779537728,
+  "pr_auc_test": 0.8780483410262534,
+  "threshold_results": {
+    "max_f1": {
+      "threshold": 0.0015124144262381894,
+      "val": {
+        "threshold": 0.0015124144262381894,
+        "tpr": 0.912383092596967,
+        "fpr": 0.09570076832165944,
+        "f1": 0.9282102692674298,
+        "tp": 1317077,
+        "fp": 77251,
+        "fn": 126480,
+        "tn": 729963
+      },
+      "test": {
+        "threshold": 0.0015124144262381894,
+        "tpr": 0.9057573834618364,
+        "fpr": 0.09568590237533046,
+        "f1": 0.9171379983681434,
+        "tp": 1007704,
+        "fp": 77239,
+        "fn": 104850,
+        "tn": 729975
+      }
+    },
+    "max_tpr_fpr1": {
+      "threshold": 0.02590489534041911,
+      "val": {
+        "threshold": 0.02590489534041911,
+        "tpr": 0.02458371924350753,
+        "fpr": 0.009998587735098747,
+        "f1": 0.047727278840386356,
+        "tp": 35488,
+        "fp": 8071,
+        "fn": 1408069,
+        "tn": 799143
+      },
+      "test": {
+        "threshold": 0.02590489534041911,
+        "tpr": 0.022684741594565298,
+        "fpr": 0.010007259537123985,
+        "f1": 0.04405037220627122,
+        "tp": 25238,
+        "fp": 8078,
+        "fn": 1087316,
+        "tn": 799136
+      }
+    },
+    "max_tpr_fpr5": {
+      "threshold": 0.005865607752874669,
+      "val": {
+        "threshold": 0.005865607752874669,
+        "tpr": 0.28826779960888277,
+        "fpr": 0.049999132819797475,
+        "f1": 0.43802156577097,
+        "tp": 416131,
+        "fp": 40360,
+        "fn": 1027426,
+        "tn": 766854
+      },
+      "test": {
+        "threshold": 0.005865607752874669,
+        "tpr": 0.3332943839130505,
+        "fpr": 0.05000904345068346,
+        "f1": 0.4867109002251055,
+        "tp": 370808,
+        "fp": 40368,
+        "fn": 741746,
+        "tn": 766846
+      }
+    }
+  },
+  "per_attack_detection": {
+    "Normal": {
+      "label_id": 0,
+      "count": 807214,
+      "detected": 77239,
+      "detection_rate": 0.09568590237533046
+    },
+    "T1190": {
+      "label_id": 1,
+      "count": 61646,
+      "detected": 48491,
+      "detection_rate": 0.7866041592317425
+    },
+    "T1110": {
+      "label_id": 2,
+      "count": 970465,
+      "detected": 895381,
+      "detection_rate": 0.9226309037420206
+    },
+    "T1078": {
+      "label_id": 3,
+      "count": 175,
+      "detected": 170,
+      "detection_rate": 0.9714285714285714
+    },
+    "T1059.004": {
+      "label_id": 4,
+      "count": 48,
+      "detected": 46,
+      "detection_rate": 0.9583333333333334
+    },
+    "T1136": {
+      "label_id": 5,
+      "count": 4,
+      "detected": 4,
+      "detection_rate": 1.0
+    },
+    "T1098": {
+      "label_id": 6,
+      "count": 16,
+      "detected": 16,
+      "detection_rate": 1.0
+    },
+    "T1546": {
+      "label_id": 7,
+      "count": 2,
+      "detected": 2,
+      "detection_rate": 1.0
+    },
+    "T1213": {
+      "label_id": 8,
+      "count": 80056,
+      "detected": 63482,
+      "detection_rate": 0.7929699210552613
+    },
+    "T1005": {
+      "label_id": 9,
+      "count": 6,
+      "detected": 6,
+      "detection_rate": 1.0
+    },
+    "T1029": {
+      "label_id": 10,
+      "count": 53,
+      "detected": 53,
+      "detection_rate": 1.0
+    },
+    "T1041": {
+      "label_id": 11,
+      "count": 4,
+      "detected": 4,
+      "detection_rate": 1.0
+    },
+    "T1486": {
+      "label_id": 12,
+      "count": 53,
+      "detected": 23,
+      "detection_rate": 0.4339622641509434
+    },
+    "T1485": {
+      "label_id": 13,
+      "count": 18,
+      "detected": 18,
+      "detection_rate": 1.0
+    },
+    "T1070": {
+      "label_id": 14,
+      "count": 8,
+      "detected": 8,
+      "detection_rate": 1.0
+    }
+  },
+  "best_per_split": {
+    "train": {
+      "k": 15.0,
+      "split": "train",
+      "auc_spe": 0.9339430382151027,
+      "auc_t2": 0.8622567543399,
+      "auc_combined": 0.8686758820999274,
+      "tpr_at_fpr_001": 0.053603946893425854,
+      "tpr_at_fpr_01": 0.35314496581994875,
+      "tpr_at_fpr_05": 0.5805514649002675
+    },
+    "val": {
+      "k": 30.0,
+      "split": "val",
+      "auc_spe": 0.9222546056039551,
+      "auc_t2": 0.9000977921275081,
+      "auc_combined": 0.9001256014328338,
+      "tpr_at_fpr_001": 4.156399781927558e-06,
+      "tpr_at_fpr_01": 0.02458371924350753,
+      "tpr_at_fpr_05": 0.28826779960888277
+    },
+    "test": {
+      "k": 30.0,
+      "split": "test",
+      "auc_spe": 0.925558069511214,
+      "auc_t2": 0.9015717495681949,
+      "auc_combined": 0.901604578941659,
+      "tpr_at_fpr_001": 1.797665551514803e-06,
+      "tpr_at_fpr_01": 0.022563399169838048,
+      "tpr_at_fpr_05": 0.33316854732444445
+    }
+  },
+  "verdict": "PASS: AUC generalizes well to val/test"
+}

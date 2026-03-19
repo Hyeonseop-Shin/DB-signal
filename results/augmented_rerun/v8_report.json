@@ -1,0 +1,79 @@
+{
+  "experiment": "V8_graph_spectral_augmented",
+  "verdict": "PASS",
+  "comparison": {
+    "original_default_p": 0.86,
+    "original_tuned_p": 0.025,
+    "original_tuned_cohens_d": 0.62
+  },
+  "parameters": {
+    "default": {
+      "cooccurrence_window": "5min",
+      "snapshot_window": "30min"
+    },
+    "tuned": {
+      "cooccurrence_window": "5min",
+      "snapshot_window": "15min"
+    },
+    "attack_fraction_threshold": 0.5
+  },
+  "results": {
+    "default": {
+      "event_type_graph": {
+        "label": "event_type (snap=30min)",
+        "n_normal_snapshots": 33,
+        "n_attack_snapshots": 29,
+        "normal_spectral_gap_mean": 1.0994131647944607,
+        "normal_spectral_gap_std": 0.16705887715319603,
+        "attack_spectral_gap_mean": 1.078147687557216,
+        "attack_spectral_gap_std": 0.08314775930762744,
+        "mannwhitney_statistic": 465.5,
+        "mannwhitney_p": 0.8599826803720769,
+        "cohens_d": 0.15554468829248438,
+        "verdict": "FAIL"
+      },
+      "event_type_db_graph": {
+        "label": "event_type_db (snap=30min)",
+        "n_normal_snapshots": 57,
+        "n_attack_snapshots": 5,
+        "normal_spectral_gap_mean": 1.0010795365944738,
+        "normal_spectral_gap_std": 0.17632923738309314,
+        "attack_spectral_gap_mean": 0.9075963857087294,
+        "attack_spectral_gap_std": 0.0812823142937953,
+        "mannwhitney_statistic": 208.0,
+        "mannwhitney_p": 0.09361548644243967,
+        "cohens_d": 0.538935651556338,
+        "verdict": "FAIL"
+      }
+    },
+    "tuned": {
+      "event_type_graph": {
+        "label": "event_type (snap=15min)",
+        "n_normal_snapshots": 67,
+        "n_attack_snapshots": 46,
+        "normal_spectral_gap_mean": 1.1151241229488067,
+        "normal_spectral_gap_std": 0.18166987045733524,
+        "attack_spectral_gap_mean": 1.1018769068814784,
+        "attack_spectral_gap_std": 0.10944290480657295,
+        "mannwhitney_statistic": 1237.0,
+        "mannwhitney_p": 0.07567492470949488,
+        "cohens_d": 0.08397603380513678,
+        "verdict": "FAIL"
+      },
+      "event_type_db_graph": {
+        "label": "event_type_db (snap=15min)",
+        "n_normal_snapshots": 105,
+        "n_attack_snapshots": 8,
+        "normal_spectral_gap_mean": 1.0330652910606377,
+        "normal_spectral_gap_std": 0.20269301328292044,
+        "attack_spectral_gap_mean": 0.9170581803175015,
+        "attack_spectral_gap_std": 0.08817489058985647,
+        "mannwhitney_statistic": 623.5,
+        "mannwhitney_p": 0.02304928615553058,
+        "cohens_d": 0.5842572917130233,
+        "verdict": "PASS"
+      }
+    }
+  },
+  "verdict_reason": "PASS if p<0.05 AND Cohen's d>0.5; PARTIAL_PASS if p<0.05 and 0.2<=d<=0.5; FAIL otherwise"
+}

@@ -1,0 +1,67 @@
+\section{Conclusion}\label{sec:conclusion}
+
+Per-event feature analysis faces a fundamental detection ceiling in database
+anomaly detection: 66.7\% of attack events are statistically indistinguishable
+from normal traffic at the event level, with T1110 brute-force (87.2\% of
+attacks) exhibiting an SPE ratio of only $1.7\times$. The ceiling arises
+because discriminative signal resides in temporal patterns, session structures,
+and query content---modalities discarded by per-event extraction. This ceiling
+is not an artifact of the specific detector: Isolation Forest (0.818), OCSVM
+(0.665), and deep autoencoders (FAE: 0.838, LSTM-AE: 0.865 with CUSUM) all
+fall below PCA+SPE (0.926), which itself cannot exceed the ceiling through
+any threshold adjustment.
+
+Our multi-modal framework addresses this through five contributions:
+
+\begin{enumerate}
+  \item \textbf{Modality gap analysis}: the first quantitative characterization
+    of the per-event detection ceiling for database anomaly detection, mapping
+    distribution overlap across all 14 MITRE ATT\&CK techniques in the
+    DB-Forensic-Hybrid dataset and identifying the three responsible modalities
+    (temporal, session, content).
+
+  \item \textbf{Signal-domain verification}: systematic evaluation of
+    seven signal-domain methods across 9~experiments with 913+
+    hyperparameter configurations, establishing that (a) SampEn
+    is the most effective standalone signal-domain method (AUC\,=\,0.846
+    tuned), (b) resolution parameters dominate performance over algorithm
+    choice, and (c) CUSUM is the optimal anomaly scoring metric for
+    accumulating sustained deviations (AUC\,=\,0.847).
+
+  \item \textbf{Multi-modal ensemble}: a three-channel architecture achieving
+    AUC\,=\,0.976 (knowledge-augmented) and 0.949 (purely unsupervised,
+    CI: $[0.947, 0.951]$), with a four-configuration separation study
+    confirming that domain knowledge complements rather than replaces
+    unsupervised signal (knowledge-only AUC\,=\,0.934 $<$
+    unsupervised\,=\,0.949). All improvements are statistically significant
+    at DeLong $p < 0.001$~\citep{delong1988comparing}.
+
+  \item \textbf{Cross-domain validation}: PA-F1\,=\,0.916 on
+    SMD~\citep{su2019omnianomaly} (28~servers), exceeding OmniAnomaly (0.850)
+    and USAD (0.880)~\citep{audibert2020usad} without deep learning,
+    demonstrating that PCA subspace scoring generalizes across domains with
+    fundamentally different data characteristics.
+
+  \item \textbf{Principled negative result}: SCSSAD demonstrates that spectral
+    transforms require sufficient sequence length diversity; with 97\% of
+    sessions at $L{=}1$ in the dataset, DWT coefficients are degenerate and
+    session-mean denoising accounts for the entire apparent improvement.
+    This establishes a general prerequisite for session-spectral methods.
+\end{enumerate}
+
+\paragraph{Future work.}
+Several directions remain open. (1)~Validation on additional database
+benchmarks~\citep{huang2023dbpa} and production logs would strengthen
+generalizability claims; same-domain evaluation under realistic partial-label
+conditions is a priority. (2)~The SCSSAD negative result motivates
+sequence-aware data augmentation for spectral transforms: generating synthetic
+longer sessions via session stitching could enable DWT analysis in session-sparse
+settings. (3)~Online deployment with streaming PCA (incremental covariance
+updates) and adaptive CUSUM thresholding would address the static baseline
+limitation in continuously evolving database workloads. (4)~Extension to
+distributed database environments where Transfer Entropy across server nodes
+could detect coordinated multi-host attacks, exploiting the inter-server causal
+structure absent from single-instance deployment. (5)~Integration with
+LLM-based query understanding for Channel~C could improve SQL injection
+detection beyond keyword-matching, particularly for obfuscated or
+novel injection patterns.

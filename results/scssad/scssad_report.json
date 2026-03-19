@@ -1,0 +1,655 @@
+{
+  "experiment": "SCSSAD",
+  "description": "Signal-Conditioned Session Spectral Anomaly Detection. Per-event PCA+SPE on 16-dim features with session-mean denoising (averaging per-event scores within thread_id sessions). Also evaluates 48-dim session spectral signatures (mean + abs-delta + wavelet energy) via tiered PCA, and optional TE conditioning.",
+  "parameters": {
+    "feature_dim": 16,
+    "signature_dim": 48,
+    "features": [
+      "query_time",
+      "lock_time",
+      "rows_examined",
+      "rows_sent",
+      "bytes_sent",
+      "bytes_received",
+      "is_auth_failure",
+      "is_connect_failed",
+      "is_connect",
+      "is_query",
+      "events_10s",
+      "auth_failures_10s",
+      "connect_failed_10s",
+      "unique_users_10s",
+      "session_length",
+      "event_position"
+    ],
+    "wavelet": "haar",
+    "pca_k_perevent": 11,
+    "combination_method": "pe_only",
+    "te_best_alpha": 0.0,
+    "random_state": 42
+  },
+  "results": {
+    "scssad_session_denoised": {
+      "tag": "SCSSAD (session-denoised)",
+      "auc_roc": 0.950652,
+      "pr_auc": 0.936214,
+      "best_f1": 0.9521,
+      "best_threshold": 0.396857,
+      "fpr_at_best_f1": 0.0863,
+      "tpr_at_fpr1pct": 0.1058,
+      "tpr_at_fpr5pct": 0.5328,
+      "tpr_at_fpr10pct": 0.9657,
+      "per_attack": {
+        "T1005": {
+          "n_events": 6,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1029": {
+          "n_events": 53,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1041": {
+          "n_events": 4,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1059.004": {
+          "n_events": 48,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1070": {
+          "n_events": 8,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1078": {
+          "n_events": 175,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1098": {
+          "n_events": 16,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1110": {
+          "n_events": 970465,
+          "n_detected": 967155,
+          "tpr": 0.9966
+        },
+        "T1136": {
+          "n_events": 4,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1190": {
+          "n_events": 61646,
+          "n_detected": 49336,
+          "tpr": 0.8003
+        },
+        "T1213": {
+          "n_events": 80056,
+          "n_detected": 57761,
+          "tpr": 0.7215
+        },
+        "T1485": {
+          "n_events": 18,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1486": {
+          "n_events": 53,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1546": {
+          "n_events": 2,
+          "n_detected": 0,
+          "tpr": 0.0
+        }
+      }
+    },
+    "scssad_spectral_combined": {
+      "tag": "SCSSAD-spectral",
+      "auc_roc": 0.946661,
+      "pr_auc": 0.931968,
+      "best_f1": 0.9521,
+      "best_threshold": 0.021634,
+      "fpr_at_best_f1": 0.0916,
+      "tpr_at_fpr1pct": 0.0932,
+      "tpr_at_fpr5pct": 0.4965,
+      "tpr_at_fpr10pct": 0.9696,
+      "per_attack": {
+        "T1005": {
+          "n_events": 6,
+          "n_detected": 3,
+          "tpr": 0.5
+        },
+        "T1029": {
+          "n_events": 53,
+          "n_detected": 19,
+          "tpr": 0.3585
+        },
+        "T1041": {
+          "n_events": 4,
+          "n_detected": 4,
+          "tpr": 1.0
+        },
+        "T1059.004": {
+          "n_events": 48,
+          "n_detected": 1,
+          "tpr": 0.0208
+        },
+        "T1070": {
+          "n_events": 8,
+          "n_detected": 6,
+          "tpr": 0.75
+        },
+        "T1078": {
+          "n_events": 175,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1098": {
+          "n_events": 16,
+          "n_detected": 3,
+          "tpr": 0.1875
+        },
+        "T1110": {
+          "n_events": 970465,
+          "n_detected": 967159,
+          "tpr": 0.9966
+        },
+        "T1136": {
+          "n_events": 4,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1190": {
+          "n_events": 61646,
+          "n_detected": 50716,
+          "tpr": 0.8227
+        },
+        "T1213": {
+          "n_events": 80056,
+          "n_detected": 60004,
+          "tpr": 0.7495
+        },
+        "T1485": {
+          "n_events": 18,
+          "n_detected": 3,
+          "tpr": 0.1667
+        },
+        "T1486": {
+          "n_events": 53,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1546": {
+          "n_events": 2,
+          "n_detected": 0,
+          "tpr": 0.0
+        }
+      }
+    },
+    "scssad_with_te": {
+      "tag": "SCSSAD+TE(a=0.0)",
+      "auc_roc": 0.950652,
+      "pr_auc": 0.936214,
+      "best_f1": 0.9521,
+      "best_threshold": 0.396857,
+      "fpr_at_best_f1": 0.0863,
+      "tpr_at_fpr1pct": 0.1058,
+      "tpr_at_fpr5pct": 0.5328,
+      "tpr_at_fpr10pct": 0.9657,
+      "per_attack": {
+        "T1005": {
+          "n_events": 6,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1029": {
+          "n_events": 53,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1041": {
+          "n_events": 4,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1059.004": {
+          "n_events": 48,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1070": {
+          "n_events": 8,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1078": {
+          "n_events": 175,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1098": {
+          "n_events": 16,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1110": {
+          "n_events": 970465,
+          "n_detected": 967155,
+          "tpr": 0.9966
+        },
+        "T1136": {
+          "n_events": 4,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1190": {
+          "n_events": 61646,
+          "n_detected": 49336,
+          "tpr": 0.8003
+        },
+        "T1213": {
+          "n_events": 80056,
+          "n_detected": 57761,
+          "tpr": 0.7215
+        },
+        "T1485": {
+          "n_events": 18,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1486": {
+          "n_events": 53,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1546": {
+          "n_events": 2,
+          "n_detected": 0,
+          "tpr": 0.0
+        }
+      }
+    },
+    "best_variant": "scssad_denoised",
+    "best_auc": 0.950652
+  },
+  "ablation": {
+    "raw_16dim_pca": {
+      "auc_roc": 0.946661,
+      "pr_auc": 0.931968,
+      "best_f1": 0.9521,
+      "per_attack": {
+        "T1005": {
+          "n_events": 6,
+          "n_detected": 3,
+          "tpr": 0.5
+        },
+        "T1029": {
+          "n_events": 53,
+          "n_detected": 19,
+          "tpr": 0.3585
+        },
+        "T1041": {
+          "n_events": 4,
+          "n_detected": 4,
+          "tpr": 1.0
+        },
+        "T1059.004": {
+          "n_events": 48,
+          "n_detected": 1,
+          "tpr": 0.0208
+        },
+        "T1070": {
+          "n_events": 8,
+          "n_detected": 6,
+          "tpr": 0.75
+        },
+        "T1078": {
+          "n_events": 175,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1098": {
+          "n_events": 16,
+          "n_detected": 3,
+          "tpr": 0.1875
+        },
+        "T1110": {
+          "n_events": 970465,
+          "n_detected": 967159,
+          "tpr": 0.9966
+        },
+        "T1136": {
+          "n_events": 4,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1190": {
+          "n_events": 61646,
+          "n_detected": 50716,
+          "tpr": 0.8227
+        },
+        "T1213": {
+          "n_events": 80056,
+          "n_detected": 60004,
+          "tpr": 0.7495
+        },
+        "T1485": {
+          "n_events": 18,
+          "n_detected": 3,
+          "tpr": 0.1667
+        },
+        "T1486": {
+          "n_events": 53,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1546": {
+          "n_events": 2,
+          "n_detected": 0,
+          "tpr": 0.0
+        }
+      }
+    },
+    "scssad_mean_only": {
+      "auc_roc": 0.944258,
+      "pr_auc": 0.925597,
+      "best_f1": 0.9525,
+      "per_attack": {
+        "T1005": {
+          "n_events": 6,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1029": {
+          "n_events": 53,
+          "n_detected": 20,
+          "tpr": 0.3774
+        },
+        "T1041": {
+          "n_events": 4,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1059.004": {
+          "n_events": 48,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1070": {
+          "n_events": 8,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1078": {
+          "n_events": 175,
+          "n_detected": 110,
+          "tpr": 0.6286
+        },
+        "T1098": {
+          "n_events": 16,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1110": {
+          "n_events": 970465,
+          "n_detected": 967155,
+          "tpr": 0.9966
+        },
+        "T1136": {
+          "n_events": 4,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1190": {
+          "n_events": 61646,
+          "n_detected": 49336,
+          "tpr": 0.8003
+        },
+        "T1213": {
+          "n_events": 80056,
+          "n_detected": 57820,
+          "tpr": 0.7222
+        },
+        "T1485": {
+          "n_events": 18,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1486": {
+          "n_events": 53,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1546": {
+          "n_events": 2,
+          "n_detected": 0,
+          "tpr": 0.0
+        }
+      }
+    },
+    "scssad_no_te": {
+      "auc_roc": 0.950652,
+      "pr_auc": 0.936214,
+      "best_f1": 0.9521,
+      "per_attack": {
+        "T1005": {
+          "n_events": 6,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1029": {
+          "n_events": 53,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1041": {
+          "n_events": 4,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1059.004": {
+          "n_events": 48,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1070": {
+          "n_events": 8,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1078": {
+          "n_events": 175,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1098": {
+          "n_events": 16,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1110": {
+          "n_events": 970465,
+          "n_detected": 967155,
+          "tpr": 0.9966
+        },
+        "T1136": {
+          "n_events": 4,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1190": {
+          "n_events": 61646,
+          "n_detected": 49336,
+          "tpr": 0.8003
+        },
+        "T1213": {
+          "n_events": 80056,
+          "n_detected": 57761,
+          "tpr": 0.7215
+        },
+        "T1485": {
+          "n_events": 18,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1486": {
+          "n_events": 53,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1546": {
+          "n_events": 2,
+          "n_detected": 0,
+          "tpr": 0.0
+        }
+      }
+    },
+    "scssad_with_te": {
+      "auc_roc": 0.950652,
+      "pr_auc": 0.936214,
+      "best_f1": 0.9521,
+      "per_attack": {
+        "T1005": {
+          "n_events": 6,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1029": {
+          "n_events": 53,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1041": {
+          "n_events": 4,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1059.004": {
+          "n_events": 48,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1070": {
+          "n_events": 8,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1078": {
+          "n_events": 175,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1098": {
+          "n_events": 16,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1110": {
+          "n_events": 970465,
+          "n_detected": 967155,
+          "tpr": 0.9966
+        },
+        "T1136": {
+          "n_events": 4,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1190": {
+          "n_events": 61646,
+          "n_detected": 49336,
+          "tpr": 0.8003
+        },
+        "T1213": {
+          "n_events": 80056,
+          "n_detected": 57761,
+          "tpr": 0.7215
+        },
+        "T1485": {
+          "n_events": 18,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1486": {
+          "n_events": 53,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1546": {
+          "n_events": 2,
+          "n_detected": 0,
+          "tpr": 0.0
+        }
+      }
+    }
+  },
+  "session_contribution": {
+    "scssad_auc": 0.950652,
+    "raw_16dim_auc": 0.946661,
+    "session_gain": 0.003991,
+    "spectral_gain": 0.0
+  },
+  "bootstrap_ci": {
+    "SCSSAD": {
+      "variant": "scssad_denoised",
+      "auc_mean": 0.950643,
+      "ci_lower": 0.948096,
+      "ci_upper": 0.953078,
+      "ci_width": 0.004983
+    },
+    "raw_16dim_pca": {
+      "auc_mean": 0.946627,
+      "ci_lower": 0.94418,
+      "ci_upper": 0.949052,
+      "ci_width": 0.004872
+    }
+  },
+  "delong_tests": {
+    "SCSSAD vs raw_16dim_pca": {
+      "z_statistic": 13.9689,
+      "p_value": 0.0,
+      "diff_mean": 0.003993,
+      "significant": true
+    },
+    "SCSSAD vs PCA+SPE (0.926)": {
+      "scssad_auc": 0.950652,
+      "reference_auc": 0.926,
+      "auc_delta": 0.0247,
+      "note": "Reference AUC from prior experiment; DeLong requires raw scores"
+    },
+    "SCSSAD vs Pure Unsupervised (0.949)": {
+      "scssad_auc": 0.950652,
+      "reference_auc": 0.949,
+      "auc_delta": 0.0017,
+      "note": "Reference AUC from prior experiment; DeLong requires raw scores"
+    },
+    "SCSSAD vs Breakthrough (0.976)": {
+      "scssad_auc": 0.950652,
+      "reference_auc": 0.976,
+      "auc_delta": -0.0253,
+      "note": "Reference AUC from prior experiment; DeLong requires raw scores"
+    }
+  },
+  "data_stats": {
+    "train_normal_events": 2000000,
+    "train_sessions": 1769741,
+    "test_events": 1919768,
+    "test_sessions": 1063944,
+    "test_normal": 807214,
+    "test_attack": 1112554
+  },
+  "baselines_for_comparison": {
+    "pca_spe_k30": 0.926,
+    "pure_unsupervised": 0.949,
+    "breakthrough": 0.976
+  },
+  "elapsed_seconds": 216.7
+}

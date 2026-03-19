@@ -1,0 +1,102 @@
+\contentsline {section}{\numberline {1}Introduction}{4}{section.1}%
+\contentsline {paragraph}{The per-event detection ceiling.}{4}{section*.2}%
+\contentsline {paragraph}{Key insight: multi-modal signatures.}{4}{section*.3}%
+\contentsline {paragraph}{Signal-domain analysis for database transactions.}{4}{section*.4}%
+\contentsline {paragraph}{Our approach and results.}{4}{section*.5}%
+\contentsline {paragraph}{Contributions.}{5}{section*.6}%
+\contentsline {paragraph}{Paper organization.}{5}{section*.7}%
+\contentsline {section}{\numberline {2}Related Work}{5}{section.2}%
+\contentsline {paragraph}{Database and log anomaly detection.}{5}{section*.8}%
+\contentsline {paragraph}{Signal-domain anomaly detection.}{6}{section*.9}%
+\contentsline {paragraph}{Multi-modal and ensemble methods.}{6}{section*.10}%
+\contentsline {paragraph}{Transfer Entropy for system monitoring.}{7}{section*.11}%
+\contentsline {section}{\numberline {3}Problem Analysis: The Per-Event Detection Ceiling}{7}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Formal Problem Definition}{7}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Distribution Overlap Analysis}{7}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Modality Gap Identification}{8}{subsection.3.3}%
+\contentsline {paragraph}{Temporal modality.}{8}{section*.14}%
+\contentsline {paragraph}{Session modality.}{8}{section*.15}%
+\contentsline {paragraph}{Content modality.}{9}{section*.16}%
+\contentsline {section}{\numberline {4}Methodology}{9}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Signal-Domain Feature Extraction}{10}{subsection.4.1}%
+\contentsline {paragraph}{Discrete Wavelet Transform (DWT).}{10}{section*.18}%
+\contentsline {paragraph}{Fast Fourier Transform (FFT).}{10}{section*.19}%
+\contentsline {paragraph}{Sample Entropy (SampEn).}{11}{section*.20}%
+\contentsline {paragraph}{Matrix Profile.}{11}{section*.21}%
+\contentsline {paragraph}{Comparison of Signal-Domain Methods.}{11}{section*.22}%
+\contentsline {subsection}{\numberline {4.2}PCA+SPE Anomaly Scoring}{11}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Multi-Modal Detection Channels}{12}{subsection.4.3}%
+\contentsline {paragraph}{Channel\nobreakspace {}A --- Extended PCA (per-event modality).}{12}{section*.23}%
+\contentsline {paragraph}{Channel\nobreakspace {}B --- Temporal and Session Scoring (temporal modality).}{13}{section*.25}%
+\contentsline {paragraph}{Channel\nobreakspace {}C --- Query Content Analysis (content modality).}{13}{section*.26}%
+\contentsline {subsection}{\numberline {4.4}Weighted Ensemble}{14}{subsection.4.4}%
+\contentsline {subsection}{\numberline {4.5}Transfer Entropy for Causal Analysis}{14}{subsection.4.5}%
+\contentsline {paragraph}{Attack-induced causal disruption.}{15}{section*.27}%
+\contentsline {paragraph}{TE as a standalone detector.}{15}{section*.28}%
+\contentsline {paragraph}{Transfer Entropy on SMD.}{15}{section*.29}%
+\contentsline {section}{\numberline {5}Experimental Setup}{15}{section.5}%
+\contentsline {subsection}{\numberline {5.1}DB-Forensic-Hybrid Dataset}{15}{subsection.5.1}%
+\contentsline {paragraph}{Event structure.}{15}{section*.31}%
+\contentsline {paragraph}{Attack distribution.}{16}{section*.32}%
+\contentsline {paragraph}{Dataset constraints.}{16}{section*.33}%
+\contentsline {subsection}{\numberline {5.2}SMD Benchmark}{16}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Evaluation Protocol}{16}{subsection.5.3}%
+\contentsline {paragraph}{Primary metrics.}{16}{section*.34}%
+\contentsline {paragraph}{Statistical significance.}{16}{section*.35}%
+\contentsline {subsection}{\numberline {5.4}Baselines}{17}{subsection.5.4}%
+\contentsline {paragraph}{Traditional unsupervised methods.}{17}{section*.36}%
+\contentsline {paragraph}{Deep learning baselines.}{17}{section*.37}%
+\contentsline {paragraph}{Proposed method variants.}{17}{section*.38}%
+\contentsline {paragraph}{SMD baselines.}{17}{section*.39}%
+\contentsline {subsection}{\numberline {5.5}Hyperparameter Tuning}{17}{subsection.5.5}%
+\contentsline {paragraph}{Key sensitivity findings.}{18}{section*.41}%
+\contentsline {section}{\numberline {6}Results}{18}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Signal-Domain Effectiveness (V1--V2)}{18}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}PCA+SPE Baseline and Modality Gap}{18}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Multi-Modal Breakthrough}{19}{subsection.6.3}%
+\contentsline {paragraph}{Why Ch.A Full outperforms the A+B ensemble.}{20}{section*.45}%
+\contentsline {subsection}{\numberline {6.4}Unsupervised vs.\ Knowledge-Augmented Separation}{21}{subsection.6.4}%
+\contentsline {subsection}{\numberline {6.5}Autoencoder Comparison}{21}{subsection.6.5}%
+\contentsline {subsection}{\numberline {6.6}Ablation Study}{21}{subsection.6.6}%
+\contentsline {subsection}{\numberline {6.7}Cross-Domain Validation (SMD)}{22}{subsection.6.7}%
+\contentsline {subsection}{\numberline {6.8}Statistical Significance}{24}{subsection.6.8}%
+\contentsline {section}{\numberline {7}Discussion}{24}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Why PCA Outperforms Deep Learning}{24}{subsection.7.1}%
+\contentsline {paragraph}{Practical implication.}{24}{section*.53}%
+\contentsline {subsection}{\numberline {7.2}SCSSAD: A Principled Negative Result}{25}{subsection.7.2}%
+\contentsline {paragraph}{Results.}{25}{section*.54}%
+\contentsline {paragraph}{Root cause: session length degeneracy.}{26}{section*.56}%
+\contentsline {paragraph}{Transfer Entropy conditioning.}{26}{section*.57}%
+\contentsline {paragraph}{Broader implication.}{26}{section*.58}%
+\contentsline {subsection}{\numberline {7.3}Limitations}{26}{subsection.7.3}%
+\contentsline {subsection}{\numberline {7.4}Practical Deployment}{27}{subsection.7.4}%
+\contentsline {paragraph}{Computational complexity.}{27}{section*.59}%
+\contentsline {paragraph}{Operational recommendations.}{27}{section*.60}%
+\contentsline {paragraph}{Threshold calibration.}{27}{section*.61}%
+\contentsline {section}{\numberline {8}Conclusion}{27}{section.8}%
+\contentsline {paragraph}{Future work.}{28}{section*.62}%
+\contentsline {section}{\numberline {A}Signal-Domain Method Details (V1, V2, V5)}{33}{appendix.A}%
+\contentsline {subsection}{\numberline {A.1}V1: Periodicity Confirmation}{33}{subsection.A.1}%
+\contentsline {subsection}{\numberline {A.2}V2: Signal-Domain Method Comparison}{33}{subsection.A.2}%
+\contentsline {subsection}{\numberline {A.3}V5: Attack Spectral Signatures}{33}{subsection.A.3}%
+\contentsline {section}{\numberline {B}Autoencoder Comparison Details}{33}{appendix.B}%
+\contentsline {paragraph}{Feedforward Autoencoder (FAE).}{34}{section*.68}%
+\contentsline {paragraph}{LSTM Autoencoder.}{34}{section*.69}%
+\contentsline {paragraph}{Summary.}{34}{section*.70}%
+\contentsline {section}{\numberline {C}Statistical Significance (DeLong Table)}{34}{appendix.C}%
+\contentsline {section}{\numberline {D}Signal-Domain Analysis: What Works and Why}{34}{appendix.D}%
+\contentsline {paragraph}{What works.}{35}{section*.71}%
+\contentsline {paragraph}{What does not work (and why).}{35}{section*.72}%
+\contentsline {section}{\numberline {E}Hyperparameter Tuning Tables}{35}{appendix.E}%
+\contentsline {subsection}{\numberline {E.1}V1: Periodicity Discovery --- Top Configurations}{35}{subsection.E.1}%
+\contentsline {subsection}{\numberline {E.2}V2: Transform Comparison --- Top Configurations}{36}{subsection.E.2}%
+\contentsline {subsection}{\numberline {E.3}V5: Attack Signatures --- Top Configurations}{36}{subsection.E.3}%
+\contentsline {subsection}{\numberline {E.4}V6: STL Decomposition --- Top Configurations}{36}{subsection.E.4}%
+\contentsline {subsection}{\numberline {E.5}V7: EWMA Adaptive Baseline --- Top Configurations}{36}{subsection.E.5}%
+\contentsline {subsection}{\numberline {E.6}V8: Graph Spectral --- Top Configurations}{37}{subsection.E.6}%
+\contentsline {subsection}{\numberline {E.7}V9: Transfer Entropy --- Top Configurations}{37}{subsection.E.7}%
+\contentsline {section}{\numberline {F}Complete Per-Server SMD Results}{38}{appendix.F}%
+\contentsline {section}{\numberline {G}LOSO 8-Fold Cross-Validation Results}{38}{appendix.G}%
+\contentsline {section}{\numberline {H}Complete Attack Distribution}{38}{appendix.H}%
+\contentsline {section}{\numberline {I}EWMA Adaptive Baseline (V7)}{39}{appendix.I}%
+\contentsline {paragraph}{Practical recommendation.}{39}{section*.83}%

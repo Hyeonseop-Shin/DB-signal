@@ -1,0 +1,114 @@
+\documentclass[runningheads]{llncs}
+
+% --- Packages ---
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{subcaption}
+\usepackage{enumitem}
+
+% --- Theorem-like environments ---
+\spnewtheorem{observation}{Observation}{\bfseries}{\rmfamily}
+% remark environment already defined by llncs.cls
+
+% --- Line-breaking tolerance ---
+\tolerance=1000
+\emergencystretch=1em
+
+% --- Hyperref setup ---
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+% --- Custom commands ---
+\newcommand{\ie}{\textit{i.e.}}
+\newcommand{\eg}{\textit{e.g.}}
+\newcommand{\etal}{\textit{et al.}}
+\newcommand{\spe}{\text{SPE}}
+\newcommand{\auc}{\text{AUC}}
+
+\begin{document}
+
+% --- Title ---
+\title{Breaking the Per-Event Detection Ceiling\\in Database Monitoring via Multi-Modal Feature Analysis}
+
+% === Named version ===
+\author{Hyeonseop Shin\inst{1}\orcidID{0009-0002-8807-8576} \and Seyeon Kim\inst{2}}
+\authorrunning{H. Shin and S. Kim}
+\institute{Department of Electrical and Computer Engineering,\\
+Seoul National University, Seoul, South Korea\\
+\email{hyeonseop.shin@snu.ac.kr}
+\and
+Independent Researcher}
+
+\maketitle
+
+% --- Abstract ---
+\begin{abstract}
+Per-event anomaly detection on database transactions hits a \emph{detection
+ceiling}: in a 14.5M-event audit log, 66.7\% of attack events are
+statistically indistinguishable from normal traffic, and eight algorithms with
+different inductive biases---including deep learning models (Deep SVDD, VAE,
+Transformer AE)---all converge at AUC~$\leq 0.926$. We trace the root cause to attack-type composition---brute-force
+attacks (MITRE T1110, 87.2\% of attacks) produce per-event SPE ratios of only
+$1.7\times$---and prescribe three candidate modalities---temporal burst detection,
+session-level scoring, and query content analysis---of which the first two
+prove effective. The knowledge-augmented ensemble (23-dim enriched features
++ temporal scoring) reaches AUC\,=\,0.976; the purely unsupervised ensemble
+reaches 0.949---both without deep learning.
+The ceiling persists even with T1110 entirely
+removed (AUC\,=\,0.901), confirming it as a feature-space property.
+Macro-averaged per-attack TPR decreases from 91.9\% (baseline) to 70.9\%
+(ensemble) due to threshold effects on rare attacks; a two-tier
+deployment strategy (baseline OR ensemble) recovers macro-TPR to 97.6\%
+(12/14 attacks at 100\% TPR). Cross-dataset
+validation on SMD~\cite{su2019omnianomaly} (PA-F1\,=\,0.916; multi-modal
+ensemble AUC $+$0.065 on all 28~servers) and
+DBPA~\cite{huang2023dbpa} confirms generality. As a negative result,
+session-level spectral analysis yields zero marginal gain when 97\% of sessions
+contain a single event, establishing a transferable applicability criterion for
+spectral methods. Evasion analysis under an adaptive threat model shows that
+content mimicry has zero effect on the best ensemble (AUC stays 0.970), while rate-limited evasion degrades AUC to 0.855 under conservative simulation but requires $>$40$\times$ throughput loss.
+
+\keywords{Detection ceiling \and Per-event anomaly detection \and Multi-modal
+signal analysis \and Database security \and MITRE ATT\&CK}
+\end{abstract}
+
+% --- Main sections ---
+\input{sections/introduction}
+\input{sections/related_work}
+\input{sections/problem_analysis}
+\input{sections/methodology}
+\input{sections/experimental_setup}
+\input{sections/results}
+\input{sections/discussion}
+\input{sections/conclusion}
+
+% --- Ethics and Data Availability ---
+\paragraph{Ethics and data availability.}
+All experiments use synthetic benchmarks (no real user data).
+DB-Forensic-Hybrid: \url{https://huggingface.co/datasets/golfoscar/db-forensic-hybrid};
+SMD: \url{https://github.com/NetManAIOps/OmniAnomaly};
+DBPA: \url{https://github.com/TsinghuaDatabaseGroup/DBPA};
+PSM: \url{https://github.com/eBay/RANSynCoders}.
+Code will be released upon publication.
+
+% --- References (NOT counted in 20-page limit) ---
+\bibliographystyle{splncs04}
+\bibliography{references/references}
+
+% --- Appendix (unlimited, after references) ---
+\appendix
+\newpage
+\input{sections/appendix}
+
+\end{document}

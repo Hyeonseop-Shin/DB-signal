@@ -1,0 +1,785 @@
+{
+  "part_b1": {
+    "description": "Low-rate T1110 simulation: rate x evasion variant",
+    "rate_levels": [
+      "original",
+      "100/10s",
+      "50/10s",
+      "20/10s",
+      "10/10s",
+      "5/10s",
+      "1/10s",
+      "0/10s"
+    ],
+    "variants": [
+      "A_rate_only",
+      "B_no_triple",
+      "C_no_dict",
+      "D_full_evasion"
+    ],
+    "results": {
+      "original": {
+        "A_rate_only": {
+          "ensemble_auc": 0.969839,
+          "channel_b_auc": 0.931209,
+          "t1110_tpr_fpr1pct": 0.7543,
+          "t1110_tpr_fpr5pct": 0.9687,
+          "overall_tpr_fpr1pct": 0.6625,
+          "t1110_tpr_b_only_fpr1pct": 0.0994
+        },
+        "B_no_triple": {
+          "ensemble_auc": 0.969839,
+          "channel_b_auc": 0.931209,
+          "t1110_tpr_fpr1pct": 0.7543,
+          "t1110_tpr_fpr5pct": 0.9687,
+          "overall_tpr_fpr1pct": 0.6625,
+          "t1110_tpr_b_only_fpr1pct": 0.0994
+        },
+        "C_no_dict": {
+          "ensemble_auc": 0.969839,
+          "channel_b_auc": 0.931209,
+          "t1110_tpr_fpr1pct": 0.7543,
+          "t1110_tpr_fpr5pct": 0.9687,
+          "overall_tpr_fpr1pct": 0.6625,
+          "t1110_tpr_b_only_fpr1pct": 0.0994
+        },
+        "D_full_evasion": {
+          "ensemble_auc": 0.969839,
+          "channel_b_auc": 0.931209,
+          "t1110_tpr_fpr1pct": 0.7543,
+          "t1110_tpr_fpr5pct": 0.9687,
+          "overall_tpr_fpr1pct": 0.6625,
+          "t1110_tpr_b_only_fpr1pct": 0.0994
+        }
+      },
+      "100/10s": {
+        "A_rate_only": {
+          "ensemble_auc": 0.868186,
+          "channel_b_auc": 0.848445,
+          "t1110_tpr_fpr1pct": 0.0,
+          "t1110_tpr_fpr5pct": 0.0,
+          "overall_tpr_fpr1pct": 0.0045,
+          "t1110_tpr_b_only_fpr1pct": 0.0
+        },
+        "B_no_triple": {
+          "ensemble_auc": 0.868186,
+          "channel_b_auc": 0.848445,
+          "t1110_tpr_fpr1pct": 0.0,
+          "t1110_tpr_fpr5pct": 0.0,
+          "overall_tpr_fpr1pct": 0.0045,
+          "t1110_tpr_b_only_fpr1pct": 0.0
+        },
+        "C_no_dict": {
+          "ensemble_auc": 0.868186,
+          "channel_b_auc": 0.848445,
+          "t1110_tpr_fpr1pct": 0.0,
+          "t1110_tpr_fpr5pct": 0.0,
+          "overall_tpr_fpr1pct": 0.0045,
+          "t1110_tpr_b_only_fpr1pct": 0.0
+        },
+        "D_full_evasion": {
+          "ensemble_auc": 0.868186,
+          "channel_b_auc": 0.848445,
+          "t1110_tpr_fpr1pct": 0.0,
+          "t1110_tpr_fpr5pct": 0.0,
+          "overall_tpr_fpr1pct": 0.0045,
+          "t1110_tpr_b_only_fpr1pct": 0.0
+        }
+      },
+      "50/10s": {
+        "A_rate_only": {
+          "ensemble_auc": 0.862527,
+          "channel_b_auc": 0.84739,
+          "t1110_tpr_fpr1pct": 0.0,
+          "t1110_tpr_fpr5pct": 0.0,
+          "overall_tpr_fpr1pct": 0.0045,
+          "t1110_tpr_b_only_fpr1pct": 0.0
+        },
+        "B_no_triple": {
+          "ensemble_auc": 0.862527,
+          "channel_b_auc": 0.84739,
+          "t1110_tpr_fpr1pct": 0.0,
+          "t1110_tpr_fpr5pct": 0.0,
+          "overall_tpr_fpr1pct": 0.0045,
+          "t1110_tpr_b_only_fpr1pct": 0.0
+        },
+        "C_no_dict": {
+          "ensemble_auc": 0.862527,
+          "channel_b_auc": 0.84739,
+          "t1110_tpr_fpr1pct": 0.0,
+          "t1110_tpr_fpr5pct": 0.0,
+          "overall_tpr_fpr1pct": 0.0045,
+          "t1110_tpr_b_only_fpr1pct": 0.0
+        },
+        "D_full_evasion": {
+          "ensemble_auc": 0.862527,
+          "channel_b_auc": 0.84739,
+          "t1110_tpr_fpr1pct": 0.0,
+          "t1110_tpr_fpr5pct": 0.0,
+          "overall_tpr_fpr1pct": 0.0045,
+          "t1110_tpr_b_only_fpr1pct": 0.0
+        }
+      },
+      "20/10s": {
+        "A_rate_only": {
+          "ensemble_auc": 0.857562,
+          "channel_b_auc": 0.84715,
+          "t1110_tpr_fpr1pct": 0.0,
+          "t1110_tpr_fpr5pct": 0.0,
+          "overall_tpr_fpr1pct": 0.0045,
+          "t1110_tpr_b_only_fpr1pct": 0.0
+        },
+        "B_no_triple": {
+          "ensemble_auc": 0.857562,
+          "channel_b_auc": 0.84715,
+          "t1110_tpr_fpr1pct": 0.0,
+          "t1110_tpr_fpr5pct": 0.0,
+          "overall_tpr_fpr1pct": 0.0045,
+          "t1110_tpr_b_only_fpr1pct": 0.0
+        },
+        "C_no_dict": {
+          "ensemble_auc": 0.857562,
+          "channel_b_auc": 0.84715,
+          "t1110_tpr_fpr1pct": 0.0,
+          "t1110_tpr_fpr5pct": 0.0,
+          "overall_tpr_fpr1pct": 0.0045,
+          "t1110_tpr_b_only_fpr1pct": 0.0
+        },
+        "D_full_evasion": {
+          "ensemble_auc": 0.857562,
+          "channel_b_auc": 0.84715,
+          "t1110_tpr_fpr1pct": 0.0,
+          "t1110_tpr_fpr5pct": 0.0,
+          "overall_tpr_fpr1pct": 0.0045,
+          "t1110_tpr_b_only_fpr1pct": 0.0
+        }
+      },
+      "10/10s": {
+        "A_rate_only": {
+          "ensemble_auc": 0.855966,
+          "channel_b_auc": 0.84206,
+          "t1110_tpr_fpr1pct": 0.0,
+          "t1110_tpr_fpr5pct": 0.0,
+          "overall_tpr_fpr1pct": 0.0045,
+          "t1110_tpr_b_only_fpr1pct": 0.0
+        },
+        "B_no_triple": {
+          "ensemble_auc": 0.855958,
+          "channel_b_auc": 0.841794,
+          "t1110_tpr_fpr1pct": 0.0,
+          "t1110_tpr_fpr5pct": 0.0,
+          "overall_tpr_fpr1pct": 0.0045,
+          "t1110_tpr_b_only_fpr1pct": 0.0
+        },
+        "C_no_dict": {
+          "ensemble_auc": 0.855958,
+          "channel_b_auc": 0.841794,
+          "t1110_tpr_fpr1pct": 0.0,
+          "t1110_tpr_fpr5pct": 0.0,
+          "overall_tpr_fpr1pct": 0.0045,
+          "t1110_tpr_b_only_fpr1pct": 0.0
+        },
+        "D_full_evasion": {
+          "ensemble_auc": 0.855958,
+          "channel_b_auc": 0.841794,
+          "t1110_tpr_fpr1pct": 0.0,
+          "t1110_tpr_fpr5pct": 0.0,
+          "overall_tpr_fpr1pct": 0.0045,
+          "t1110_tpr_b_only_fpr1pct": 0.0
+        }
+      },
+      "5/10s": {
+        "A_rate_only": {
+          "ensemble_auc": 0.855351,
+          "channel_b_auc": 0.819575,
+          "t1110_tpr_fpr1pct": 0.0,
+          "t1110_tpr_fpr5pct": 0.0,
+          "overall_tpr_fpr1pct": 0.0045,
+          "t1110_tpr_b_only_fpr1pct": 0.0
+        },
+        "B_no_triple": {
+          "ensemble_auc": 0.85526,
+          "channel_b_auc": 0.809766,
+          "t1110_tpr_fpr1pct": 0.0,
+          "t1110_tpr_fpr5pct": 0.0,
+          "overall_tpr_fpr1pct": 0.0045,
+          "t1110_tpr_b_only_fpr1pct": 0.0
+        },
+        "C_no_dict": {
+          "ensemble_auc": 0.85526,
+          "channel_b_auc": 0.80924,
+          "t1110_tpr_fpr1pct": 0.0,
+          "t1110_tpr_fpr5pct": 0.0,
+          "overall_tpr_fpr1pct": 0.0045,
+          "t1110_tpr_b_only_fpr1pct": 0.0
+        },
+        "D_full_evasion": {
+          "ensemble_auc": 0.85526,
+          "channel_b_auc": 0.80924,
+          "t1110_tpr_fpr1pct": 0.0,
+          "t1110_tpr_fpr5pct": 0.0,
+          "overall_tpr_fpr1pct": 0.0045,
+          "t1110_tpr_b_only_fpr1pct": 0.0
+        }
+      },
+      "1/10s": {
+        "A_rate_only": {
+          "ensemble_auc": 0.855308,
+          "channel_b_auc": 0.818825,
+          "t1110_tpr_fpr1pct": 0.0,
+          "t1110_tpr_fpr5pct": 0.0,
+          "overall_tpr_fpr1pct": 0.0045,
+          "t1110_tpr_b_only_fpr1pct": 0.0
+        },
+        "B_no_triple": {
+          "ensemble_auc": 0.854969,
+          "channel_b_auc": 0.798859,
+          "t1110_tpr_fpr1pct": 0.0,
+          "t1110_tpr_fpr5pct": 0.0,
+          "overall_tpr_fpr1pct": 0.0045,
+          "t1110_tpr_b_only_fpr1pct": 0.0
+        },
+        "C_no_dict": {
+          "ensemble_auc": 0.854912,
+          "channel_b_auc": 0.79648,
+          "t1110_tpr_fpr1pct": 0.0,
+          "t1110_tpr_fpr5pct": 0.0,
+          "overall_tpr_fpr1pct": 0.0045,
+          "t1110_tpr_b_only_fpr1pct": 0.0
+        },
+        "D_full_evasion": {
+          "ensemble_auc": 0.854888,
+          "channel_b_auc": 0.795724,
+          "t1110_tpr_fpr1pct": 0.0,
+          "t1110_tpr_fpr5pct": 0.0,
+          "overall_tpr_fpr1pct": 0.0045,
+          "t1110_tpr_b_only_fpr1pct": 0.0
+        }
+      },
+      "0/10s": {
+        "A_rate_only": {
+          "ensemble_auc": 0.8553,
+          "channel_b_auc": 0.802342,
+          "t1110_tpr_fpr1pct": 0.0,
+          "t1110_tpr_fpr5pct": 0.0,
+          "overall_tpr_fpr1pct": 0.0045,
+          "t1110_tpr_b_only_fpr1pct": 0.0
+        },
+        "B_no_triple": {
+          "ensemble_auc": 0.854891,
+          "channel_b_auc": 0.544563,
+          "t1110_tpr_fpr1pct": 0.0,
+          "t1110_tpr_fpr5pct": 0.0,
+          "overall_tpr_fpr1pct": 0.0045,
+          "t1110_tpr_b_only_fpr1pct": 0.0
+        },
+        "C_no_dict": {
+          "ensemble_auc": 0.854834,
+          "channel_b_auc": 0.540892,
+          "t1110_tpr_fpr1pct": 0.0,
+          "t1110_tpr_fpr5pct": 0.0,
+          "overall_tpr_fpr1pct": 0.0045,
+          "t1110_tpr_b_only_fpr1pct": 0.0
+        },
+        "D_full_evasion": {
+          "ensemble_auc": 0.85479,
+          "channel_b_auc": 0.412959,
+          "t1110_tpr_fpr1pct": 0.0,
+          "t1110_tpr_fpr5pct": 0.0,
+          "overall_tpr_fpr1pct": 0.0045,
+          "t1110_tpr_b_only_fpr1pct": 0.0
+        }
+      }
+    },
+    "crossover_rate_tpr50": {
+      "A_rate_only": "100/10s",
+      "B_no_triple": "100/10s",
+      "C_no_dict": "100/10s",
+      "D_full_evasion": "100/10s"
+    },
+    "baseline_t1110_tpr_fpr1pct": 0.7543,
+    "elapsed_seconds": 51.0
+  },
+  "part_b2": {
+    "description": "Mimicry T1190: SQL injection without keyword markers",
+    "scenarios": [
+      "original",
+      "scenario_1_no_keywords",
+      "scenario_2_full_mimicry"
+    ],
+    "results": {
+      "original": {
+        "t1190_tpr_fpr1pct_ensemble": 0.0483,
+        "t1190_tpr_fpr1pct_channel_a": 0.0053,
+        "channel_c_auc": 0.24132,
+        "ensemble_auc": 0.969839
+      },
+      "t1190_spe_ratio": 6.67,
+      "mean_spe_t1190": 48.7016,
+      "mean_spe_normal": 7.2977,
+      "scenario_1_no_keywords": {
+        "t1190_tpr_fpr1pct_ensemble_ab": 0.0483,
+        "t1190_tpr_fpr1pct_ensemble_abc": 0.573,
+        "t1190_tpr_fpr1pct_channel_a": 0.0053,
+        "channel_c_auc": 0.241299,
+        "ensemble_ab_auc": 0.969839,
+        "ensemble_abc_auc": 0.958758,
+        "note": "Best ensemble (A+B) excludes Ch.C by design; A+B AUC unchanged under mimicry",
+        "t1190_mean_channel_c_score": 1.146
+      },
+      "scenario_2_full_mimicry": {
+        "t1190_tpr_fpr1pct_ensemble_ab": 0.0483,
+        "t1190_tpr_fpr1pct_ensemble_abc": 0.573,
+        "t1190_tpr_fpr1pct_channel_a": 0.0053,
+        "channel_c_auc": 0.241299,
+        "ensemble_ab_auc": 0.969839,
+        "ensemble_abc_auc": 0.958758,
+        "note": "Best ensemble (A+B) excludes Ch.C by design; A+B AUC unchanged under mimicry",
+        "t1190_mean_channel_c_score": 1.146
+      }
+    },
+    "channel_a_resilience": "Channel A (Extended PCA) detection is independent of keyword features",
+    "elapsed_seconds": 4.0
+  },
+  "part_b3": {
+    "description": "T1070/T1041 profiling: naturally evasive attacks",
+    "results": {
+      "T1070": {
+        "n_events": 8,
+        "scores": {
+          "channel_a_ext": {
+            "mean": -0.0063,
+            "std": 0.0001,
+            "min": -0.0064,
+            "max": -0.0061
+          },
+          "channel_b": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "channel_c": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "ensemble": {
+            "mean": -0.039,
+            "std": 0.0001
+          },
+          "spe_raw": {
+            "mean": 5.1757,
+            "normal_mean": 7.2977,
+            "spe_ratio": 0.71,
+            "percentile_ranks": [
+              86.5,
+              86.5,
+              86.5,
+              86.5,
+              86.5,
+              86.5,
+              86.5,
+              86.5
+            ]
+          }
+        },
+        "normal_comparison": {
+          "normal_ensemble_mean": -0.0008,
+          "normal_ensemble_std": 0.7987,
+          "normal_channel_a_mean": -0.0008,
+          "normal_channel_b_mean": 139.974
+        },
+        "feature_profile": {
+          "query_time": {
+            "attack_mean": 0.0002,
+            "normal_mean": 0.0002,
+            "normal_std": 0.0112,
+            "z_score": -0.0032,
+            "percentile_rank": 97.3
+          },
+          "lock_time": {
+            "attack_mean": 0.0,
+            "normal_mean": 0.0,
+            "normal_std": 0.0,
+            "z_score": -0.1172,
+            "percentile_rank": 97.4
+          },
+          "rows_examined": {
+            "attack_mean": 0.0,
+            "normal_mean": 43.7104,
+            "normal_std": 2432.3014,
+            "z_score": -0.018,
+            "percentile_rank": 95.8
+          },
+          "rows_sent": {
+            "attack_mean": 0.0,
+            "normal_mean": 0.227,
+            "normal_std": 14.4563,
+            "z_score": -0.0157,
+            "percentile_rank": 96.7
+          },
+          "bytes_sent": {
+            "attack_mean": 5.5,
+            "normal_mean": 17.917,
+            "normal_std": 2244.7303,
+            "z_score": -0.0055,
+            "percentile_rank": 94.6
+          },
+          "bytes_received": {
+            "attack_mean": 22.5,
+            "normal_mean": 1084.6459,
+            "normal_std": 33153.8291,
+            "z_score": -0.032,
+            "percentile_rank": 97.1
+          },
+          "is_auth_failure": {
+            "attack_mean": 0.0,
+            "normal_mean": 0.0199,
+            "normal_std": 0.1398,
+            "z_score": -0.1426,
+            "percentile_rank": 98.0
+          },
+          "is_connect_failed": {
+            "attack_mean": 0.0,
+            "normal_mean": 0.02,
+            "normal_std": 0.1399,
+            "z_score": -0.1428,
+            "percentile_rank": 98.0
+          },
+          "is_connect": {
+            "attack_mean": 0.0,
+            "normal_mean": 0.0351,
+            "normal_std": 0.1841,
+            "z_score": -0.1908,
+            "percentile_rank": 96.5
+          },
+          "is_query": {
+            "attack_mean": 1.0,
+            "normal_mean": 0.6938,
+            "normal_std": 0.4609,
+            "z_score": 0.6643,
+            "percentile_rank": 100.0
+          },
+          "session_length": {
+            "attack_mean": 49.0,
+            "normal_mean": 114.3716,
+            "normal_std": 445.7621,
+            "z_score": -0.1467,
+            "percentile_rank": 92.0
+          },
+          "session_pattern": {
+            "attack_mean": 2.0,
+            "normal_mean": 0.2683,
+            "normal_std": 0.6798,
+            "z_score": 2.5474,
+            "percentile_rank": 100.0
+          },
+          "is_dictionary_user": {
+            "attack_mean": 0.0,
+            "normal_mean": 0.0378,
+            "normal_std": 0.1907,
+            "z_score": -0.1982,
+            "percentile_rank": 96.2
+          },
+          "has_my010926": {
+            "attack_mean": 0.0,
+            "normal_mean": 0.0193,
+            "normal_std": 0.1374,
+            "z_score": -0.1401,
+            "percentile_rank": 98.1
+          },
+          "events_10s": {
+            "attack_mean": 63.5,
+            "normal_mean": 770.3367,
+            "normal_std": 1346.4811,
+            "z_score": -0.525,
+            "percentile_rank": 9.8
+          },
+          "auth_failures_10s": {
+            "attack_mean": 0.0,
+            "normal_mean": 139.9362,
+            "normal_std": 419.6092,
+            "z_score": -0.3335,
+            "percentile_rank": 80.6
+          },
+          "unique_users_60s": {
+            "attack_mean": 24.5,
+            "normal_mean": 26.3759,
+            "normal_std": 16.4319,
+            "z_score": -0.1142,
+            "percentile_rank": 59.3
+          },
+          "query_len_log": {
+            "attack_mean": 4.1324,
+            "normal_mean": 0.3033,
+            "normal_std": 1.2759,
+            "z_score": 3.0011,
+            "percentile_rank": 94.8
+          },
+          "has_union": {
+            "attack_mean": 0.0,
+            "normal_mean": 0.0002,
+            "normal_std": 0.013,
+            "z_score": -0.013,
+            "percentile_rank": 100.0
+          },
+          "has_sleep": {
+            "attack_mean": 0.0,
+            "normal_mean": 0.0,
+            "normal_std": 0.0056,
+            "z_score": -0.0056,
+            "percentile_rank": 100.0
+          },
+          "has_info_schema": {
+            "attack_mean": 0.0,
+            "normal_mean": 0.0004,
+            "normal_std": 0.0188,
+            "z_score": -0.0188,
+            "percentile_rank": 100.0
+          }
+        },
+        "anomalous_features": [
+          "session_pattern",
+          "query_len_log"
+        ],
+        "normal_looking_features": [
+          "query_time",
+          "lock_time",
+          "rows_examined",
+          "rows_sent",
+          "bytes_sent",
+          "bytes_received",
+          "is_auth_failure",
+          "is_connect_failed",
+          "is_connect",
+          "is_query",
+          "session_length",
+          "is_dictionary_user",
+          "has_my010926",
+          "events_10s",
+          "auth_failures_10s",
+          "unique_users_60s",
+          "has_union",
+          "has_sleep",
+          "has_info_schema"
+        ],
+        "evasion_explanation": "T1070 events are naturally evasive because 19/21 features fall within normal range (|z|<2). Anomalous features: ['session_pattern', 'query_len_log']."
+      },
+      "T1041": {
+        "n_events": 4,
+        "scores": {
+          "channel_a_ext": {
+            "mean": -0.0048,
+            "std": 0.0014,
+            "min": -0.0061,
+            "max": -0.0028
+          },
+          "channel_b": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "channel_c": {
+            "mean": 2.0,
+            "std": 0.0
+          },
+          "ensemble": {
+            "mean": -0.0377,
+            "std": 0.0012
+          },
+          "spe_raw": {
+            "mean": 5.7355,
+            "normal_mean": 7.2977,
+            "spe_ratio": 0.79,
+            "percentile_ranks": [
+              86.9,
+              86.5,
+              87.4,
+              86.5
+            ]
+          }
+        },
+        "normal_comparison": {
+          "normal_ensemble_mean": -0.0008,
+          "normal_ensemble_std": 0.7987,
+          "normal_channel_a_mean": -0.0008,
+          "normal_channel_b_mean": 139.974
+        },
+        "feature_profile": {
+          "query_time": {
+            "attack_mean": 0.0076,
+            "normal_mean": 0.0002,
+            "normal_std": 0.0112,
+            "z_score": 0.6576,
+            "percentile_rank": 99.8
+          },
+          "lock_time": {
+            "attack_mean": 0.0,
+            "normal_mean": 0.0,
+            "normal_std": 0.0,
+            "z_score": -0.1172,
+            "percentile_rank": 97.4
+          },
+          "rows_examined": {
+            "attack_mean": 0.5,
+            "normal_mean": 43.7104,
+            "normal_std": 2432.3014,
+            "z_score": -0.0178,
+            "percentile_rank": 95.8
+          },
+          "rows_sent": {
+            "attack_mean": 0.5,
+            "normal_mean": 0.227,
+            "normal_std": 14.4563,
+            "z_score": 0.0189,
+            "percentile_rank": 96.7
+          },
+          "bytes_sent": {
+            "attack_mean": 60.5,
+            "normal_mean": 17.917,
+            "normal_std": 2244.7303,
+            "z_score": 0.019,
+            "percentile_rank": 98.0
+          },
+          "bytes_received": {
+            "attack_mean": 43.5,
+            "normal_mean": 1084.6459,
+            "normal_std": 33153.8291,
+            "z_score": -0.0314,
+            "percentile_rank": 97.2
+          },
+          "is_auth_failure": {
+            "attack_mean": 0.0,
+            "normal_mean": 0.0199,
+            "normal_std": 0.1398,
+            "z_score": -0.1426,
+            "percentile_rank": 98.0
+          },
+          "is_connect_failed": {
+            "attack_mean": 0.0,
+            "normal_mean": 0.02,
+            "normal_std": 0.1399,
+            "z_score": -0.1428,
+            "percentile_rank": 98.0
+          },
+          "is_connect": {
+            "attack_mean": 0.0,
+            "normal_mean": 0.0351,
+            "normal_std": 0.1841,
+            "z_score": -0.1908,
+            "percentile_rank": 96.5
+          },
+          "is_query": {
+            "attack_mean": 1.0,
+            "normal_mean": 0.6938,
+            "normal_std": 0.4609,
+            "z_score": 0.6643,
+            "percentile_rank": 100.0
+          },
+          "session_length": {
+            "attack_mean": 18.0,
+            "normal_mean": 114.3716,
+            "normal_std": 445.7621,
+            "z_score": -0.2162,
+            "percentile_rank": 91.6
+          },
+          "session_pattern": {
+            "attack_mean": 2.0,
+            "normal_mean": 0.2683,
+            "normal_std": 0.6798,
+            "z_score": 2.5474,
+            "percentile_rank": 100.0
+          },
+          "is_dictionary_user": {
+            "attack_mean": 0.0,
+            "normal_mean": 0.0378,
+            "normal_std": 0.1907,
+            "z_score": -0.1982,
+            "percentile_rank": 96.2
+          },
+          "has_my010926": {
+            "attack_mean": 0.0,
+            "normal_mean": 0.0193,
+            "normal_std": 0.1374,
+            "z_score": -0.1401,
+            "percentile_rank": 98.1
+          },
+          "events_10s": {
+            "attack_mean": 10.0,
+            "normal_mean": 770.3367,
+            "normal_std": 1346.4811,
+            "z_score": -0.5647,
+            "percentile_rank": 1.7
+          },
+          "auth_failures_10s": {
+            "attack_mean": 0.0,
+            "normal_mean": 139.9362,
+            "normal_std": 419.6092,
+            "z_score": -0.3335,
+            "percentile_rank": 80.6
+          },
+          "unique_users_60s": {
+            "attack_mean": 16.5,
+            "normal_mean": 26.3759,
+            "normal_std": 16.4319,
+            "z_score": -0.601,
+            "percentile_rank": 8.0
+          },
+          "query_len_log": {
+            "attack_mean": 4.4005,
+            "normal_mean": 0.3033,
+            "normal_std": 1.2759,
+            "z_score": 3.2113,
+            "percentile_rank": 95.4
+          },
+          "has_union": {
+            "attack_mean": 0.0,
+            "normal_mean": 0.0002,
+            "normal_std": 0.013,
+            "z_score": -0.013,
+            "percentile_rank": 100.0
+          },
+          "has_sleep": {
+            "attack_mean": 0.0,
+            "normal_mean": 0.0,
+            "normal_std": 0.0056,
+            "z_score": -0.0056,
+            "percentile_rank": 100.0
+          },
+          "has_info_schema": {
+            "attack_mean": 0.0,
+            "normal_mean": 0.0004,
+            "normal_std": 0.0188,
+            "z_score": -0.0188,
+            "percentile_rank": 100.0
+          }
+        },
+        "anomalous_features": [
+          "session_pattern",
+          "query_len_log"
+        ],
+        "normal_looking_features": [
+          "query_time",
+          "lock_time",
+          "rows_examined",
+          "rows_sent",
+          "bytes_sent",
+          "bytes_received",
+          "is_auth_failure",
+          "is_connect_failed",
+          "is_connect",
+          "is_query",
+          "session_length",
+          "is_dictionary_user",
+          "has_my010926",
+          "events_10s",
+          "auth_failures_10s",
+          "unique_users_60s",
+          "has_union",
+          "has_sleep",
+          "has_info_schema"
+        ],
+        "evasion_explanation": "T1041 events are naturally evasive because 19/21 features fall within normal range (|z|<2). Anomalous features: ['session_pattern', 'query_len_log']."
+      }
+    },
+    "elapsed_seconds": 0.3
+  },
+  "elapsed_seconds": 369.2
+}

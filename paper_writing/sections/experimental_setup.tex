@@ -1,0 +1,79 @@
+\section{Experimental Setup}\label{sec:experimental_setup}
+
+%% ---------------------------------------------------------------------------
+\subsection{DB-Forensic-Hybrid Dataset}\label{ssec:dbfh}
+
+Our primary evaluation uses the DB-Forensic-Hybrid dataset, a large-scale
+database transaction log with attacks mapped to MITRE
+ATT\&CK~\cite{mitre2024attack}. Table~\ref{tab:dataset} summarizes the
+statistics.
+
+\begin{table}[t]
+  \centering\small
+  \caption{DB-Forensic-Hybrid dataset: 4~databases, 229~users, 10~event types,
+    14~MITRE ATT\&CK techniques across 8~attack scenarios. All traffic
+    originates from 127.0.0.1, eliminating IP-based detection as a confound.}
+  \label{tab:dataset}
+  \begin{tabular}{lrrr}
+    \toprule
+    \textbf{Split} & \textbf{Events} & \textbf{Duration} & \textbf{Attack \%} \\
+    \midrule
+    Normal-only (baseline)  & 516{,}106   & 17.0\,h & 0.0\% \\
+    Labeled -- Train        & 14{,}497{,}692 & 34.9\,h & 7.7\% \\
+    Labeled -- Test         & 1{,}919{,}768 & ---     & 58.0\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The attack distribution is heavily skewed: T1110 accounts for 87.2\% of
+attack events, followed by T1213 (7.2\%) and T1190 (5.6\%); the remaining
+12~techniques contribute 387~events. Pre-extracted 46-dim features are
+available as memory-mappable arrays. Notable constraints: the observation
+window is insufficient for seasonal patterns, all traffic originates from
+127.0.0.1, and T1110 skew dominates aggregate AUC (\S\ref{sec:discussion}).
+
+%% ---------------------------------------------------------------------------
+\subsection{SMD Benchmark}\label{ssec:smd}
+
+For cross-domain validation, we evaluate on the Server Machine Dataset
+(SMD)~\cite{su2019omnianomaly}: 28~servers with 38-dim metrics (CPU, memory,
+disk, network) over 5~weeks. We apply PCA+SPE per server and report
+Point-Adjust F1 (PA-F1)~\cite{su2019omnianomaly,audibert2020usad}.
+PA-F1 treats a contiguous anomalous segment as correctly detected if any
+point within it is flagged; our PCA+SPE achieves raw F1\,=\,0.484 and
+PA-F1\,=\,0.916.
+
+%% ---------------------------------------------------------------------------
+\subsection{Additional Benchmarks}\label{ssec:additional_benchmarks}
+
+DBPA~\cite{huang2023dbpa}: PostgreSQL performance anomaly benchmark (720
+normal, 3{,}070 anomaly segments, nine fault types, 275 features after
+segment-level aggregation). PSM~\cite{abdulaal2021psm}: 25-dim server
+telemetry (132K train, 87K test, 27.8\% anomalous).
+
+%% ---------------------------------------------------------------------------
+\subsection{Evaluation Protocol}\label{ssec:metrics}
+
+We use AUC-ROC as the primary metric for DB-Forensic-Hybrid and PA-F1 for
+SMD. Bootstrap 95\% CIs use 1{,}000 iterations (stratified 50K subsampling,
+preserving class ratio); per-attack CIs for rare techniques ($n < 100$) are
+omitted due to insufficient subsample representation. DeLong
+tests~\cite{delong1988comparing} use 2{,}000 bootstrap iterations.
+Ensemble weights are selected on the validation split; all test-set metrics
+use fixed hyperparameters.
+
+%% ---------------------------------------------------------------------------
+\subsection{Baselines}\label{ssec:baselines}
+
+All methods are trained exclusively on normal data. \emph{Traditional}:
+Isolation Forest~\cite{liu2008isolation} (100 trees, 200K events) and
+One-Class SVM~\cite{scholkopf2001ocsvm} (RBF, $\nu{=}0.01$, 50K events).
+\emph{Deep learning}: DeepLog~\cite{du2017deeplog} (LSTM, window~10),
+Feedforward AE (46--32--24--16--24--32--46, 5{,}422 params), and
+LSTM-AE~\cite{malhotra2016lstm} (BiLSTM, hidden~32) with CUSUM
+post-processing. \emph{Proposed variants}: PCA+SPE (46-dim baseline,
+$k{=}30$), Pure Unsupervised (16-dim), Knowledge-Augmented (23-dim), and
+Multi-modal Ensemble (A+B, $\alpha{=}0.9$). For SMD, we compare against
+published results for OmniAnomaly~\cite{su2019omnianomaly},
+USAD~\cite{audibert2020usad}, Anomaly Transformer~\cite{xu2022anomaly},
+and TranAD~\cite{tuli2022tranad}.

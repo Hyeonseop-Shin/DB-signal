@@ -1,0 +1,1248 @@
+{
+  "experiment": "breakthrough_pipeline",
+  "description": "Multi-channel ensemble: PCA+SPE + Temporal/Session + Query Content",
+  "baseline_auc": 0.926,
+  "baseline_f1": 0.917,
+  "channels": {
+    "A_pca_raw": {
+      "description": "PCA+SPE on 6-dim raw numeric features",
+      "n_components": 3,
+      "explained_variance": 0.7290323793346023,
+      "features": [
+        "query_time",
+        "lock_time",
+        "rows_examined",
+        "rows_sent",
+        "bytes_sent",
+        "bytes_received"
+      ],
+      "metrics": {
+        "tag": "Ch.A Raw PCA",
+        "auc_roc": 0.496793,
+        "pr_auc": 0.56039,
+        "best_f1": 0.7339,
+        "best_threshold": -0.007948,
+        "fpr_at_best_f1": 0.9996,
+        "tpr_at_fpr1pct": 0.0023,
+        "tpr_at_fpr5pct": 0.0309,
+        "tpr_at_fpr10pct": 0.0947,
+        "per_attack": {
+          "T1190": {
+            "n_events": 61646,
+            "n_detected": 61610,
+            "tpr": 0.9994
+          },
+          "T1213": {
+            "n_events": 80056,
+            "n_detected": 80044,
+            "tpr": 0.9999
+          },
+          "T1110": {
+            "n_events": 970465,
+            "n_detected": 970465,
+            "tpr": 1.0
+          },
+          "T1078": {
+            "n_events": 175,
+            "n_detected": 175,
+            "tpr": 1.0
+          },
+          "T1098": {
+            "n_events": 16,
+            "n_detected": 16,
+            "tpr": 1.0
+          },
+          "T1029": {
+            "n_events": 53,
+            "n_detected": 53,
+            "tpr": 1.0
+          },
+          "T1136": {
+            "n_events": 4,
+            "n_detected": 4,
+            "tpr": 1.0
+          },
+          "T1546": {
+            "n_events": 2,
+            "n_detected": 2,
+            "tpr": 1.0
+          },
+          "T1059.004": {
+            "n_events": 48,
+            "n_detected": 48,
+            "tpr": 1.0
+          },
+          "T1005": {
+            "n_events": 6,
+            "n_detected": 6,
+            "tpr": 1.0
+          },
+          "T1486": {
+            "n_events": 53,
+            "n_detected": 53,
+            "tpr": 1.0
+          },
+          "T1485": {
+            "n_events": 18,
+            "n_detected": 18,
+            "tpr": 1.0
+          },
+          "T1070": {
+            "n_events": 8,
+            "n_detected": 8,
+            "tpr": 1.0
+          },
+          "T1041": {
+            "n_events": 4,
+            "n_detected": 4,
+            "tpr": 1.0
+          }
+        }
+      }
+    },
+    "A_pca_ext": {
+      "description": "PCA+SPE on 14-dim extended features",
+      "n_components": 3,
+      "explained_variance": 0.4551323296673797,
+      "features": [
+        "query_time",
+        "lock_time",
+        "rows_examined",
+        "rows_sent",
+        "bytes_sent",
+        "bytes_received",
+        "is_auth_failure",
+        "is_connect_failed",
+        "is_connect",
+        "is_query",
+        "session_length",
+        "session_pattern",
+        "is_dictionary_user",
+        "has_my010926"
+      ],
+      "metrics": {
+        "tag": "Ch.A Extended PCA",
+        "auc_roc": 0.950017,
+        "pr_auc": 0.900254,
+        "best_f1": 0.9527,
+        "best_threshold": -0.006065,
+        "fpr_at_best_f1": 0.1346,
+        "tpr_at_fpr1pct": 0.0013,
+        "tpr_at_fpr5pct": 0.759,
+        "tpr_at_fpr10pct": 0.9043,
+        "per_attack": {
+          "T1190": {
+            "n_events": 61646,
+            "n_detected": 60762,
+            "tpr": 0.9857
+          },
+          "T1213": {
+            "n_events": 80056,
+            "n_detected": 79384,
+            "tpr": 0.9916
+          },
+          "T1110": {
+            "n_events": 970465,
+            "n_detected": 970465,
+            "tpr": 1.0
+          },
+          "T1078": {
+            "n_events": 175,
+            "n_detected": 82,
+            "tpr": 0.4686
+          },
+          "T1098": {
+            "n_events": 16,
+            "n_detected": 14,
+            "tpr": 0.875
+          },
+          "T1029": {
+            "n_events": 53,
+            "n_detected": 22,
+            "tpr": 0.4151
+          },
+          "T1136": {
+            "n_events": 4,
+            "n_detected": 4,
+            "tpr": 1.0
+          },
+          "T1546": {
+            "n_events": 2,
+            "n_detected": 2,
+            "tpr": 1.0
+          },
+          "T1059.004": {
+            "n_events": 48,
+            "n_detected": 18,
+            "tpr": 0.375
+          },
+          "T1005": {
+            "n_events": 6,
+            "n_detected": 3,
+            "tpr": 0.5
+          },
+          "T1486": {
+            "n_events": 53,
+            "n_detected": 22,
+            "tpr": 0.4151
+          },
+          "T1485": {
+            "n_events": 18,
+            "n_detected": 9,
+            "tpr": 0.5
+          },
+          "T1070": {
+            "n_events": 8,
+            "n_detected": 0,
+            "tpr": 0.0
+          },
+          "T1041": {
+            "n_events": 4,
+            "n_detected": 2,
+            "tpr": 0.5
+          }
+        }
+      }
+    },
+    "B_temporal": {
+      "description": "Temporal burst + session pattern scoring",
+      "normal_stats": {
+        "events_10s_mean": 671.1391417425227,
+        "events_10s_std": 605.4554048148793,
+        "auth_failures_10s_mean": 0.0,
+        "auth_failures_10s_std": 1.0,
+        "connect_failed_10s_mean": 0.8049414824447334,
+        "connect_failed_10s_std": 1.2179526311233213,
+        "events_60s_mean": 4018.790637191157,
+        "events_60s_std": 3603.2441132293857,
+        "auth_failures_60s_mean": 0.0,
+        "auth_failures_60s_std": 1.0,
+        "connect_failed_60s_mean": 4.82184655396619,
+        "connect_failed_60s_std": 4.9926594982955885,
+        "unique_users_10s_mean": 4.540541913296845,
+        "unique_users_10s_std": 3.321298488680253,
+        "unique_users_60s_mean": 26.37587430346847,
+        "unique_users_60s_std": 16.431943409736327
+      },
+      "metrics": {
+        "tag": "Ch.B Temporal",
+        "auc_roc": 0.931209,
+        "pr_auc": 0.922994,
+        "best_f1": 0.9288,
+        "best_threshold": 8.821229,
+        "fpr_at_best_f1": 0.1547,
+        "tpr_at_fpr1pct": 0.0955,
+        "tpr_at_fpr5pct": 0.4979,
+        "tpr_at_fpr10pct": 0.8864,
+        "per_attack": {
+          "T1190": {
+            "n_events": 61646,
+            "n_detected": 49336,
+            "tpr": 0.8003
+          },
+          "T1213": {
+            "n_events": 80056,
+            "n_detected": 52997,
+            "tpr": 0.662
+          },
+          "T1110": {
+            "n_events": 970465,
+            "n_detected": 970465,
+            "tpr": 1.0
+          },
+          "T1078": {
+            "n_events": 175,
+            "n_detected": 16,
+            "tpr": 0.0914
+          },
+          "T1098": {
+            "n_events": 16,
+            "n_detected": 4,
+            "tpr": 0.25
+          },
+          "T1029": {
+            "n_events": 53,
+            "n_detected": 0,
+            "tpr": 0.0
+          },
+          "T1136": {
+            "n_events": 4,
+            "n_detected": 0,
+            "tpr": 0.0
+          },
+          "T1546": {
+            "n_events": 2,
+            "n_detected": 0,
+            "tpr": 0.0
+          },
+          "T1059.004": {
+            "n_events": 48,
+            "n_detected": 0,
+            "tpr": 0.0
+          },
+          "T1005": {
+            "n_events": 6,
+            "n_detected": 0,
+            "tpr": 0.0
+          },
+          "T1486": {
+            "n_events": 53,
+            "n_detected": 0,
+            "tpr": 0.0
+          },
+          "T1485": {
+            "n_events": 18,
+            "n_detected": 0,
+            "tpr": 0.0
+          },
+          "T1070": {
+            "n_events": 8,
+            "n_detected": 0,
+            "tpr": 0.0
+          },
+          "T1041": {
+            "n_events": 4,
+            "n_detected": 0,
+            "tpr": 0.0
+          }
+        }
+      }
+    },
+    "C_query": {
+      "description": "Query content anomaly scoring (SQL injection markers)",
+      "normal_stats": {
+        "query_len_log_mean": 0.43713247253605503,
+        "query_len_log_std": 1.5125100390742188
+      },
+      "metrics": {
+        "tag": "Ch.C Query",
+        "auc_roc": 0.24132,
+        "pr_auc": 0.40106,
+        "best_f1": 0.7338,
+        "best_threshold": 0.0,
+        "fpr_at_best_f1": 1.0,
+        "tpr_at_fpr1pct": 0.0739,
+        "tpr_at_fpr5pct": 0.0739,
+        "tpr_at_fpr10pct": 0.0739,
+        "per_attack": {
+          "T1190": {
+            "n_events": 61646,
+            "n_detected": 61646,
+            "tpr": 1.0
+          },
+          "T1213": {
+            "n_events": 80056,
+            "n_detected": 80056,
+            "tpr": 1.0
+          },
+          "T1110": {
+            "n_events": 970465,
+            "n_detected": 970465,
+            "tpr": 1.0
+          },
+          "T1078": {
+            "n_events": 175,
+            "n_detected": 175,
+            "tpr": 1.0
+          },
+          "T1098": {
+            "n_events": 16,
+            "n_detected": 16,
+            "tpr": 1.0
+          },
+          "T1029": {
+            "n_events": 53,
+            "n_detected": 53,
+            "tpr": 1.0
+          },
+          "T1136": {
+            "n_events": 4,
+            "n_detected": 4,
+            "tpr": 1.0
+          },
+          "T1546": {
+            "n_events": 2,
+            "n_detected": 2,
+            "tpr": 1.0
+          },
+          "T1059.004": {
+            "n_events": 48,
+            "n_detected": 48,
+            "tpr": 1.0
+          },
+          "T1005": {
+            "n_events": 6,
+            "n_detected": 6,
+            "tpr": 1.0
+          },
+          "T1486": {
+            "n_events": 53,
+            "n_detected": 53,
+            "tpr": 1.0
+          },
+          "T1485": {
+            "n_events": 18,
+            "n_detected": 18,
+            "tpr": 1.0
+          },
+          "T1070": {
+            "n_events": 8,
+            "n_detected": 8,
+            "tpr": 1.0
+          },
+          "T1041": {
+            "n_events": 4,
+            "n_detected": 4,
+            "tpr": 1.0
+          }
+        }
+      }
+    }
+  },
+  "ensemble": {
+    "method": "Ens: Weighted(0.9E+0.1B)",
+    "metrics": {
+      "tag": "Ens: Weighted(0.9E+0.1B)",
+      "auc_roc": 0.969839,
+      "pr_auc": 0.971739,
+      "best_f1": 0.928,
+      "best_threshold": -0.03881,
+      "fpr_at_best_f1": 0.2133,
+      "tpr_at_fpr1pct": 0.6625,
+      "tpr_at_fpr5pct": 0.8581,
+      "tpr_at_fpr10pct": 0.8876,
+      "per_attack": {
+        "T1190": {
+          "n_events": 61646,
+          "n_detected": 61557,
+          "tpr": 0.9986
+        },
+        "T1213": {
+          "n_events": 80056,
+          "n_detected": 79953,
+          "tpr": 0.9987
+        },
+        "T1110": {
+          "n_events": 970465,
+          "n_detected": 970465,
+          "tpr": 1.0
+        },
+        "T1078": {
+          "n_events": 175,
+          "n_detected": 82,
+          "tpr": 0.4686
+        },
+        "T1098": {
+          "n_events": 16,
+          "n_detected": 14,
+          "tpr": 0.875
+        },
+        "T1029": {
+          "n_events": 53,
+          "n_detected": 22,
+          "tpr": 0.4151
+        },
+        "T1136": {
+          "n_events": 4,
+          "n_detected": 4,
+          "tpr": 1.0
+        },
+        "T1546": {
+          "n_events": 2,
+          "n_detected": 2,
+          "tpr": 1.0
+        },
+        "T1059.004": {
+          "n_events": 48,
+          "n_detected": 36,
+          "tpr": 0.75
+        },
+        "T1005": {
+          "n_events": 6,
+          "n_detected": 6,
+          "tpr": 1.0
+        },
+        "T1486": {
+          "n_events": 53,
+          "n_detected": 22,
+          "tpr": 0.4151
+        },
+        "T1485": {
+          "n_events": 18,
+          "n_detected": 9,
+          "tpr": 0.5
+        },
+        "T1070": {
+          "n_events": 8,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1041": {
+          "n_events": 4,
+          "n_detected": 2,
+          "tpr": 0.5
+        }
+      }
+    }
+  },
+  "all_results": {
+    "Ch.A Raw PCA": {
+      "tag": "Ch.A Raw PCA",
+      "auc_roc": 0.496793,
+      "pr_auc": 0.56039,
+      "best_f1": 0.7339,
+      "best_threshold": -0.007948,
+      "fpr_at_best_f1": 0.9996,
+      "tpr_at_fpr1pct": 0.0023,
+      "tpr_at_fpr5pct": 0.0309,
+      "tpr_at_fpr10pct": 0.0947,
+      "per_attack": {
+        "T1190": {
+          "n_events": 61646,
+          "n_detected": 61610,
+          "tpr": 0.9994
+        },
+        "T1213": {
+          "n_events": 80056,
+          "n_detected": 80044,
+          "tpr": 0.9999
+        },
+        "T1110": {
+          "n_events": 970465,
+          "n_detected": 970465,
+          "tpr": 1.0
+        },
+        "T1078": {
+          "n_events": 175,
+          "n_detected": 175,
+          "tpr": 1.0
+        },
+        "T1098": {
+          "n_events": 16,
+          "n_detected": 16,
+          "tpr": 1.0
+        },
+        "T1029": {
+          "n_events": 53,
+          "n_detected": 53,
+          "tpr": 1.0
+        },
+        "T1136": {
+          "n_events": 4,
+          "n_detected": 4,
+          "tpr": 1.0
+        },
+        "T1546": {
+          "n_events": 2,
+          "n_detected": 2,
+          "tpr": 1.0
+        },
+        "T1059.004": {
+          "n_events": 48,
+          "n_detected": 48,
+          "tpr": 1.0
+        },
+        "T1005": {
+          "n_events": 6,
+          "n_detected": 6,
+          "tpr": 1.0
+        },
+        "T1486": {
+          "n_events": 53,
+          "n_detected": 53,
+          "tpr": 1.0
+        },
+        "T1485": {
+          "n_events": 18,
+          "n_detected": 18,
+          "tpr": 1.0
+        },
+        "T1070": {
+          "n_events": 8,
+          "n_detected": 8,
+          "tpr": 1.0
+        },
+        "T1041": {
+          "n_events": 4,
+          "n_detected": 4,
+          "tpr": 1.0
+        }
+      }
+    },
+    "Ch.A Extended PCA": {
+      "tag": "Ch.A Extended PCA",
+      "auc_roc": 0.950017,
+      "pr_auc": 0.900254,
+      "best_f1": 0.9527,
+      "best_threshold": -0.006065,
+      "fpr_at_best_f1": 0.1346,
+      "tpr_at_fpr1pct": 0.0013,
+      "tpr_at_fpr5pct": 0.759,
+      "tpr_at_fpr10pct": 0.9043,
+      "per_attack": {
+        "T1190": {
+          "n_events": 61646,
+          "n_detected": 60762,
+          "tpr": 0.9857
+        },
+        "T1213": {
+          "n_events": 80056,
+          "n_detected": 79384,
+          "tpr": 0.9916
+        },
+        "T1110": {
+          "n_events": 970465,
+          "n_detected": 970465,
+          "tpr": 1.0
+        },
+        "T1078": {
+          "n_events": 175,
+          "n_detected": 82,
+          "tpr": 0.4686
+        },
+        "T1098": {
+          "n_events": 16,
+          "n_detected": 14,
+          "tpr": 0.875
+        },
+        "T1029": {
+          "n_events": 53,
+          "n_detected": 22,
+          "tpr": 0.4151
+        },
+        "T1136": {
+          "n_events": 4,
+          "n_detected": 4,
+          "tpr": 1.0
+        },
+        "T1546": {
+          "n_events": 2,
+          "n_detected": 2,
+          "tpr": 1.0
+        },
+        "T1059.004": {
+          "n_events": 48,
+          "n_detected": 18,
+          "tpr": 0.375
+        },
+        "T1005": {
+          "n_events": 6,
+          "n_detected": 3,
+          "tpr": 0.5
+        },
+        "T1486": {
+          "n_events": 53,
+          "n_detected": 22,
+          "tpr": 0.4151
+        },
+        "T1485": {
+          "n_events": 18,
+          "n_detected": 9,
+          "tpr": 0.5
+        },
+        "T1070": {
+          "n_events": 8,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1041": {
+          "n_events": 4,
+          "n_detected": 2,
+          "tpr": 0.5
+        }
+      }
+    },
+    "Ch.B Temporal": {
+      "tag": "Ch.B Temporal",
+      "auc_roc": 0.931209,
+      "pr_auc": 0.922994,
+      "best_f1": 0.9288,
+      "best_threshold": 8.821229,
+      "fpr_at_best_f1": 0.1547,
+      "tpr_at_fpr1pct": 0.0955,
+      "tpr_at_fpr5pct": 0.4979,
+      "tpr_at_fpr10pct": 0.8864,
+      "per_attack": {
+        "T1190": {
+          "n_events": 61646,
+          "n_detected": 49336,
+          "tpr": 0.8003
+        },
+        "T1213": {
+          "n_events": 80056,
+          "n_detected": 52997,
+          "tpr": 0.662
+        },
+        "T1110": {
+          "n_events": 970465,
+          "n_detected": 970465,
+          "tpr": 1.0
+        },
+        "T1078": {
+          "n_events": 175,
+          "n_detected": 16,
+          "tpr": 0.0914
+        },
+        "T1098": {
+          "n_events": 16,
+          "n_detected": 4,
+          "tpr": 0.25
+        },
+        "T1029": {
+          "n_events": 53,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1136": {
+          "n_events": 4,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1546": {
+          "n_events": 2,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1059.004": {
+          "n_events": 48,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1005": {
+          "n_events": 6,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1486": {
+          "n_events": 53,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1485": {
+          "n_events": 18,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1070": {
+          "n_events": 8,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1041": {
+          "n_events": 4,
+          "n_detected": 0,
+          "tpr": 0.0
+        }
+      }
+    },
+    "Ch.C Query": {
+      "tag": "Ch.C Query",
+      "auc_roc": 0.24132,
+      "pr_auc": 0.40106,
+      "best_f1": 0.7338,
+      "best_threshold": 0.0,
+      "fpr_at_best_f1": 1.0,
+      "tpr_at_fpr1pct": 0.0739,
+      "tpr_at_fpr5pct": 0.0739,
+      "tpr_at_fpr10pct": 0.0739,
+      "per_attack": {
+        "T1190": {
+          "n_events": 61646,
+          "n_detected": 61646,
+          "tpr": 1.0
+        },
+        "T1213": {
+          "n_events": 80056,
+          "n_detected": 80056,
+          "tpr": 1.0
+        },
+        "T1110": {
+          "n_events": 970465,
+          "n_detected": 970465,
+          "tpr": 1.0
+        },
+        "T1078": {
+          "n_events": 175,
+          "n_detected": 175,
+          "tpr": 1.0
+        },
+        "T1098": {
+          "n_events": 16,
+          "n_detected": 16,
+          "tpr": 1.0
+        },
+        "T1029": {
+          "n_events": 53,
+          "n_detected": 53,
+          "tpr": 1.0
+        },
+        "T1136": {
+          "n_events": 4,
+          "n_detected": 4,
+          "tpr": 1.0
+        },
+        "T1546": {
+          "n_events": 2,
+          "n_detected": 2,
+          "tpr": 1.0
+        },
+        "T1059.004": {
+          "n_events": 48,
+          "n_detected": 48,
+          "tpr": 1.0
+        },
+        "T1005": {
+          "n_events": 6,
+          "n_detected": 6,
+          "tpr": 1.0
+        },
+        "T1486": {
+          "n_events": 53,
+          "n_detected": 53,
+          "tpr": 1.0
+        },
+        "T1485": {
+          "n_events": 18,
+          "n_detected": 18,
+          "tpr": 1.0
+        },
+        "T1070": {
+          "n_events": 8,
+          "n_detected": 8,
+          "tpr": 1.0
+        },
+        "T1041": {
+          "n_events": 4,
+          "n_detected": 4,
+          "tpr": 1.0
+        }
+      }
+    },
+    "Ens: Ext+add(B)": {
+      "tag": "Ens: Ext+add(B)",
+      "auc_roc": 0.956307,
+      "pr_auc": 0.954192,
+      "best_f1": 0.928,
+      "best_threshold": -0.006065,
+      "fpr_at_best_f1": 0.2113,
+      "tpr_at_fpr1pct": 0.3099,
+      "tpr_at_fpr5pct": 0.7534,
+      "tpr_at_fpr10pct": 0.8875,
+      "per_attack": {
+        "T1190": {
+          "n_events": 61646,
+          "n_detected": 60786,
+          "tpr": 0.986
+        },
+        "T1213": {
+          "n_events": 80056,
+          "n_detected": 79405,
+          "tpr": 0.9919
+        },
+        "T1110": {
+          "n_events": 970465,
+          "n_detected": 970465,
+          "tpr": 1.0
+        },
+        "T1078": {
+          "n_events": 175,
+          "n_detected": 82,
+          "tpr": 0.4686
+        },
+        "T1098": {
+          "n_events": 16,
+          "n_detected": 14,
+          "tpr": 0.875
+        },
+        "T1029": {
+          "n_events": 53,
+          "n_detected": 22,
+          "tpr": 0.4151
+        },
+        "T1136": {
+          "n_events": 4,
+          "n_detected": 4,
+          "tpr": 1.0
+        },
+        "T1546": {
+          "n_events": 2,
+          "n_detected": 2,
+          "tpr": 1.0
+        },
+        "T1059.004": {
+          "n_events": 48,
+          "n_detected": 18,
+          "tpr": 0.375
+        },
+        "T1005": {
+          "n_events": 6,
+          "n_detected": 3,
+          "tpr": 0.5
+        },
+        "T1486": {
+          "n_events": 53,
+          "n_detected": 22,
+          "tpr": 0.4151
+        },
+        "T1485": {
+          "n_events": 18,
+          "n_detected": 9,
+          "tpr": 0.5
+        },
+        "T1070": {
+          "n_events": 8,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1041": {
+          "n_events": 4,
+          "n_detected": 2,
+          "tpr": 0.5
+        }
+      }
+    },
+    "Ens: max(Ext,B)": {
+      "tag": "Ens: max(Ext,B)",
+      "auc_roc": 0.938708,
+      "pr_auc": 0.924406,
+      "best_f1": 0.9278,
+      "best_threshold": -0.006065,
+      "fpr_at_best_f1": 0.212,
+      "tpr_at_fpr1pct": 0.094,
+      "tpr_at_fpr5pct": 0.4963,
+      "tpr_at_fpr10pct": 0.8876,
+      "per_attack": {
+        "T1190": {
+          "n_events": 61646,
+          "n_detected": 60786,
+          "tpr": 0.986
+        },
+        "T1213": {
+          "n_events": 80056,
+          "n_detected": 79405,
+          "tpr": 0.9919
+        },
+        "T1110": {
+          "n_events": 970465,
+          "n_detected": 970465,
+          "tpr": 1.0
+        },
+        "T1078": {
+          "n_events": 175,
+          "n_detected": 82,
+          "tpr": 0.4686
+        },
+        "T1098": {
+          "n_events": 16,
+          "n_detected": 14,
+          "tpr": 0.875
+        },
+        "T1029": {
+          "n_events": 53,
+          "n_detected": 22,
+          "tpr": 0.4151
+        },
+        "T1136": {
+          "n_events": 4,
+          "n_detected": 4,
+          "tpr": 1.0
+        },
+        "T1546": {
+          "n_events": 2,
+          "n_detected": 2,
+          "tpr": 1.0
+        },
+        "T1059.004": {
+          "n_events": 48,
+          "n_detected": 18,
+          "tpr": 0.375
+        },
+        "T1005": {
+          "n_events": 6,
+          "n_detected": 3,
+          "tpr": 0.5
+        },
+        "T1486": {
+          "n_events": 53,
+          "n_detected": 22,
+          "tpr": 0.4151
+        },
+        "T1485": {
+          "n_events": 18,
+          "n_detected": 9,
+          "tpr": 0.5
+        },
+        "T1070": {
+          "n_events": 8,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1041": {
+          "n_events": 4,
+          "n_detected": 2,
+          "tpr": 0.5
+        }
+      }
+    },
+    "Ens: Ext*mult(B)": {
+      "tag": "Ens: Ext*mult(B)",
+      "auc_roc": 0.960945,
+      "pr_auc": 0.954865,
+      "best_f1": 0.9516,
+      "best_threshold": -0.00793,
+      "fpr_at_best_f1": 0.1401,
+      "tpr_at_fpr1pct": 0.2223,
+      "tpr_at_fpr5pct": 0.759,
+      "tpr_at_fpr10pct": 0.916,
+      "per_attack": {
+        "T1190": {
+          "n_events": 61646,
+          "n_detected": 61623,
+          "tpr": 0.9996
+        },
+        "T1213": {
+          "n_events": 80056,
+          "n_detected": 80035,
+          "tpr": 0.9997
+        },
+        "T1110": {
+          "n_events": 970465,
+          "n_detected": 970465,
+          "tpr": 1.0
+        },
+        "T1078": {
+          "n_events": 175,
+          "n_detected": 175,
+          "tpr": 1.0
+        },
+        "T1098": {
+          "n_events": 16,
+          "n_detected": 16,
+          "tpr": 1.0
+        },
+        "T1029": {
+          "n_events": 53,
+          "n_detected": 53,
+          "tpr": 1.0
+        },
+        "T1136": {
+          "n_events": 4,
+          "n_detected": 4,
+          "tpr": 1.0
+        },
+        "T1546": {
+          "n_events": 2,
+          "n_detected": 2,
+          "tpr": 1.0
+        },
+        "T1059.004": {
+          "n_events": 48,
+          "n_detected": 48,
+          "tpr": 1.0
+        },
+        "T1005": {
+          "n_events": 6,
+          "n_detected": 6,
+          "tpr": 1.0
+        },
+        "T1486": {
+          "n_events": 53,
+          "n_detected": 50,
+          "tpr": 0.9434
+        },
+        "T1485": {
+          "n_events": 18,
+          "n_detected": 18,
+          "tpr": 1.0
+        },
+        "T1070": {
+          "n_events": 8,
+          "n_detected": 8,
+          "tpr": 1.0
+        },
+        "T1041": {
+          "n_events": 4,
+          "n_detected": 4,
+          "tpr": 1.0
+        }
+      }
+    },
+    "Ens: Weighted(0.9E+0.1B)": {
+      "tag": "Ens: Weighted(0.9E+0.1B)",
+      "auc_roc": 0.969839,
+      "pr_auc": 0.971739,
+      "best_f1": 0.928,
+      "best_threshold": -0.03881,
+      "fpr_at_best_f1": 0.2133,
+      "tpr_at_fpr1pct": 0.6625,
+      "tpr_at_fpr5pct": 0.8581,
+      "tpr_at_fpr10pct": 0.8876,
+      "per_attack": {
+        "T1190": {
+          "n_events": 61646,
+          "n_detected": 61557,
+          "tpr": 0.9986
+        },
+        "T1213": {
+          "n_events": 80056,
+          "n_detected": 79953,
+          "tpr": 0.9987
+        },
+        "T1110": {
+          "n_events": 970465,
+          "n_detected": 970465,
+          "tpr": 1.0
+        },
+        "T1078": {
+          "n_events": 175,
+          "n_detected": 82,
+          "tpr": 0.4686
+        },
+        "T1098": {
+          "n_events": 16,
+          "n_detected": 14,
+          "tpr": 0.875
+        },
+        "T1029": {
+          "n_events": 53,
+          "n_detected": 22,
+          "tpr": 0.4151
+        },
+        "T1136": {
+          "n_events": 4,
+          "n_detected": 4,
+          "tpr": 1.0
+        },
+        "T1546": {
+          "n_events": 2,
+          "n_detected": 2,
+          "tpr": 1.0
+        },
+        "T1059.004": {
+          "n_events": 48,
+          "n_detected": 36,
+          "tpr": 0.75
+        },
+        "T1005": {
+          "n_events": 6,
+          "n_detected": 6,
+          "tpr": 1.0
+        },
+        "T1486": {
+          "n_events": 53,
+          "n_detected": 22,
+          "tpr": 0.4151
+        },
+        "T1485": {
+          "n_events": 18,
+          "n_detected": 9,
+          "tpr": 0.5
+        },
+        "T1070": {
+          "n_events": 8,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1041": {
+          "n_events": 4,
+          "n_detected": 2,
+          "tpr": 0.5
+        }
+      }
+    },
+    "Ens: RankFusion(Ext,B)": {
+      "tag": "Ens: RankFusion(Ext,B)",
+      "auc_roc": 0.96908,
+      "pr_auc": 0.975255,
+      "best_f1": 0.9363,
+      "best_threshold": 0.371844,
+      "fpr_at_best_f1": 0.1527,
+      "tpr_at_fpr1pct": 0.5542,
+      "tpr_at_fpr5pct": 0.7703,
+      "tpr_at_fpr10pct": 0.9062,
+      "per_attack": {
+        "T1190": {
+          "n_events": 61646,
+          "n_detected": 54029,
+          "tpr": 0.8764
+        },
+        "T1213": {
+          "n_events": 80056,
+          "n_detected": 63284,
+          "tpr": 0.7905
+        },
+        "T1110": {
+          "n_events": 970465,
+          "n_detected": 970465,
+          "tpr": 1.0
+        },
+        "T1078": {
+          "n_events": 175,
+          "n_detected": 62,
+          "tpr": 0.3543
+        },
+        "T1098": {
+          "n_events": 16,
+          "n_detected": 12,
+          "tpr": 0.75
+        },
+        "T1029": {
+          "n_events": 53,
+          "n_detected": 18,
+          "tpr": 0.3396
+        },
+        "T1136": {
+          "n_events": 4,
+          "n_detected": 2,
+          "tpr": 0.5
+        },
+        "T1546": {
+          "n_events": 2,
+          "n_detected": 1,
+          "tpr": 0.5
+        },
+        "T1059.004": {
+          "n_events": 48,
+          "n_detected": 13,
+          "tpr": 0.2708
+        },
+        "T1005": {
+          "n_events": 6,
+          "n_detected": 3,
+          "tpr": 0.5
+        },
+        "T1486": {
+          "n_events": 53,
+          "n_detected": 3,
+          "tpr": 0.0566
+        },
+        "T1485": {
+          "n_events": 18,
+          "n_detected": 8,
+          "tpr": 0.4444
+        },
+        "T1070": {
+          "n_events": 8,
+          "n_detected": 0,
+          "tpr": 0.0
+        },
+        "T1041": {
+          "n_events": 4,
+          "n_detected": 0,
+          "tpr": 0.0
+        }
+      }
+    }
+  },
+  "improvement": {
+    "auc_delta": 0.0438,
+    "f1_delta": 0.011
+  },
+  "data_stats": {
+    "train_normal_events": 2000000,
+    "test_events": 1919768,
+    "test_normal": 807214,
+    "test_attack": 1112554
+  },
+  "elapsed_seconds": 332.3
+}

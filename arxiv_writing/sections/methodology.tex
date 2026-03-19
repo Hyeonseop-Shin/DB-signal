@@ -1,0 +1,354 @@
+\section{Methodology}\label{sec:methodology}
+
+We present a multi-modal signal analysis framework comprising signal-domain
+feature extraction (\S\ref{ssec:signal_extraction}), PCA-based scoring
+(\S\ref{ssec:pca_spe}), three detection channels (\S\ref{ssec:channels}),
+weighted ensemble fusion (\S\ref{ssec:ensemble}), and Transfer Entropy causal
+analysis (\S\ref{ssec:transfer_entropy}). Figure~\ref{fig:architecture}
+provides an overview of the complete pipeline.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figures/fig_architecture.pdf}
+  \caption{Multi-modal detection framework. Raw database transaction logs are
+    processed into three orthogonal channels. Channel~A applies PCA+SPE to
+    enriched per-event features. Channel~B computes temporal burst and session
+    pattern scores. Channel~C scores query content via SQL injection markers.
+    Scores are z-normalized against normal-only statistics and combined via
+    weighted fusion. The purely unsupervised configuration (16 features, no
+    domain knowledge) achieves AUC\,=\,0.949; the knowledge-augmented
+    configuration (23 features) reaches AUC\,=\,0.976.}
+  \label{fig:architecture}
+\end{figure}
+
+%% ---------------------------------------------------------------------------
+\subsection{Signal-Domain Feature Extraction}\label{ssec:signal_extraction}
+
+For each event type channel~$i$, we construct a time series $v_i[n]$ by
+counting events per fixed-width temporal bin of width $\Delta t$. We explore
+bin sizes of 10\,s, 30\,s, and 60\,s; the 10\,s resolution yields the
+strongest periodicity signal (Fisher $p = 4.7 \times 10^{-208}$, power
+concentration 58\%) while 60\,s provides a balance for downstream anomaly
+detection. We evaluate the following signal-domain transforms:
+
+\paragraph{Discrete Wavelet Transform (DWT).}
+DWT decomposes a time series into multi-scale
+components~\citep{barford2002signal}. Using Daubechies-4 (db4) wavelets with
+$L{=}4$ decomposition levels, we extract energy at each resolution level as
+the discriminative feature:
+\begin{equation}\label{eq:dwt_energy}
+  E_l = \sum_i |c_{l,i}|^2, \quad l = 0, \ldots, L,
+\end{equation}
+where $c_{l,i}$ are the wavelet coefficients at level $l$. Low-level detail
+coefficients ($l=1,2$) capture rapid bursts characteristic of brute-force
+attacks; high-level approximation coefficients ($l=3,4$) capture gradual drift
+characteristic of data staging. The resulting feature vector has dimension
+$5 \times |\mathcal{C}|$, where $|\mathcal{C}|$ is the number of event-type
+channels (typically 5--6). In our evaluation, DWT achieves combined AUC~$=
+0.674$ across channels, with the QUERY\_slow channel achieving the highest
+individual AUC of 0.677.
+
+\paragraph{Fast Fourier Transform (FFT).}
+Power spectral density estimated via Welch's method~\citep{welch1967use} is
+binned into $B$ frequency bands per channel. The Welch estimator averages
+periodograms over overlapping segments of length $n_{\text{seg}}$ with a Hann
+window, reducing variance at the cost of frequency resolution:
+\begin{equation}\label{eq:welch}
+  \hat{S}(f_k) = \frac{1}{K} \sum_{j=0}^{K-1} |X_j(f_k)|^2,
+\end{equation}
+where $X_j(f_k)$ is the DFT of the $j$-th windowed segment. Unexpected
+narrowband energy (e.g., at the brute-force repetition frequency) indicates
+automated attack tools; disappearance of expected peaks signals disrupted
+normal processes. We use $B = 20$ frequency bins and $n_{\text{seg}} = 256$.
+FFT achieves combined AUC~$= 0.644$; the QUIT channel achieves individual
+AUC of 0.590.
+
+\paragraph{Sample Entropy (SampEn).}
+Sample Entropy~\citep{richman2000sample} quantifies time series regularity
+without the self-matching bias of Approximate Entropy:
+\begin{equation}\label{eq:sampen}
+  \operatorname{SampEn}(m, r, N)
+  = -\ln\!\left(\frac{A}{B}\right),
+\end{equation}
+where $B$ is the number of template pairs of length $m$ matching within
+tolerance $r$ in a time series of length $N$, and $A$ is the number of such
+pairs for length $m{+}1$. We use $m{=}2$, $r{=}0.2\sigma$, and a sliding
+window of length 64--96 samples. Normal database traffic exhibits characteristically
+low SampEn (highly structured workloads with repetitive query patterns);
+attacks introduce regularity disruption by injecting anomalous event
+sub-sequences. SampEn achieves the highest single-method AUC of $0.814$ in
+our evaluation (AUTH\_FAILURE channel AUC = 0.807), and is the recommended
+baseline signal-domain method.
+
+\paragraph{Matrix Profile.}
+The Matrix Profile~\citep{yeh2016matrix} computes, for each subsequence of
+length $m$, its distance to the nearest non-self-match in the time series.
+High Matrix Profile values (discord) indicate subsequences anomalous relative
+to the rest of the series. We compute the Matrix Profile using
+STUMPY~\citep{stumpy2019} with window $m = 50$--$80$ samples.
+Matrix Profile achieves AUC~$= 0.772$ (QUERY channel AUC = 0.750), providing
+a complementary view to entropy-based methods.
+
+\paragraph{Comparison of Signal-Domain Methods.}
+These methods offer complementary views: DWT captures joint time--frequency
+structure with interpretable scale separation, FFT provides maximal frequency
+resolution, SampEn captures distributional complexity without stationarity
+assumptions, and Matrix Profile detects local pattern anomalies.
+In our evaluation (\S\ref{ssec:signal_domain}), \emph{resolution parameters}
+(bin size, window length) dominate performance variation more than algorithm
+choice---a finding with direct practical implications: practitioners should
+prioritize temporal resolution tuning before algorithm selection.
+
+%% ---------------------------------------------------------------------------
+\subsection{PCA+SPE Anomaly Scoring}\label{ssec:pca_spe}
+
+Following \citet{lakhina2004diagnosing}, we model normal behavior as a
+low-dimensional subspace. Given normal-only features
+$\mathbf{X} \in \mathbb{R}^{n \times d}$ (standardized to zero mean and unit
+variance), PCA retains $k$ components explaining 95\% of variance. The
+Squared Prediction Error (SPE)~\citep{jackson1979control} measures the
+residual from the normal subspace projection:
+\begin{equation}\label{eq:spe_method}
+  \spe(\mathbf{x}) = \|(\mathbf{I} - \mathbf{P}_k \mathbf{P}_k^\top)\,
+  \mathbf{x}\|^2,
+\end{equation}
+where $\mathbf{P}_k \in \mathbb{R}^{d \times k}$ contains the first $k$
+principal component loadings. Events lying outside the normal subspace
+project poorly and exhibit large SPE. As a complementary within-subspace
+measure, Hotelling's $T^2$~\citep{hotelling1931generalization} detects
+unusual magnitude within the normal subspace:
+\begin{equation}\label{eq:t2}
+  T^2(\mathbf{x}) = \sum_{j=1}^{k} \frac{t_j^2}{\lambda_j},
+\end{equation}
+where $t_j = \mathbf{p}_j^\top \mathbf{x}$ are the scores and $\lambda_j$
+are the corresponding eigenvalues.
+
+To detect persistent shifts rather than isolated spikes, we apply
+CUSUM~\citep{page1954cusum} to the SPE time series:
+\begin{equation}\label{eq:cusum}
+  S_i = \max(0,\; S_{i-1} + z_i - \delta),
+\end{equation}
+where $z_i$ is the z-normalized SPE at time $i$ and $\delta > 0$ is the
+reference value (we use $\delta = 0.5$). CUSUM accumulates sustained
+deviations above the reference level while resetting on return to normalcy,
+making it particularly sensitive to prolonged attack campaigns. Among the
+anomaly scoring metrics we evaluated (z-score, Mahalanobis distance,
+Hotelling $T^2$, Itakura-Saito distance, Log Spectral Distance, CUSUM),
+CUSUM achieves the highest AUC of 0.847, substantially outperforming
+Mahalanobis distance (0.737) and z-score (0.727). Itakura-Saito (0.714)
+and Log Spectral Distance (0.319) perform poorly on this dataset.
+
+On 46-dim pre-extracted features, PCA+SPE (AUC\,=\,0.926) outperforms
+feedforward autoencoders (FAE, AUC\,=\,0.838) and LSTM-AE (0.770; with
+CUSUM post-processing: 0.865). The root cause is near-linear separability:
+the 46 pre-extracted features are designed to capture per-event anomaly
+signals, and the normal manifold is approximately linear, making the exact
+PCA subspace projection optimal. Nonlinear autoencoders must learn this
+manifold from limited data via SGD approximation and are susceptible to
+either reconstructing anomalies (generous bottleneck) or producing noisy
+residuals (restrictive bottleneck). This finding is consistent with results
+in the tabular anomaly detection literature~\citep{deep_isolation_forest2023}.
+
+%% ---------------------------------------------------------------------------
+\subsection{Multi-Modal Detection Channels}\label{ssec:channels}
+
+Each channel produces a scalar anomaly score per event, z-normalized against
+normal-only statistics ($\mu$, $\sigma$ estimated from training data). The
+three channels address the three missing modalities identified in
+\S\ref{sec:problem_analysis}.
+
+\paragraph{Channel~A --- Extended PCA (per-event modality).}
+The baseline 46-dim feature vector is extended with additional features that
+encode event-type semantics, session context, and temporal patterns. The
+\emph{unsupervised} configuration (16 features) uses:
+
+\begin{itemize}
+  \item \textit{Numeric features} (6): \texttt{query\_time},
+    \texttt{lock\_time}, \texttt{rows\_examined}, \texttt{rows\_sent},
+    \texttt{bytes\_sent}, \texttt{bytes\_received}
+  \item \textit{Event-type flags} (4): \texttt{is\_auth\_failure},
+    \texttt{is\_connect\_failed}, \texttt{is\_connect}, \texttt{is\_query}
+  \item \textit{Session statistics} (1): \texttt{session\_length}
+    (number of events sharing the same \texttt{thread\_id})
+  \item \textit{Temporal window features} (4): \texttt{events\_10s},
+    \texttt{auth\_failures\_10s}, \texttt{connect\_failed\_10s},
+    \texttt{unique\_users\_10s} (counts within a 10-second rolling window)
+  \item \textit{Query statistics} (1): \texttt{query\_len\_log}
+    ($\log(1 + |\text{query}|)$)
+\end{itemize}
+
+The \emph{knowledge-augmented} configuration (23 features) adds:
+\begin{itemize}
+  \item \textit{SQL injection markers} (4): \texttt{has\_union},
+    \texttt{has\_sleep}, \texttt{has\_info\_schema}, \texttt{has\_comment}
+    (binary flags with lift ratios $43\times$--$334\times$ in T1190 events)
+  \item \textit{Session pattern} (1): \texttt{session\_pattern}---binary
+    flag for the deterministic 3-event brute-force sequence
+    \mbox{CONNECT$\to$CONN\_FAILED$\to$AUTH\_FAIL}
+  \item \textit{Dictionary user flag} (1): \texttt{is\_dictionary\_user}
+    (\texttt{root}, \texttt{admin}, \texttt{guest}, \texttt{mysql}, \texttt{dba}, etc.)
+  \item \textit{Error code flag} (1): \texttt{has\_my010926}---binary flag
+    for MySQL error code MY-010926 (access denied), which appears in 99\% of
+    T1110 events
+\end{itemize}
+
+Table~\ref{tab:configs} summarizes the four main feature configurations and
+their characteristics.
+
+\begin{table}[t]
+\centering
+\caption{Feature configurations and their characteristics.}
+\label{tab:configs}
+\small
+\begin{tabular}{llccc}
+\toprule
+Config Name & Features & Dim & PCA $k$ & AUC \\
+\midrule
+PCA+SPE Baseline & Pre-extracted features\_v3 & 46 & 30 & 0.926 \\
+Ch.A Extended PCA & Numeric + event flags + temporal + 3 knowledge & 14 & 3 & 0.950 \\
+Pure Unsupervised & Numeric + event flags + temporal + query\_len & 16 & 5 & 0.949 \\
+Ch.A Full (all tiers) & Pure Unsup. + SQL markers + session + dict + error & 23 & 7 & 0.976 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+PCA+SPE is applied to the extended feature matrix with $k$ selected via
+explained-variance analysis on the normal training set
+(unsupervised: $k{=}5$, 64\% variance; knowledge-augmented:
+$k{=}7$, 77\% variance). The 14-dimensional Extended PCA (which includes three domain-knowledge
+features alongside 11 unsupervised signal-domain features) achieves
+AUC\,=\,0.950, while the 16-dimensional purely unsupervised configuration
+achieves AUC\,=\,0.949 (unsupervised channel alone). Both substantially
+outperform the
+46-dim baseline (AUC\,=\,0.926), demonstrating that \emph{feature quality}
+rather than dimensionality drives performance.
+
+\paragraph{Channel~B --- Temporal and Session Scoring (temporal modality).}
+This channel captures patterns that are structurally inaccessible to
+per-event analysis. It operates on event streams directly rather than
+pre-extracted feature vectors, and computes:
+\begin{enumerate}
+  \item \textit{Event rate features}: counts of events within 10\,s and 60\,s
+    rolling windows, z-normalized against normal-only statistics. Brute-force
+    attacks generate up to 5{,}568 events per 10\,s bin versus 671 normally,
+    a $z$-score exceeding $100\sigma$.
+  \item \textit{Session pattern detection}: binary indicator for the
+    deterministic 3-event brute-force sequence (see
+    \S\ref{sec:problem_analysis}). This pattern is effectively 100\%
+    precision for T1110 (false positive rate $< 0.001$).
+  \item \textit{User diversity}: number of unique users per 60\,s window,
+    capturing the concentrated single-user pattern of T1213.
+  \item \textit{Rule-based boosting}: pattern match scores (+5.0 for
+    session pattern, +3.0 for dictionary user combined with AUTH\_FAILURE,
+    +2.0 for MY-010926 error code).
+\end{enumerate}
+
+Sub-scores are z-normalized and max-aggregated:
+$z_B = \max(z_{\text{temporal}}, z_{\text{pattern}})$.
+Channel~B achieves standalone AUC~$= 0.931$ and provides 100\% TPR on
+T1110 (temporal burst detection), but lower coverage on T1190 (80.0\%) and
+T1213 (66.2\%), motivating its combination with Channel~A.
+
+\paragraph{Channel~C --- Query Content Analysis (content modality).}
+Channel~C detects content-level anomalies invisible to numeric features:
+\begin{itemize}
+  \item \textit{SQL injection markers} (score boosts):
+    \texttt{UNION SELECT} (+4.0), \texttt{SLEEP()} (+5.0, $334\times$),
+    \texttt{information\_schema} (+4.0, $60\times$),
+    \texttt{--} comments (+2.0, $43\times$),
+    \texttt{CONCAT()} (+4.0, $296\times$),
+    \texttt{' or } (+3.0, $243\times$)
+  \item \textit{Query length}: $\log(1 + |\text{query}|)$; T1190 queries
+    are markedly shorter (mean 34 characters) versus normal (mean 34{,}865
+    characters for complex stored procedures)
+  \item \textit{Subquery and structural metrics}: query length percentile,
+    ratio of literals to identifiers
+\end{itemize}
+
+Channel~C provides 100\% TPR on T1190 events containing injection markers but
+achieves low standalone AUC ($0.241$) because T1110 brute-force events produce
+minimal query content, dominating the overall score distribution. As shown in
+the ablation (\S\ref{ssec:ablation}), Channel~C provides zero marginal gain
+when added to A+B because Channel~A's enriched features already subsume the
+SQL injection signal.
+
+%% ---------------------------------------------------------------------------
+\subsection{Weighted Ensemble}\label{ssec:ensemble}
+
+Z-normalized channel scores are combined via weighted sum:
+\begin{equation}\label{eq:ensemble}
+  z_{\text{combined}} = \alpha \cdot z_A + (1 - \alpha) \cdot z_B,
+\end{equation}
+with $\alpha = 0.9$ selected on the validation set via grid search over
+$\alpha \in \{0.1, 0.2, \ldots, 0.9\}$. We compare five fusion strategies:
+\begin{itemize}
+  \item \textit{Max fusion}: $\max(z_A, z_B)$, AUC~$= 0.939$
+  \item \textit{Additive}: $z_A + 0.3 \cdot z_B$, AUC~$= 0.956$
+  \item \textit{Multiplicative}: $z_A \cdot (1 + 0.1 \cdot z_B)$,
+    AUC~$= 0.961$
+  \item \textit{Rank fusion}: average of normalized ranks, AUC~$= 0.969$
+  \item \textit{Weighted (optimal)}: $0.9 z_A + 0.1 z_B$, AUC~$= 0.970$
+\end{itemize}
+
+Weighted fusion is optimal (AUC\,=\,0.970), reflecting Channel~A's broader
+coverage while preserving Channel~B's critical T1110 burst detection. The high
+weight on Channel~A ($\alpha = 0.9$) is consistent with its stronger standalone
+performance (0.950 vs.\ 0.931) and its superior coverage of T1190 and T1213.
+
+The complementarity between channels arises from different attack-type
+specialization: Channel~A achieves TPR~$\geq 98\%$ on T1190 and T1213 via
+event-type indicators and session features, while Channel~B achieves
+TPR~$= 100\%$ on T1110 via temporal burst detection. The channel
+score correlation is low (max corr~$< 0.4$ for A vs.\ B, $< 0.3$ for B
+vs.\ C), maximizing ensemble benefit.
+
+%% ---------------------------------------------------------------------------
+\subsection{Transfer Entropy for Causal Analysis}\label{ssec:transfer_entropy}
+
+Transfer Entropy (TE)~\citep{schreiber2000transfer} quantifies the directed
+information flow from time series $X$ to $Y$, measuring how much knowledge
+of $X$'s past reduces uncertainty about $Y$'s future beyond $Y$'s own past:
+\begin{equation}\label{eq:te}
+  \operatorname{TE}_{X \to Y}
+  = H(Y_{t+1} \mid Y_t^{(l)}) - H(Y_{t+1} \mid Y_t^{(l)},\, X_t^{(k)}),
+\end{equation}
+where $H(\cdot|\cdot)$ denotes conditional entropy, $Y_t^{(l)}$ the
+$l$-lag history of $Y$, and $X_t^{(k)}$ the $k$-lag history of $X$.
+We use histogram-based entropy estimation with parameters $k{=}l{=}1$ and
+$n_{\text{bins}}{=}16$ (optimized over a grid of 45 configurations;
+best performance at $p = 2.9 \times 10^{-21}$).
+
+A baseline TE matrix is estimated from the normal-only dataset using a
+rolling window of 60 time bins (30-second bins, $\Delta t = 30$\,s) with
+a 30-bin step. During evaluation, the TE matrix is re-estimated on rolling
+windows and compared against the baseline.
+
+\paragraph{Attack-induced causal disruption.}
+Under normal operation, database transactions exhibit stable causal
+relationships: QUERY events reliably trigger subsequent QUERY events
+(self-reinforcing workload), and CONNECT events precede authenticated
+queries. During brute-force attacks, this structure is catastrophically
+disrupted: the total TE increases by $2.39\times$ ($p = 2.9 \times 10^{-21}$,
+Mann-Whitney U test). Most dramatically, AUTH\_FAILURE~$\to$~CONNECT TE
+increases by 420\% (from 0.012 to 0.064 bits per symbol) as failed
+authentication attempts feedback into connection attempts in an abnormal
+causal loop. New causal pathways emerge (AUTH\_FAILURE~$\to$~SERVER\_WARNING:
+0.309 bits; QUERY~$\to$~AUTH\_FAILURE: 0.051 bits) that are absent in normal
+operation.
+
+\paragraph{TE as a standalone detector.}
+Applying CUSUM to the rolling TE divergence (total TE relative to the
+normal baseline) achieves standalone AUC~$= 0.847$. This is not used
+in the ensemble but provides an interpretable causal disruption indicator
+for forensic investigation, allowing operators to identify \emph{which}
+causal relationships are disrupted and trace the attack's impact on
+database transaction logic.
+
+\paragraph{Transfer Entropy on SMD.}
+On the Server Machine Dataset (SMD), TE achieves only AUC~$= 0.551$
+($p > 0.05$, Mann-Whitney), compared to $p = 2.9 \times 10^{-21}$ on
+DB-Forensic-Hybrid. The difference reflects domain structure: SMD metrics
+(CPU, RAM, disk, network) are largely independent subsystems with weak
+causal coupling, whereas database transactions exhibit strong sequential
+dependencies. TE is most effective when the data-generating process has
+genuine causal structure.

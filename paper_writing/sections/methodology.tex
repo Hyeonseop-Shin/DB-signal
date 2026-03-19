@@ -1,0 +1,153 @@
+\section{Methodology}\label{sec:methodology}
+
+We present a multi-modal signal analysis framework comprising signal-domain
+feature extraction (\S\ref{ssec:signal_extraction}), PCA-based scoring
+(\S\ref{ssec:pca_spe}), three candidate detection channels (\S\ref{ssec:channels}),
+weighted ensemble fusion (\S\ref{ssec:ensemble}), and Transfer Entropy causal
+analysis (\S\ref{ssec:transfer_entropy}). Figure~\ref{fig:architecture}
+provides an overview.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.85\linewidth]{figures/fig_architecture.pdf}
+  \caption{Multi-modal detection framework. Channel~A: PCA+SPE on enriched
+    features; Channel~B: temporal/session scoring; Channel~C: query content.
+    Scores are z-normalized and combined via weighted fusion.}
+  \label{fig:architecture}
+\end{figure}
+
+%% ---------------------------------------------------------------------------
+\subsection{Signal-Domain Feature Extraction}\label{ssec:signal_extraction}
+
+For each event type channel, we construct a time series by counting events per
+fixed-width temporal bin. We evaluate three signal-domain transforms:
+\textbf{DWT}~\cite{barford2002signal} (Daubechies-4, $L{=}4$ levels,
+AUC\,=\,0.674), extracting multi-scale energy
+$E_l = \sum_i |c_{l,i}|^2$;
+\textbf{FFT} via Welch's method~\cite{welch1967use}
+($B{=}20$ frequency bands, AUC\,=\,0.644);
+and \textbf{SampEn}~\cite{richman2000sample}
+($m{=}2$, $r{=}0.2\sigma$, AUC\,=\,0.814), quantifying time series regularity
+as $\operatorname{SampEn}(m,r) = -\ln(A/B)$.
+Matrix Profile~\cite{yeh2016matrix} (window\,=\,50, AUC\,=\,0.772) provides
+a complementary local-pattern view.
+These methods offer complementary perspectives; critically,
+\emph{resolution parameters} (bin size, window length) dominate
+performance variation more than algorithm choice.
+
+%% ---------------------------------------------------------------------------
+\subsection{PCA+SPE Anomaly Scoring}\label{ssec:pca_spe}
+
+Following Lakhina~\etal~\cite{lakhina2004diagnosing}, we model normal behavior
+as a low-dimensional subspace. Given standardized normal-only features
+$\mathbf{X} \in \mathbb{R}^{n \times d}$, PCA retains $k$
+components at 95\% explained variance. The Squared Prediction
+Error~\cite{jackson1979control} measures the residual:
+\begin{equation}\label{eq:spe_method}
+  \spe(\mathbf{x}) = \|(\mathbf{I} - \mathbf{P}_k \mathbf{P}_k^\top)\, \mathbf{x}\|^2.
+\end{equation}
+As a complementary within-subspace measure, Hotelling's
+$T^2$~\cite{hotelling1931generalization} detects unusual magnitude:
+$T^2(\mathbf{x}) = \sum_{j=1}^{k} t_j^2/\lambda_j$.
+To detect persistent shifts, CUSUM~\cite{page1954cusum} accumulates
+z-normalized SPE deviations:
+$S_i = \max(0, S_{i-1} + z_i - \delta)$,
+achieving the highest single-metric AUC of 0.847.
+
+On 46-dim features, PCA+SPE (AUC\,=\,0.926) outperforms FAE (0.837) and
+LSTM-AE (0.770), consistent with findings that linear methods match or exceed
+deep learning on well-engineered tabular features.
+
+%% ---------------------------------------------------------------------------
+\subsection{Multi-Modal Detection Channels}\label{ssec:channels}
+
+Each channel produces a scalar anomaly score per event, z-normalized against
+normal-only statistics from the training set.
+
+\paragraph{Channel~A --- Extended PCA.}
+The baseline 46-dim features are replaced with enriched features. The
+\emph{unsupervised} configuration (16 features) includes numeric features
+(query timing, row/byte counts), event-type flags, session length, temporal
+window counts, and query length; no attack-specific feature search was performed.
+The \emph{knowledge-augmented} configuration (23 features) adds SQL injection
+markers, session pattern flag, dictionary user flag, and error code flag.
+Table~\ref{tab:configs} summarizes the configurations.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Feature configurations. PCA $k$ selected at 95\% variance.}
+\label{tab:configs}
+\begin{tabular}{llccc}
+\toprule
+\textbf{Configuration} & \textbf{Features} & \textbf{Dim} & \textbf{$k$} & \textbf{AUC} \\
+\midrule
+PCA+SPE Baseline & Pre-extracted features\_v3 & 46 & 30 & 0.926 \\
+Extended PCA & Numeric + flags + temporal + 3 knowledge & 14 & 3 & 0.950 \\
+Pure Unsupervised & Numeric + flags + temporal + query\_len & 16 & 5 & 0.953$^\dagger$ \\
+Full Breakthrough & All tiers combined & 23 & 7 & 0.950$^\dagger$ \\
+\multicolumn{5}{l}{\footnotesize $^\dagger$Ch.~A standalone AUC; ensemble AUC: 0.949 (unsupervised), 0.976 (full).} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Both configurations substantially outperform the 46-dim baseline,
+demonstrating that \emph{feature quality} rather than dimensionality drives
+performance.
+
+\paragraph{Channel~B --- Temporal and Session Scoring.}
+Captures patterns structurally inaccessible to per-event analysis:
+(1)~event rate features (counts per 10\,s/60\,s windows---brute-force
+generates up to 5{,}568 events per 10\,s bin vs.\ 671 normally);
+(2)~session pattern detection (deterministic 3-event brute-force sequence);
+(3)~user diversity per temporal window. Sub-scores are z-normalized and
+max-aggregated. Standalone AUC~$= 0.931$ with 100\% TPR on T1110. Two
+component types: (i)~generalizable temporal z-scores ($z_{\text{af}}$,
+$z_{\text{ev}}$, $z_{\text{uu}}$), and (ii)~domain-specific T1110
+indicators (session triple $\times 5.0$, dictionary username $\times 3.0$,
+error code $\times 2.0$). Excluding~(ii) still achieves AUC\,=\,0.949,
+confirming temporal z-scores drive core detection.
+
+\paragraph{Channel~C --- Query Content Analysis.}
+Detects SQL injection markers (\texttt{UNION}, \texttt{SLEEP},
+\texttt{information\_schema}), query structure metrics, and target access
+patterns. Provides 100\% TPR on T1190 injection events but low standalone
+AUC (0.241) since brute-force produces minimal query content.
+
+%% ---------------------------------------------------------------------------
+\subsection{Weighted Ensemble}\label{ssec:ensemble}
+
+Z-normalized channel scores are combined via weighted sum:
+$z_{\text{combined}} = \alpha \cdot z_A + (1 - \alpha) \cdot z_B$,
+with $\alpha = 0.9$ selected via grid search over $\alpha \in \{0.7, 0.8, 0.9\}$. Results are robust to this choice: $\alpha = 0.8$ yields AUC\,=\,0.969, and $\alpha = 0.7$ yields AUC\,=\,0.968, a spread of only 0.002 across the grid. Among five fusion strategies
+(max 0.939, additive 0.956, multiplicative 0.961, rank 0.969, weighted 0.970),
+weighted fusion is optimal.
+The high weight on Channel~A reflects structural asymmetry: Channel~A already
+internalizes temporal and session information as tabular columns, achieving
+AUC\,=\,0.950 standalone. Channel~B adds only the rate-based burst signal
+that cannot be represented as a per-event column ($+$0.020 AUC). The 90/10
+weighting reflects information overlap, not an arbitrary choice.
+Ablation shows A+B+C\,=\,A+B\,=\,0.970: Channel~C is subsumed by Channel~A.
+Enriching Channel~A from 14 to 23 dimensions improves the ensemble from
+0.970 to 0.976, with Channel~B still contributing $+$0.026 AUC\@.
+For the purely unsupervised configuration, Channel~A standalone (0.953)
+slightly exceeds the ensemble (0.949), suggesting Channel~B's contribution is
+marginal without knowledge-augmented features.
+
+%% ---------------------------------------------------------------------------
+\subsection{Transfer Entropy for Causal Interpretability}\label{ssec:transfer_entropy}
+
+Beyond the three detection channels, we investigate Transfer Entropy (TE) as
+a complementary \emph{interpretability tool} rather than a scoring component.
+TE~\cite{schreiber2000transfer} quantifies directed
+information flow between event-type time series:
+\begin{equation}\label{eq:te}
+  \operatorname{TE}_{X \to Y}
+  = H(Y_{t+1} \mid Y_t^{(l)}) - H(Y_{t+1} \mid Y_t^{(l)},\, X_t^{(k)}),
+\end{equation}
+using histogram estimation ($k{=}l{=}1$, $n_{\text{bins}}{=}16$). During
+attacks, total TE increases by $2.39\times$ ($p = 2.9 \times 10^{-21}$);
+AUTH\_FAILURE~$\to$~CONNECT TE increases 420\%. Standalone TE detection
+(CUSUM on TE divergence, AUC\,=\,0.847) provides an interpretable causal
+disruption indicator. On SMD, TE achieves only AUC~$= 0.551$ ($p > 0.05$),
+confirming domain-specificity: TE is most effective when the data-generating
+process has genuine causal structure.

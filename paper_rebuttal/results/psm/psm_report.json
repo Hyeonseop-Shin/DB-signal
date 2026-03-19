@@ -1,0 +1,91 @@
+{
+  "dataset": "PSM (eBay Pooled Server Metrics, KDD 2021)",
+  "n_train": 132481,
+  "n_test": 87841,
+  "n_features": 25,
+  "anomaly_rate": 0.2776,
+  "n_anomalies": 24381,
+  "methods": {
+    "PCA_SPE": {
+      "auc": 0.799,
+      "pa_f1": 0.9064,
+      "pa_f1_precision": 0.9516,
+      "pa_f1_recall": 0.8653,
+      "raw_f1": 0.3474,
+      "tpr_at_fpr1pct": 0.026,
+      "best_k": 10,
+      "k_sweep": {
+        "3": {
+          "auc": 0.7486,
+          "pa_f1": 0.9168,
+          "raw_f1": 0.3468,
+          "tpr_at_fpr1pct": 0.1254
+        },
+        "5": {
+          "auc": 0.7782,
+          "pa_f1": 0.8991,
+          "raw_f1": 0.3509,
+          "tpr_at_fpr1pct": 0.1398
+        },
+        "7": {
+          "auc": 0.7795,
+          "pa_f1": 0.9149,
+          "raw_f1": 0.3431,
+          "tpr_at_fpr1pct": 0.1196
+        },
+        "10": {
+          "auc": 0.799,
+          "pa_f1": 0.9064,
+          "raw_f1": 0.3474,
+          "tpr_at_fpr1pct": 0.026
+        },
+        "15": {
+          "auc": 0.7393,
+          "pa_f1": 0.9268,
+          "raw_f1": 0.3443,
+          "tpr_at_fpr1pct": 0.125
+        },
+        "20": {
+          "auc": 0.6797,
+          "pa_f1": 0.9007,
+          "raw_f1": 0.3414,
+          "tpr_at_fpr1pct": 0.0764
+        }
+      }
+    },
+    "IsolationForest": {
+      "auc": 0.7117,
+      "pa_f1": 0.9225,
+      "raw_f1": 0.2975,
+      "tpr_at_fpr1pct": 0.0531
+    },
+    "OneClassSVM": {
+      "auc": 0.7173,
+      "pa_f1": 0.9155,
+      "raw_f1": 0.344,
+      "tpr_at_fpr1pct": 0.1423
+    }
+  },
+  "published_baselines_for_comparison": {
+    "OmniAnomaly_KDD21": {
+      "pa_f1": 0.98,
+      "note": "point-adjust inflated on PSM"
+    },
+    "USAD_KDD20": {
+      "pa_f1": 0.97,
+      "note": "point-adjust inflated on PSM"
+    },
+    "AnomalyTransformer_ICLR22": {
+      "pa_f1": 0.98,
+      "note": "point-adjust inflated on PSM"
+    }
+  },
+  "note_pa_f1_inflation": "PSM has long contiguous anomaly segments (~avg segment length 338.6 pts). PA-F1 is significantly inflated vs raw F1.",
+  "total_elapsed_sec": 50.3,
+  "anomaly_segment_stats": {
+    "n_segments": 72,
+    "mean_length": 338.6,
+    "median_length": 5.0,
+    "max_length": 8861
+  }
+}

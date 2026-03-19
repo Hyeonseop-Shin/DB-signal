@@ -1,0 +1,289 @@
+\section{Results}\label{sec:results}
+
+%% ---------------------------------------------------------------------------
+\subsection{Signal-Domain Effectiveness}\label{ssec:signal_domain}
+
+Experiment~V1 confirmed strong database traffic periodicity (Fisher
+$p = 4.7 \times 10^{-208}$, power concentration 58\%), validating
+signal-domain representations~\cite{barford2002signal,fan2015workload}.
+Among signal-domain methods, SampEn~\cite{richman2000sample} achieves the
+highest single-method AUC (0.814 default, 0.846 tuned), followed by Matrix
+Profile~\cite{yeh2016matrix} (0.772), DWT (0.674), and FFT (0.644). Across
+all methods, \emph{resolution parameters} (bin size, window length) dominate
+performance variation more than algorithm choice
+(full hyperparameter analysis in Appendix~\ref{app:hyperparams}).
+
+%% ---------------------------------------------------------------------------
+\subsection{PCA+SPE Baseline and Modality Gap}\label{ssec:pca_baseline}
+
+The SPE baseline achieves AUC~$= 0.926$ (Max-F1~$= 0.917$), with
+validation/test agreement ($0.922$ vs.\ $0.926$) confirming no overfitting.
+LOSO 8-fold CV yields mean AUC~$= 0.937 \pm 0.039$
+(Appendix~\ref{app:loso}).
+
+To verify that the detection ceiling is not an artifact of T1110's dominance
+(87.2\% of attacks), we evaluate PCA+SPE under four attack-type compositions
+(Table~\ref{tab:dataset_bias}). Even with T1110 entirely removed, AUC remains
+0.901, confirming the ceiling is a property of the feature space rather than
+the attack distribution.
+
+\begin{table}[t]
+\centering\small
+\caption{Dataset composition sensitivity: PCA+SPE AUC remains above 0.90
+  across all attack-type distributions, confirming the detection ceiling is
+  not an artifact of T1110 dominance (87.2\% of attacks).}
+\label{tab:dataset_bias}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Setting} & \textbf{T1110 share} & \textbf{AUC} & \textbf{95\% CI} \\
+\midrule
+Original          & 87.2\%  & 0.926 & [0.923, 0.928] \\
+Balanced          & 36.0\%  & 0.911 & [0.909, 0.914] \\
+No T1110          & 0\%     & 0.901 & [0.898, 0.904] \\
+T1110 at 20\%     & 20.0\%  & 0.907 & [0.904, 0.909] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%% ---------------------------------------------------------------------------
+\subsection{Multi-Modal Breakthrough}\label{ssec:breakthrough}
+
+Table~\ref{tab:main_results} presents the main comparison across all
+methods. The multi-modal ensemble (Channel~A + Channel~B, $\alpha{=}0.9$)
+achieves AUC~$= 0.970$, PR-AUC~$= 0.972$, and
+TPR@1\%FPR~$= 66.3\%$---a dramatic improvement over per-event PCA+SPE
+($\Delta$AUC${=}+0.044$, $\Delta$TPR@1\%${=}+64.0$\,pp). All pairwise
+DeLong tests give $p < 0.001$; Bootstrap 95\% CIs are non-overlapping.
+
+Table~\ref{tab:per_attack_tpr} provides per-attack TPR across all 14 MITRE
+ATT\&CK techniques. The three dominant attacks show dramatic improvement:
+T1110 from 92.3\% to 100.0\%, T1190 from 78.6\% to 99.9\%, T1213 from
+79.3\% to 99.9\%. Since these three account for 99.6\% of attack events,
+aggregate performance improves despite TPR regression on rare attacks
+(T1078, T1029, T1070) whose per-event features become less discriminative
+at the ensemble's operating threshold. Macro-averaged TPR is 70.9\% for the
+ensemble vs.\ 91.9\% for the baseline. A \emph{two-tier deployment}---flagging
+if \emph{either} system exceeds its Max-F1 threshold---recovers
+macro-averaged TPR to 97.6\% (12/14 attacks at 100\% TPR) at higher FPR
+(25.7\%), requiring threshold tuning to balance alert volume.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Per-attack TPR comparison: PCA+SPE baseline (46-dim, $k{=}30$) vs.\
+  multi-modal ensemble (Ch.~A+B, $\alpha{=}0.9$). Detection at Max-F1
+  operating point. Attacks sorted by event count.}
+\label{tab:per_attack_tpr}
+\begin{tabular}{llrrcc}
+\toprule
+\textbf{MITRE} & \textbf{Technique} & \textbf{Events} & \textbf{SPE Ratio}
+  & \textbf{Baseline} & \textbf{Ensemble} \\
+\midrule
+T1110 & Brute Force       & 970{,}465 & $1.7\times$   & 92.3\% & 100.0\% \\
+T1213 & Data Staging      &  80{,}056 & $7.2\times$   & 79.3\% &  99.9\% \\
+T1190 & SQL Injection     &  61{,}646 & $8.7\times$   & 78.6\% &  99.9\% \\
+T1078 & Valid Accounts    &       175 & $12.0\times$  & 97.1\% &  46.9\% \\
+T1486 & Data Encrypted    &        53 & $18.8\times$  & 43.4\% &  41.5\% \\
+T1029 & Sched.\ Transfer  &        53 & $5.8\times$   & 100.0\% &  41.5\% \\
+T1059.004 & Cmd \& Script &        48 & $93.0\times$  & 95.8\% &  75.0\% \\
+T1485 & Data Destruction  &        18 & ---           & 100.0\% &  50.0\% \\
+T1098 & Acct Manipulation &        16 & ---           & 100.0\% &  87.5\% \\
+T1005 & Local Data        &         6 & $143.6\times$ & 100.0\% & 100.0\% \\
+T1070 & Indicator Removal &         8 & $45.4\times$  & 100.0\% &   0.0\% \\
+T1136 & Create Account    &         4 & ---           & 100.0\% & 100.0\% \\
+T1546 & Event Triggered   &         2 & ---           & 100.0\% & 100.0\% \\
+T1041 & C2 Exfiltration   &         4 & ---           & 100.0\% &  50.0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Main results on DB-Forensic-Hybrid test set.
+Bootstrap 95\% CI from 1{,}000 iterations (stratified 50K subsampling).
+All pairwise DeLong $p < 0.001$.}
+\label{tab:main_results}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Method} & \textbf{AUC} & \textbf{95\% CI} & \textbf{PR-AUC} & \textbf{F1} & \textbf{TPR@1\%} \\
+\midrule
+\multicolumn{6}{l}{\textit{Per-event baselines}} \\
+DeepLog~\cite{du2017deeplog}      & 0.500 & ---            & 0.580 & 0.734 & 0.0\%  \\
+OCSVM~\cite{scholkopf2001ocsvm}   & 0.665 & ---            & 0.746 & 0.742 & 1.0\%  \\
+IF~\cite{liu2008isolation}        & 0.818 & ---            & 0.740 & 0.881 & 0.5\%  \\
+FAE                                & 0.837 & ---            & 0.771 & 0.800 & 1.9\%  \\
+PCA+SPE ($k{=}30$)                 & 0.926 & [.923, .929]   & 0.878 & 0.917 & 2.3\%  \\
+\midrule
+\multicolumn{6}{l}{\textit{Proposed multi-modal}} \\
+Ch.~A Extended (14-d)              & 0.950 & [.948, .952]   & 0.900 & 0.953 & ---    \\
+Ch.~A Full (23-d, standalone)      & 0.950 & [.948, .952]   & 0.900 & 0.953 & ---    \\
+Ch.~B (Temporal)                   & 0.931 & [.928, .934]   & 0.923 & 0.929 & 9.6\%  \\
+Ensemble A+B (14-d)
+  & 0.970 & [.969, .971]
+  & 0.972 & 0.928 & 66.3\% \\
+\textbf{Ensemble A+B (23-d)}
+  & \textbf{0.976} & \textbf{[.975, .977]}
+  & \textbf{0.975} & 0.950 & \textbf{48.6\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Baseline analysis: DeepLog.}
+DeepLog achieves AUC = 0.500 (random performance) because its
+next-event-type prediction paradigm is structurally incompatible with
+DB-Forensic-Hybrid: T1110 generates the same event types as normal
+authentication flows, and 97\% of sessions have $L{=}1$, rendering sequence
+prediction degenerate.
+
+%% ---------------------------------------------------------------------------
+\subsection{Unsupervised vs.\ Knowledge-Augmented}\label{ssec:separation}
+
+A key concern is whether gains stem from genuinely unsupervised signal or
+domain-specific features encoding attack definitions.
+Table~\ref{tab:separation} disentangles these contributions.
+
+\begin{table}[t]
+\centering\small
+\caption{Unsupervised vs.\ knowledge-augmented separation. AUC values
+are ensemble scores ($0.9 \cdot z_A + 0.1 \cdot z_B$); Ch.~A standalone
+AUC shown in parentheses. All pairwise DeLong $p < 0.001$.}
+\label{tab:separation}
+\begin{tabular}{lrcccc}
+\toprule
+\textbf{Configuration} & \textbf{Dim} & \textbf{Ens.\ AUC} & \textbf{Ch.A AUC} & \textbf{95\% CI} & \textbf{F1} \\
+\midrule
+Pure Unsupervised       & 16 & 0.949 & 0.953 & [0.947, 0.951] & 0.946 \\
+Weak Knowledge          & 21 & 0.953 & 0.945 & [0.950, 0.955] & 0.952 \\
+Knowledge-Only          &  7 & 0.934 & 0.926 & [0.931, 0.936] & 0.944 \\
+Full Breakthrough       & 23 & 0.976 & 0.950 & [0.975, 0.977] & 0.950 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three findings emerge: (1)~pure unsupervised (ensemble 0.949, Ch.A standalone
+0.953) substantially exceeds the baseline (0.926) without domain knowledge;
+(2)~knowledge-only (0.934) is \emph{lower} than pure unsupervised
+($p < 0.001$), confirming the system is not a rule-based detector in disguise;
+(3)~the full breakthrough ensemble (0.976) shows domain knowledge
+\emph{complements} the unsupervised signal---Ch.A standalone is 0.950, and
+Channel~B adds $+$0.026 via temporal burst detection
+(Figure~\ref{fig:separation}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.85\linewidth]{figures/fig_separation.pdf}
+  \caption{ROC curves for the four separation configurations. Pure
+    Unsupervised (0.949) dominates Knowledge-Only (0.934), confirming
+    genuine signal-domain contribution.}
+  \label{fig:separation}
+\end{figure}
+
+%% ---------------------------------------------------------------------------
+\subsection{Ablation Study}\label{ssec:ablation}
+
+Table~\ref{tab:ablation} presents the channel ablation. Channels~A and B are
+individually strong (AUC~$0.950$ and $0.931$); their combination achieves
+$0.970$---a super-additive gain from complementary attack-type coverage
+(Channel~A: T1190/T1213 TPR~$\geq 98\%$; Channel~B: T1110 TPR~$= 100\%$).
+Channel~C (AUC~$= 0.241$, inverted scoring direction) provides \emph{zero
+marginal gain} when added to A+B, as SQL injection signals are subsumed by
+Channel~A's enriched features; A+C (0.369) degrades below either channel
+alone. This yields a practical guideline: modality-specific signals should
+first be tested as PCA input columns (\emph{feature internalization}) before
+introducing separate scoring channels.
+
+\begin{table}[t]
+\centering\small
+\caption{Channel ablation. DeLong $p < 0.001$ for all pairwise comparisons.}
+\label{tab:ablation}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Channels} & \textbf{AUC} & \textbf{95\% CI} & \textbf{PR-AUC} & \textbf{F1} \\
+\midrule
+A only            & 0.950 & [0.948, 0.952] & 0.900 & 0.953 \\
+B only            & 0.931 & [0.928, 0.934] & 0.923 & 0.929 \\
+C only            & 0.241 & ---            & 0.401 & 0.734 \\
+\midrule
+A + B             & \textbf{0.970} & \textbf{[0.969, 0.971]} & \textbf{0.972} & 0.928 \\
+A + C             & 0.369 & ---            & 0.515 & 0.784 \\
+B + C             & 0.893 & ---            & 0.864 & 0.942 \\
+A + B + C         & 0.970 & [0.969, 0.971] & 0.972 & 0.928 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%% ---------------------------------------------------------------------------
+\subsection{Cross-Domain Validation (SMD)}\label{ssec:cross_domain}
+
+PCA+SPE on SMD~\cite{su2019omnianomaly} (28~servers, 38-dim metrics) achieves
+PA-F1~$= 0.916$, exceeding OmniAnomaly (0.850) and USAD (0.880) without deep
+learning (Table~\ref{tab:smd}; per-server details in
+Appendix~\ref{app:smd_per_server}).
+
+\begin{table}[t]
+\centering\small
+\caption{Cross-domain validation on SMD (28~servers). Published PA-F1
+from~\cite{su2019omnianomaly,audibert2020usad,xu2022anomaly,tuli2022tranad}.}
+\label{tab:smd}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Method} & \textbf{AUC} & \textbf{PA-F1} & \textbf{Source} \\
+\midrule
+PCA+SPE (ours)          & $0.832 \pm 0.113$ & 0.916 & This work \\
+Signal (DWT+SampEn)     & $0.900 \pm 0.110$ & 0.642 & This work \\
+\midrule
+OmniAnomaly~\cite{su2019omnianomaly}  & --- & 0.850 & Published \\
+USAD~\cite{audibert2020usad}          & --- & 0.880 & Published \\
+TranAD~\cite{tuli2022tranad}          & --- & 0.900 & Published \\
+Anomaly Trans.~\cite{xu2022anomaly}   & --- & 0.920 & Published \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Multi-modal validation on SMD.}
+Applying the two-channel framework to SMD~\cite{su2019omnianomaly}
+(Channel~A: per-point PCA+SPE on 38-dim features; Channel~B: temporal
+PCA+SPE on sliding-window statistics), the ensemble improves mean AUC
+from 0.826 to 0.890 ($+$0.065) with all 28 servers showing improvement.
+Channel~B alone achieves mean AUC\,=\,0.885. Optimal fusion weights vary
+per server ($\alpha \in [0.0, 0.85]$), reflecting heterogeneous signal
+distributions---consistent with the finding that channel weighting
+reflects information overlap rather than an intrinsic prior.
+
+\paragraph{Additional benchmarks.}
+Cross-domain validation on DBPA~\cite{huang2023dbpa}
+(AUC\,=\,1.000) and PSM~\cite{abdulaal2021psm} (AUC\,=\,0.799,
+PA-F1\,=\,0.906) confirms PCA+SPE generalization; see
+Appendix~\ref{app:additional_benchmarks} for details.
+
+Table~\ref{tab:delong} confirms statistical significance for all key
+comparisons (all $p < 0.001$, non-overlapping CIs);
+Figure~\ref{fig:roc_main} shows the ROC comparison.
+
+\begin{table}[t]
+\centering\small
+\caption{DeLong test results for key pairwise comparisons. ``Ens.''
+  denotes the weighted ensemble ($0.9 z_A + 0.1 z_B$). All
+  $p < 0.001$; Bootstrap 95\% CIs non-overlapping.}
+\label{tab:delong}
+\begin{tabular}{lccr}
+\toprule
+\textbf{Comparison} & \textbf{$\Delta$AUC} & \textbf{$z$-stat} & \textbf{$p$-value} \\
+\midrule
+Ens.\ (14-d) vs.\ PCA+SPE      & $+0.044$ & 28.10 & $< 10^{-15}$ \\
+Ch.~A (14-d) vs.\ PCA+SPE      & $+0.024$ & 13.79 & $< 10^{-15}$ \\
+Ens.\ (14-d) vs.\ Ch.~A (14-d) & $+0.020$ & 18.26 & $< 10^{-15}$ \\
+Ens.\ unsup.\ vs.\ PCA+SPE     & $+0.023$ & ---   & $< 0.001$ \\
+Ens.\ unsup.\ vs.\ Know.-Only  & $+0.015$ & ---   & $< 0.001$ \\
+Ens.\ full (23-d) vs.\ Ens.\ unsup.\ (16-d) & $+0.027$ & ---   & $< 0.001$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.85\linewidth]{figures/fig_roc_main.pdf}
+  \caption{ROC curves on DB-Forensic-Hybrid. Bootstrap 95\% confidence
+    bands (shaded) are non-overlapping. Inset: low-FPR region where
+    TPR@1\%FPR improves from 2.3\% (PCA+SPE) to 66.3\% (Ensemble).}
+  \label{fig:roc_main}
+\end{figure}

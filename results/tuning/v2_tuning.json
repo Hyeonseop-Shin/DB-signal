@@ -1,0 +1,828 @@
+{
+  "experiment": "V2_tuning",
+  "description": "Sweep transforms hyperparameters for combined-channel AUC",
+  "sweeps": {
+    "bin_size": [
+      {
+        "param_name": "bin_size",
+        "param_value": "10s",
+        "method": "dwt",
+        "combined_auc": 0.7847761685319289,
+        "per_channel_aucs": {
+          "QUERY": 0.7615125082290982,
+          "CONNECT": 0.7493153390388414,
+          "AUTH_FAILURE": 0.7547992100065832,
+          "CONNECT_FAILED": 0.5146272218564846,
+          "SERVER_WARNING": 0.6567264647794602,
+          "QUIT": 0.6913026662277815
+        },
+        "elapsed_sec": 0.53
+      },
+      {
+        "param_name": "bin_size",
+        "param_value": "30s",
+        "method": "dwt",
+        "combined_auc": 0.7635506915944673,
+        "per_channel_aucs": {
+          "QUERY": 0.4908344733242134,
+          "CONNECT": 0.7224046207630338,
+          "AUTH_FAILURE": 0.7462988296093631,
+          "CONNECT_FAILED": 0.4081623347013224,
+          "SERVER_WARNING": 0.5931600547195621,
+          "QUIT": 0.6569387444900442
+        },
+        "elapsed_sec": 0.19
+      },
+      {
+        "param_name": "bin_size",
+        "param_value": "60s",
+        "method": "dwt",
+        "combined_auc": 0.7275044784346147,
+        "per_channel_aucs": {
+          "QUERY": 0.39651371089982085,
+          "CONNECT": 0.7072481741766571,
+          "AUTH_FAILURE": 0.7160672454182169,
+          "CONNECT_FAILED": 0.37911671489596255,
+          "SERVER_WARNING": 0.5724817417665702,
+          "QUIT": 0.6272564420559461
+        },
+        "elapsed_sec": 0.09
+      }
+    ],
+    "window_size": [
+      {
+        "param_name": "window_size",
+        "param_value": 16,
+        "method": "dwt",
+        "combined_auc": 0.7536099711202311,
+        "per_channel_aucs": {
+          "QUERY": 0.4436084511323909,
+          "CONNECT": 0.719858641130871,
+          "AUTH_FAILURE": 0.7471956224350206,
+          "CONNECT_FAILED": 0.411141510867913,
+          "SERVER_WARNING": 0.5936616507067942,
+          "QUIT": 0.5938972488220094
+        },
+        "elapsed_sec": 0.16
+      },
+      {
+        "param_name": "window_size",
+        "param_value": 16,
+        "method": "fft",
+        "combined_auc": 0.7538075695394437,
+        "per_channel_aucs": {
+          "QUERY": 0.3099559203526372,
+          "CONNECT": 0.7515579875360998,
+          "AUTH_FAILURE": 0.7394892840857273,
+          "CONNECT_FAILED": 0.4518923848609211,
+          "SERVER_WARNING": 0.5950600395196839,
+          "QUIT": 0.6557531539747681
+        },
+        "elapsed_sec": 0.06
+      },
+      {
+        "param_name": "window_size",
+        "param_value": 16,
+        "method": "sampen",
+        "combined_auc": 0.7773141814865482,
+        "per_channel_aucs": {
+          "QUERY": 0.7076759385924913,
+          "CONNECT": 0.5020443836449309,
+          "AUTH_FAILURE": 0.7218346253229974,
+          "CONNECT_FAILED": 0.6164918680650555,
+          "SERVER_WARNING": 0.5839413284693722,
+          "QUIT": 0.7444292445660434
+        },
+        "elapsed_sec": 0.64
+      },
+      {
+        "param_name": "window_size",
+        "param_value": 16,
+        "method": "mp",
+        "combined_auc": 0.6771697826417389,
+        "per_channel_aucs": {
+          "QUERY": 0.6957288341693266,
+          "CONNECT": 0.7046055631554947,
+          "AUTH_FAILURE": 0.6252925976592187,
+          "CONNECT_FAILED": 0.7033819729442164,
+          "SERVER_WARNING": 0.4725414196686427,
+          "QUIT": 0.6633074935400516
+        },
+        "elapsed_sec": 18.14
+      },
+      {
+        "param_name": "window_size",
+        "param_value": 32,
+        "method": "dwt",
+        "combined_auc": 0.7275044784346147,
+        "per_channel_aucs": {
+          "QUERY": 0.39651371089982085,
+          "CONNECT": 0.7072481741766571,
+          "AUTH_FAILURE": 0.7160672454182169,
+          "CONNECT_FAILED": 0.37911671489596255,
+          "SERVER_WARNING": 0.5724817417665702,
+          "QUIT": 0.6272564420559461
+        },
+        "elapsed_sec": 0.09
+      },
+      {
+        "param_name": "window_size",
+        "param_value": 32,
+        "method": "fft",
+        "combined_auc": 0.7172385283174866,
+        "per_channel_aucs": {
+          "QUERY": 0.39079509439162186,
+          "CONNECT": 0.7847595425106794,
+          "AUTH_FAILURE": 0.6992903403610308,
+          "CONNECT_FAILED": 0.47209590739975205,
+          "SERVER_WARNING": 0.5726884387487943,
+          "QUIT": 0.6787239906297369
+        },
+        "elapsed_sec": 0.03
+      },
+      {
+        "param_name": "window_size",
+        "param_value": 32,
+        "method": "sampen",
+        "combined_auc": 0.7495521565385145,
+        "per_channel_aucs": {
+          "QUERY": 0.709349593495935,
+          "CONNECT": 0.40271462036654265,
+          "AUTH_FAILURE": 0.7238872812456938,
+          "CONNECT_FAILED": 0.5353796334573515,
+          "SERVER_WARNING": 0.5890863993385697,
+          "QUIT": 0.7047333608929309
+        },
+        "elapsed_sec": 0.71
+      },
+      {
+        "param_name": "window_size",
+        "param_value": 32,
+        "method": "mp",
+        "combined_auc": 0.7230260438197602,
+        "per_channel_aucs": {
+          "QUERY": 0.7438335400303155,
+          "CONNECT": 0.7886178861788617,
+          "AUTH_FAILURE": 0.6743489045059942,
+          "CONNECT_FAILED": 0.7298470442331542,
+          "SERVER_WARNING": 0.4611409673418768,
+          "QUIT": 0.6767259198015709
+        },
+        "elapsed_sec": 0.44
+      },
+      {
+        "param_name": "window_size",
+        "param_value": 48,
+        "method": "dwt",
+        "combined_auc": 0.7014413177762525,
+        "per_channel_aucs": {
+          "QUERY": 0.3958476321207962,
+          "CONNECT": 0.7079615648593,
+          "AUTH_FAILURE": 0.6926904598490049,
+          "CONNECT_FAILED": 0.3671070693205216,
+          "SERVER_WARNING": 0.5521619766643788,
+          "QUIT": 0.6412148249828415
+        },
+        "elapsed_sec": 0.06
+      },
+      {
+        "param_name": "window_size",
+        "param_value": 48,
+        "method": "fft",
+        "combined_auc": 0.6799931365820179,
+        "per_channel_aucs": {
+          "QUERY": 0.4603637611530543,
+          "CONNECT": 0.7618393960192176,
+          "AUTH_FAILURE": 0.667210020590254,
+          "CONNECT_FAILED": 0.5429821551132463,
+          "SERVER_WARNING": 0.5507892930679478,
+          "QUIT": 0.6903740562800275
+        },
+        "elapsed_sec": 0.09
+      },
+      {
+        "param_name": "window_size",
+        "param_value": 48,
+        "method": "sampen",
+        "combined_auc": 0.7793411118737131,
+        "per_channel_aucs": {
+          "QUERY": 0.7068462594371998,
+          "CONNECT": 0.5019732326698696,
+          "AUTH_FAILURE": 0.7645847632120796,
+          "CONNECT_FAILED": 0.655799588194921,
+          "SERVER_WARNING": 0.5686341798215511,
+          "QUIT": 0.706245710363761
+        },
+        "elapsed_sec": 0.76
+      },
+      {
+        "param_name": "window_size",
+        "param_value": 48,
+        "method": "mp",
+        "combined_auc": 0.7743651338366507,
+        "per_channel_aucs": {
+          "QUERY": 0.7827728208647906,
+          "CONNECT": 0.8116849691146191,
+          "AUTH_FAILURE": 0.7531743308167468,
+          "CONNECT_FAILED": 0.7590082361015786,
+          "SERVER_WARNING": 0.4781228551818805,
+          "QUIT": 0.6911461908030199
+        },
+        "elapsed_sec": 0.45
+      },
+      {
+        "param_name": "window_size",
+        "param_value": 64,
+        "method": "dwt",
+        "combined_auc": 0.6735714285714286,
+        "per_channel_aucs": {
+          "QUERY": 0.3592857142857143,
+          "CONNECT": 0.6557142857142857,
+          "AUTH_FAILURE": 0.6692857142857143,
+          "CONNECT_FAILED": 0.35892857142857143,
+          "SERVER_WARNING": 0.542142857142857,
+          "QUIT": 0.5771428571428572
+        },
+        "elapsed_sec": 0.05
+      },
+      {
+        "param_name": "window_size",
+        "param_value": 64,
+        "method": "fft",
+        "combined_auc": 0.6442857142857142,
+        "per_channel_aucs": {
+          "QUERY": 0.3882142857142858,
+          "CONNECT": 0.6982142857142858,
+          "AUTH_FAILURE": 0.6410714285714285,
+          "CONNECT_FAILED": 0.45999999999999996,
+          "SERVER_WARNING": 0.5360714285714285,
+          "QUIT": 0.5896428571428571
+        },
+        "elapsed_sec": 0.07
+      },
+      {
+        "param_name": "window_size",
+        "param_value": 64,
+        "method": "sampen",
+        "combined_auc": 0.8142857142857142,
+        "per_channel_aucs": {
+          "QUERY": 0.7360714285714285,
+          "CONNECT": 0.46053571428571427,
+          "AUTH_FAILURE": 0.8071428571428572,
+          "CONNECT_FAILED": 0.7,
+          "SERVER_WARNING": 0.5548214285714285,
+          "QUIT": 0.7810714285714285
+        },
+        "elapsed_sec": 0.86
+      },
+      {
+        "param_name": "window_size",
+        "param_value": 64,
+        "method": "mp",
+        "combined_auc": 0.8157142857142857,
+        "per_channel_aucs": {
+          "QUERY": 0.8371428571428571,
+          "CONNECT": 0.8589285714285715,
+          "AUTH_FAILURE": 0.8205357142857143,
+          "CONNECT_FAILED": 0.7980357142857143,
+          "SERVER_WARNING": 0.4478571428571429,
+          "QUIT": 0.6882142857142858
+        },
+        "elapsed_sec": 0.46
+      },
+      {
+        "param_name": "window_size",
+        "param_value": 96,
+        "method": "dwt",
+        "combined_auc": 0.5980676328502416,
+        "per_channel_aucs": {
+          "QUERY": 0.38550724637681155,
+          "CONNECT": 0.6396135265700483,
+          "AUTH_FAILURE": 0.5971014492753624,
+          "CONNECT_FAILED": 0.38840579710144923,
+          "SERVER_WARNING": 0.4859903381642512,
+          "QUIT": 0.5323671497584541
+        },
+        "elapsed_sec": 0.03
+      },
+      {
+        "param_name": "window_size",
+        "param_value": 96,
+        "method": "fft",
+        "combined_auc": 0.5642512077294686,
+        "per_channel_aucs": {
+          "QUERY": 0.39806763285024155,
+          "CONNECT": 0.6019323671497584,
+          "AUTH_FAILURE": 0.5623188405797102,
+          "CONNECT_FAILED": 0.5024154589371981,
+          "SERVER_WARNING": 0.5053140096618358,
+          "QUIT": 0.517391304347826
+        },
+        "elapsed_sec": 0.04
+      },
+      {
+        "param_name": "window_size",
+        "param_value": 96,
+        "method": "sampen",
+        "combined_auc": 0.846376811594203,
+        "per_channel_aucs": {
+          "QUERY": 0.7632850241545893,
+          "CONNECT": 0.7362318840579709,
+          "AUTH_FAILURE": 0.8415458937198068,
+          "CONNECT_FAILED": 0.8222222222222222,
+          "SERVER_WARNING": 0.5584541062801933,
+          "QUIT": 0.8565217391304347
+        },
+        "elapsed_sec": 0.94
+      },
+      {
+        "param_name": "window_size",
+        "param_value": 96,
+        "method": "mp",
+        "combined_auc": 0.842512077294686,
+        "per_channel_aucs": {
+          "QUERY": 0.8599033816425122,
+          "CONNECT": 0.8628019323671496,
+          "AUTH_FAILURE": 0.8444444444444443,
+          "CONNECT_FAILED": 0.8231884057971015,
+          "SERVER_WARNING": 0.45169082125603865,
+          "QUIT": 0.7140096618357488
+        },
+        "elapsed_sec": 0.47
+      }
+    ],
+    "dwt_wavelet": [
+      {
+        "param_name": "dwt_wavelet",
+        "param_value": "haar",
+        "method": "dwt",
+        "combined_auc": 0.7295714482568554,
+        "per_channel_aucs": {
+          "QUERY": 0.3883147306049332,
+          "CONNECT": 0.7123811492352211,
+          "AUTH_FAILURE": 0.7159294474300676,
+          "CONNECT_FAILED": 0.3835607000137798,
+          "SERVER_WARNING": 0.5967341876808598,
+          "QUIT": 0.6391415185338294
+        },
+        "elapsed_sec": 0.08
+      },
+      {
+        "param_name": "dwt_wavelet",
+        "param_value": "db2",
+        "method": "dwt",
+        "combined_auc": 0.7278489734049883,
+        "per_channel_aucs": {
+          "QUERY": 0.3900372054568003,
+          "CONNECT": 0.7095218409811217,
+          "AUTH_FAILURE": 0.7122433512470718,
+          "CONNECT_FAILED": 0.39110513986495804,
+          "SERVER_WARNING": 0.56703872123467,
+          "QUIT": 0.6397960589775387
+        },
+        "elapsed_sec": 0.08
+      },
+      {
+        "param_name": "dwt_wavelet",
+        "param_value": "db4",
+        "method": "dwt",
+        "combined_auc": 0.7275044784346147,
+        "per_channel_aucs": {
+          "QUERY": 0.39651371089982085,
+          "CONNECT": 0.7072481741766571,
+          "AUTH_FAILURE": 0.7160672454182169,
+          "CONNECT_FAILED": 0.37911671489596255,
+          "SERVER_WARNING": 0.5724817417665702,
+          "QUIT": 0.6272564420559461
+        },
+        "elapsed_sec": 0.09
+      },
+      {
+        "param_name": "dwt_wavelet",
+        "param_value": "db6",
+        "method": "dwt",
+        "combined_auc": 0.7260575995590464,
+        "per_channel_aucs": {
+          "QUERY": 0.41725230811630154,
+          "CONNECT": 0.7128978916907813,
+          "AUTH_FAILURE": 0.714275871572275,
+          "CONNECT_FAILED": 0.3781521289789169,
+          "SERVER_WARNING": 0.5711037618850765,
+          "QUIT": 0.6271875430618712
+        },
+        "elapsed_sec": 0.09
+      },
+      {
+        "param_name": "dwt_wavelet",
+        "param_value": "db8",
+        "method": "dwt",
+        "combined_auc": 0.7258509025768224,
+        "per_channel_aucs": {
+          "QUERY": 0.4061595700702769,
+          "CONNECT": 0.7126222957144825,
+          "AUTH_FAILURE": 0.7139313766019016,
+          "CONNECT_FAILED": 0.3791511643929999,
+          "SERVER_WARNING": 0.5880529144274493,
+          "QUIT": 0.6390381700427173
+        },
+        "elapsed_sec": 0.09
+      },
+      {
+        "param_name": "dwt_wavelet",
+        "param_value": "sym4",
+        "method": "dwt",
+        "combined_auc": 0.7216480639382664,
+        "per_channel_aucs": {
+          "QUERY": 0.45742042166184377,
+          "CONNECT": 0.7074548711588811,
+          "AUTH_FAILURE": 0.7098663359514952,
+          "CONNECT_FAILED": 0.38125258371227777,
+          "SERVER_WARNING": 0.5725506407606449,
+          "QUIT": 0.6225713104588674
+        },
+        "elapsed_sec": 0.08
+      },
+      {
+        "param_name": "dwt_wavelet",
+        "param_value": "coif2",
+        "method": "dwt",
+        "combined_auc": 0.7250241146479262,
+        "per_channel_aucs": {
+          "QUERY": 0.3962381149235221,
+          "CONNECT": 0.7064902852418354,
+          "AUTH_FAILURE": 0.713276836158192,
+          "CONNECT_FAILED": 0.3778765330026182,
+          "SERVER_WARNING": 0.5716549538376741,
+          "QUIT": 0.62525837122778
+        },
+        "elapsed_sec": 0.09
+      }
+    ],
+    "dwt_level": [
+      {
+        "param_name": "dwt_level",
+        "param_value": 2,
+        "method": "dwt",
+        "combined_auc": 0.728124569381287,
+        "per_channel_aucs": {
+          "QUERY": 0.4025079233843185,
+          "CONNECT": 0.6996692848284415,
+          "AUTH_FAILURE": 0.7166873363648891,
+          "CONNECT_FAILED": 0.3831817555463691,
+          "SERVER_WARNING": 0.5717238528317486,
+          "QUIT": 0.6252928207248175
+        },
+        "elapsed_sec": 0.06
+      },
+      {
+        "param_name": "dwt_level",
+        "param_value": 3,
+        "method": "dwt",
+        "combined_auc": 0.7275733774286894,
+        "per_channel_aucs": {
+          "QUERY": 0.3963759129116715,
+          "CONNECT": 0.7046989113958937,
+          "AUTH_FAILURE": 0.7161361444122916,
+          "CONNECT_FAILED": 0.38180377566487533,
+          "SERVER_WARNING": 0.5709659638969271,
+          "QUIT": 0.626154058150751
+        },
+        "elapsed_sec": 0.08
+      },
+      {
+        "param_name": "dwt_level",
+        "param_value": 4,
+        "method": "dwt",
+        "combined_auc": 0.7275044784346147,
+        "per_channel_aucs": {
+          "QUERY": 0.39651371089982085,
+          "CONNECT": 0.7072481741766571,
+          "AUTH_FAILURE": 0.7160672454182169,
+          "CONNECT_FAILED": 0.37911671489596255,
+          "SERVER_WARNING": 0.5724817417665702,
+          "QUIT": 0.6272564420559461
+        },
+        "elapsed_sec": 0.08
+      },
+      {
+        "param_name": "dwt_level",
+        "param_value": 5,
+        "method": "dwt",
+        "combined_auc": 0.7262642965412704,
+        "per_channel_aucs": {
+          "QUERY": 0.408571034862891,
+          "CONNECT": 0.712553396720408,
+          "AUTH_FAILURE": 0.7148270635248726,
+          "CONNECT_FAILED": 0.383181755546369,
+          "SERVER_WARNING": 0.5724817417665702,
+          "QUIT": 0.6271186440677967
+        },
+        "elapsed_sec": 0.1
+      }
+    ],
+    "fft_n_bins": [
+      {
+        "param_name": "fft_n_bins",
+        "param_value": 5,
+        "method": "fft",
+        "combined_auc": 0.7142069725782003,
+        "per_channel_aucs": {
+          "QUERY": 0.3192779385420973,
+          "CONNECT": 0.770084056772771,
+          "AUTH_FAILURE": 0.7010472647099353,
+          "CONNECT_FAILED": 0.36482017362546504,
+          "SERVER_WARNING": 0.5726195397547196,
+          "QUIT": 0.6265674521151992
+        },
+        "elapsed_sec": 0.08
+      },
+      {
+        "param_name": "fft_n_bins",
+        "param_value": 10,
+        "method": "fft",
+        "combined_auc": 0.7145514675485738,
+        "per_channel_aucs": {
+          "QUERY": 0.35152266776905056,
+          "CONNECT": 0.7740801984291029,
+          "AUTH_FAILURE": 0.6993936888521428,
+          "CONNECT_FAILED": 0.4056083781176795,
+          "SERVER_WARNING": 0.5726884387487943,
+          "QUIT": 0.6353176243626842
+        },
+        "elapsed_sec": 0.09
+      },
+      {
+        "param_name": "fft_n_bins",
+        "param_value": 20,
+        "method": "fft",
+        "combined_auc": 0.7172385283174866,
+        "per_channel_aucs": {
+          "QUERY": 0.39079509439162186,
+          "CONNECT": 0.7847595425106794,
+          "AUTH_FAILURE": 0.6992903403610308,
+          "CONNECT_FAILED": 0.47209590739975205,
+          "SERVER_WARNING": 0.5726884387487943,
+          "QUIT": 0.6787239906297369
+        },
+        "elapsed_sec": 0.03
+      },
+      {
+        "param_name": "fft_n_bins",
+        "param_value": 30,
+        "method": "fft",
+        "combined_auc": 0.7172385283174866,
+        "per_channel_aucs": {
+          "QUERY": 0.39079509439162186,
+          "CONNECT": 0.7847595425106794,
+          "AUTH_FAILURE": 0.6992903403610308,
+          "CONNECT_FAILED": 0.47209590739975205,
+          "SERVER_WARNING": 0.5726884387487943,
+          "QUIT": 0.6787239906297369
+        },
+        "elapsed_sec": 0.03
+      },
+      {
+        "param_name": "fft_n_bins",
+        "param_value": 50,
+        "method": "fft",
+        "combined_auc": 0.7172385283174866,
+        "per_channel_aucs": {
+          "QUERY": 0.39079509439162186,
+          "CONNECT": 0.7847595425106794,
+          "AUTH_FAILURE": 0.6992903403610308,
+          "CONNECT_FAILED": 0.47209590739975205,
+          "SERVER_WARNING": 0.5726884387487943,
+          "QUIT": 0.6787239906297369
+        },
+        "elapsed_sec": 0.03
+      }
+    ],
+    "sampen_m": [
+      {
+        "param_name": "sampen_m",
+        "param_value": 1,
+        "method": "sampen",
+        "combined_auc": 0.7540305911533691,
+        "per_channel_aucs": {
+          "QUERY": 0.6832368747416289,
+          "CONNECT": 0.4550089568692297,
+          "AUTH_FAILURE": 0.7293303017775941,
+          "CONNECT_FAILED": 0.5816108584814662,
+          "SERVER_WARNING": 0.5983533140416151,
+          "QUIT": 0.6937095218409811
+        },
+        "elapsed_sec": 0.69
+      },
+      {
+        "param_name": "sampen_m",
+        "param_value": 2,
+        "method": "sampen",
+        "combined_auc": 0.7495521565385145,
+        "per_channel_aucs": {
+          "QUERY": 0.709349593495935,
+          "CONNECT": 0.40271462036654265,
+          "AUTH_FAILURE": 0.7238872812456938,
+          "CONNECT_FAILED": 0.5353796334573515,
+          "SERVER_WARNING": 0.5890863993385697,
+          "QUIT": 0.7047333608929309
+        },
+        "elapsed_sec": 0.7
+      },
+      {
+        "param_name": "sampen_m",
+        "param_value": 3,
+        "method": "sampen",
+        "combined_auc": 0.7848973404988286,
+        "per_channel_aucs": {
+          "QUERY": 0.702115199118093,
+          "CONNECT": 0.5143309907675347,
+          "AUTH_FAILURE": 0.7540994901474438,
+          "CONNECT_FAILED": 0.7199944880804742,
+          "SERVER_WARNING": 0.5680722061457902,
+          "QUIT": 0.6789995866060357
+        },
+        "elapsed_sec": 0.69
+      }
+    ],
+    "sampen_r_factor": [
+      {
+        "param_name": "sampen_r_factor",
+        "param_value": 0.1,
+        "method": "sampen",
+        "combined_auc": 0.7581645307978503,
+        "per_channel_aucs": {
+          "QUERY": 0.7240939782279179,
+          "CONNECT": 0.35999724404023703,
+          "AUTH_FAILURE": 0.7212691194708558,
+          "CONNECT_FAILED": 0.4905608378117679,
+          "SERVER_WARNING": 0.5821964999311009,
+          "QUIT": 0.7328097009783656
+        },
+        "elapsed_sec": 0.71
+      },
+      {
+        "param_name": "sampen_r_factor",
+        "param_value": 0.15,
+        "method": "sampen",
+        "combined_auc": 0.7589224197326718,
+        "per_channel_aucs": {
+          "QUERY": 0.7068003307151715,
+          "CONNECT": 0.4000275595976298,
+          "AUTH_FAILURE": 0.7313972715998347,
+          "CONNECT_FAILED": 0.4868402921317349,
+          "SERVER_WARNING": 0.5810252170318313,
+          "QUIT": 0.718685407193055
+        },
+        "elapsed_sec": 0.71
+      },
+      {
+        "param_name": "sampen_r_factor",
+        "param_value": 0.2,
+        "method": "sampen",
+        "combined_auc": 0.7495521565385145,
+        "per_channel_aucs": {
+          "QUERY": 0.709349593495935,
+          "CONNECT": 0.40271462036654265,
+          "AUTH_FAILURE": 0.7238872812456938,
+          "CONNECT_FAILED": 0.5353796334573515,
+          "SERVER_WARNING": 0.5890863993385697,
+          "QUIT": 0.7047333608929309
+        },
+        "elapsed_sec": 0.74
+      },
+      {
+        "param_name": "sampen_r_factor",
+        "param_value": 0.3,
+        "method": "sampen",
+        "combined_auc": 0.7554774700289376,
+        "per_channel_aucs": {
+          "QUERY": 0.6963276836158193,
+          "CONNECT": 0.4936612925451289,
+          "AUTH_FAILURE": 0.7320173625465068,
+          "CONNECT_FAILED": 0.7065591842359102,
+          "SERVER_WARNING": 0.5879151164393001,
+          "QUIT": 0.7040099214551467
+        },
+        "elapsed_sec": 0.71
+      },
+      {
+        "param_name": "sampen_r_factor",
+        "param_value": 0.5,
+        "method": "sampen",
+        "combined_auc": 0.7642276422764227,
+        "per_channel_aucs": {
+          "QUERY": 0.6905057186165082,
+          "CONNECT": 0.4790547058012953,
+          "AUTH_FAILURE": 0.7421110651784484,
+          "CONNECT_FAILED": 0.7161361444122916,
+          "SERVER_WARNING": 0.590223232740802,
+          "QUIT": 0.6947430067521014
+        },
+        "elapsed_sec": 0.72
+      }
+    ],
+    "mp_m": [
+      {
+        "param_name": "mp_m",
+        "param_value": 20,
+        "method": "mp",
+        "combined_auc": 0.7532872142086156,
+        "per_channel_aucs": {
+          "QUERY": 0.7407884407810813,
+          "CONNECT": 0.7406044549111961,
+          "AUTH_FAILURE": 0.7604258659601608,
+          "CONNECT_FAILED": 0.7141595525463644,
+          "SERVER_WARNING": 0.5620277696006281,
+          "QUIT": 0.6847463448140516
+        },
+        "elapsed_sec": 0.46
+      },
+      {
+        "param_name": "mp_m",
+        "param_value": 30,
+        "method": "mp",
+        "combined_auc": 0.7203351104341204,
+        "per_channel_aucs": {
+          "QUERY": 0.7261741558771262,
+          "CONNECT": 0.7130236100533129,
+          "AUTH_FAILURE": 0.7365575019040366,
+          "CONNECT_FAILED": 0.7191926884996193,
+          "SERVER_WARNING": 0.5424727088093425,
+          "QUIT": 0.6384107641533385
+        },
+        "elapsed_sec": 0.45
+      },
+      {
+        "param_name": "mp_m",
+        "param_value": 50,
+        "method": "mp",
+        "combined_auc": 0.7733356211393274,
+        "per_channel_aucs": {
+          "QUERY": 0.7829444063143446,
+          "CONNECT": 0.8135724090597117,
+          "AUTH_FAILURE": 0.7507721345229925,
+          "CONNECT_FAILED": 0.758493479752917,
+          "SERVER_WARNING": 0.47657858613589565,
+          "QUIT": 0.6859986273164036
+        },
+        "elapsed_sec": 0.44
+      },
+      {
+        "param_name": "mp_m",
+        "param_value": 80,
+        "method": "mp",
+        "combined_auc": 0.8184523809523809,
+        "per_channel_aucs": {
+          "QUERY": 0.8863095238095239,
+          "CONNECT": 0.9208333333333334,
+          "AUTH_FAILURE": 0.7339285714285714,
+          "CONNECT_FAILED": 0.7928571428571429,
+          "SERVER_WARNING": 0.4223214285714286,
+          "QUIT": 0.7666666666666667
+        },
+        "elapsed_sec": 0.44
+      },
+      {
+        "param_name": "mp_m",
+        "param_value": 100,
+        "method": "mp",
+        "combined_auc": 0.7921928817451206,
+        "per_channel_aucs": {
+          "QUERY": 0.8450057405281286,
+          "CONNECT": 0.8507462686567164,
+          "AUTH_FAILURE": 0.6842709529276694,
+          "CONNECT_FAILED": 0.7319173363949483,
+          "SERVER_WARNING": 0.4471871412169919,
+          "QUIT": 0.8082663605051663
+        },
+        "elapsed_sec": 0.44
+      }
+    ]
+  },
+  "best_per_method": {
+    "dwt": {
+      "best_params": {
+        "bin_size": "10s"
+      },
+      "best_auc": 0.7847761685319289
+    },
+    "fft": {
+      "best_params": {
+        "window_size": 16
+      },
+      "best_auc": 0.7538075695394437
+    },
+    "sampen": {
+      "best_params": {
+        "window_size": 96
+      },
+      "best_auc": 0.846376811594203
+    },
+    "mp": {
+      "best_params": {
+        "window_size": 96
+      },
+      "best_auc": 0.842512077294686
+    }
+  }
+}

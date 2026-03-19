@@ -1,0 +1,268 @@
+{
+  "experiment": "paper_baselines",
+  "elapsed_seconds": 85.5,
+  "baselines": {
+    "isolation_forest": {
+      "auc_roc": 0.818066,
+      "pr_auc": 0.739823,
+      "best_f1": 0.8814,
+      "best_threshold": -0.012866,
+      "tpr_at_fpr1pct": 0.0048,
+      "tpr_at_fpr5pct": 0.0197,
+      "per_attack": {
+        "T1190": {
+          "n_events": 61646,
+          "n_detected": 30176,
+          "tpr": 0.4895
+        },
+        "T1110": {
+          "n_events": 970465,
+          "n_detected": 958554,
+          "tpr": 0.9877
+        },
+        "T1078": {
+          "n_events": 175,
+          "n_detected": 156,
+          "tpr": 0.8914
+        },
+        "T1059.004": {
+          "n_events": 48,
+          "n_detected": 47,
+          "tpr": 0.9792
+        },
+        "T1136": {
+          "n_events": 4,
+          "n_detected": 4,
+          "tpr": 1.0
+        },
+        "T1098": {
+          "n_events": 16,
+          "n_detected": 16,
+          "tpr": 1.0
+        },
+        "T1546": {
+          "n_events": 2,
+          "n_detected": 2,
+          "tpr": 1.0
+        },
+        "T1213": {
+          "n_events": 80056,
+          "n_detected": 50510,
+          "tpr": 0.6309
+        },
+        "T1005": {
+          "n_events": 6,
+          "n_detected": 6,
+          "tpr": 1.0
+        },
+        "T1029": {
+          "n_events": 53,
+          "n_detected": 49,
+          "tpr": 0.9245
+        },
+        "T1041": {
+          "n_events": 4,
+          "n_detected": 4,
+          "tpr": 1.0
+        },
+        "T1486": {
+          "n_events": 53,
+          "n_detected": 52,
+          "tpr": 0.9811
+        },
+        "T1485": {
+          "n_events": 18,
+          "n_detected": 18,
+          "tpr": 1.0
+        },
+        "T1070": {
+          "n_events": 8,
+          "n_detected": 8,
+          "tpr": 1.0
+        }
+      }
+    },
+    "ocsvm": {
+      "auc_roc": 0.665268,
+      "pr_auc": 0.746066,
+      "best_f1": 0.7419,
+      "best_threshold": -2.003234,
+      "tpr_at_fpr1pct": 0.0102,
+      "tpr_at_fpr5pct": 0.4395,
+      "per_attack": {
+        "T1190": {
+          "n_events": 61646,
+          "n_detected": 39349,
+          "tpr": 0.6383
+        },
+        "T1110": {
+          "n_events": 970465,
+          "n_detected": 951825,
+          "tpr": 0.9808
+        },
+        "T1078": {
+          "n_events": 175,
+          "n_detected": 158,
+          "tpr": 0.9029
+        },
+        "T1059.004": {
+          "n_events": 48,
+          "n_detected": 48,
+          "tpr": 1.0
+        },
+        "T1136": {
+          "n_events": 4,
+          "n_detected": 4,
+          "tpr": 1.0
+        },
+        "T1098": {
+          "n_events": 16,
+          "n_detected": 16,
+          "tpr": 1.0
+        },
+        "T1546": {
+          "n_events": 2,
+          "n_detected": 2,
+          "tpr": 1.0
+        },
+        "T1213": {
+          "n_events": 80056,
+          "n_detected": 51351,
+          "tpr": 0.6414
+        },
+        "T1005": {
+          "n_events": 6,
+          "n_detected": 6,
+          "tpr": 1.0
+        },
+        "T1029": {
+          "n_events": 53,
+          "n_detected": 49,
+          "tpr": 0.9245
+        },
+        "T1041": {
+          "n_events": 4,
+          "n_detected": 4,
+          "tpr": 1.0
+        },
+        "T1486": {
+          "n_events": 53,
+          "n_detected": 52,
+          "tpr": 0.9811
+        },
+        "T1485": {
+          "n_events": 18,
+          "n_detected": 18,
+          "tpr": 1.0
+        },
+        "T1070": {
+          "n_events": 8,
+          "n_detected": 8,
+          "tpr": 1.0
+        }
+      }
+    },
+    "deeplog_lstm": {
+      "auc_roc": 0.499994,
+      "pr_auc": 0.579525,
+      "best_f1": 0.7338,
+      "best_threshold": 0.005021,
+      "tpr_at_fpr1pct": 0.0,
+      "tpr_at_fpr5pct": 0.0,
+      "per_attack": {
+        "T1190": {
+          "n_events": 61646,
+          "n_detected": 61646,
+          "tpr": 1.0
+        },
+        "T1110": {
+          "n_events": 970465,
+          "n_detected": 970465,
+          "tpr": 1.0
+        },
+        "T1078": {
+          "n_events": 175,
+          "n_detected": 175,
+          "tpr": 1.0
+        },
+        "T1059.004": {
+          "n_events": 48,
+          "n_detected": 48,
+          "tpr": 1.0
+        },
+        "T1136": {
+          "n_events": 4,
+          "n_detected": 4,
+          "tpr": 1.0
+        },
+        "T1098": {
+          "n_events": 16,
+          "n_detected": 16,
+          "tpr": 1.0
+        },
+        "T1546": {
+          "n_events": 2,
+          "n_detected": 2,
+          "tpr": 1.0
+        },
+        "T1213": {
+          "n_events": 80056,
+          "n_detected": 80056,
+          "tpr": 1.0
+        },
+        "T1005": {
+          "n_events": 6,
+          "n_detected": 6,
+          "tpr": 1.0
+        },
+        "T1029": {
+          "n_events": 53,
+          "n_detected": 53,
+          "tpr": 1.0
+        },
+        "T1041": {
+          "n_events": 4,
+          "n_detected": 4,
+          "tpr": 1.0
+        },
+        "T1486": {
+          "n_events": 53,
+          "n_detected": 53,
+          "tpr": 1.0
+        },
+        "T1485": {
+          "n_events": 18,
+          "n_detected": 18,
+          "tpr": 1.0
+        },
+        "T1070": {
+          "n_events": 8,
+          "n_detected": 8,
+          "tpr": 1.0
+        }
+      }
+    }
+  },
+  "reference_methods": {
+    "pca_spe": {
+      "auc_roc": 0.9256,
+      "pr_auc": 0.878,
+      "best_f1": 0.9171,
+      "best_threshold": null,
+      "tpr_at_fpr1pct": 0.0227,
+      "tpr_at_fpr5pct": 0.3333,
+      "per_attack": {},
+      "source": "validation_report.json (test split, k=30)"
+    },
+    "breakthrough_ensemble": {
+      "auc_roc": 0.9698,
+      "pr_auc": 0.9717,
+      "best_f1": 0.928,
+      "best_threshold": null,
+      "tpr_at_fpr1pct": 0.6625,
+      "tpr_at_fpr5pct": 0.8581,
+      "per_attack": {},
+      "source": "breakthrough_report.json (Ens: Weighted 0.9E+0.1B)"
+    }
+  }
+}

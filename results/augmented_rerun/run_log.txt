@@ -1,0 +1,252 @@
+============================================================
+Augmented Re-run: V2, V5, V9
+Output directory: /workspace/dbsignal/results/augmented_rerun
+============================================================
+
+Loading labeled train data with augmented=True (shared load)...
+  [common] Augmented data merged: +2328 events (total 14500020)
+  Loaded 14,500,020 rows in 3.3s
+
+============================================================
+V2: Transform Domain Comparison (augmented data)
+============================================================
+Loading normal_only data...
+  normal_only: 516,106 events in 0.0s
+  labeled/train (augmented): 14,500,020 events
+Building channel time series...
+  normal bins: 1019, labeled bins: 2096
+  attack fraction: 44.66%
+  labeled windows: 128, attack windows: 100
+
+Extracting features...
+  channel=QUERY | normal max=10691 labeled max=64515
+    dwt   : 0.0s | score range [0.283, 1324.824]
+    fft   : 0.0s | score range [0.243, 515.186]
+    sampen: 0.2s | score range [0.030, 32.693]
+    mp    : 18.0s | score range [-1.888, 1.138]
+  channel=CONNECT | normal max=25 labeled max=27487
+    dwt   : 0.0s | score range [0.338, 10561671.043]
+    fft   : 0.0s | score range [0.380, 17885107.768]
+    sampen: 0.2s | score range [0.001, 10.170]
+    mp    : 0.1s | score range [-2.226, 0.966]
+  channel=AUTH_FAILURE | normal max=0 labeled max=10469
+    dwt   : 0.0s | score range [0.000, 142858272650534797312.000]
+    fft   : 0.0s | score range [0.000, 362658798787964567552.000]
+    sampen: 0.2s | score range [0.000, 50000000000.000]
+    mp    : 0.1s | score range [-2.281, 0.438]
+  channel=CONNECT_FAILED | normal max=20 labeled max=10469
+    dwt   : 0.0s | score range [0.221, 24515391.124]
+    fft   : 0.0s | score range [0.311, 20945409.313]
+    sampen: 0.1s | score range [0.016, 15.129]
+    mp    : 0.1s | score range [-2.069, 0.597]
+  channel=SERVER_WARNING | normal max=31 labeled max=7846
+    dwt   : 0.0s | score range [0.222, 6414882.476]
+    fft   : 0.0s | score range [0.280, 7832156.621]
+    sampen: 0.1s | score range [0.313, 98.178]
+    mp    : 0.1s | score range [-0.790, 1.340]
+  channel=QUIT | normal max=25 labeled max=19902
+    dwt   : 0.0s | score range [0.233, 24388842.379]
+    fft   : 0.0s | score range [0.279, 21069978.173]
+    sampen: 0.2s | score range [0.156, 28.718]
+    mp    : 0.1s | score range [-1.309, 1.188]
+
+Computing AUC...
+  dwt    | QUERY               : AUC=0.3668, TPR@1%=0.040
+  dwt    | CONNECT             : AUC=0.6557, TPR@1%=0.290
+  dwt    | AUTH_FAILURE        : AUC=0.6693, TPR@1%=0.300
+  dwt    | CONNECT_FAILED      : AUC=0.3589, TPR@1%=0.300
+  dwt    | SERVER_WARNING      : AUC=0.5421, TPR@1%=0.300
+  dwt    | QUIT                : AUC=0.5771, TPR@1%=0.100
+  dwt    | combined            : AUC=0.6736, TPR@1%=0.300
+  fft    | QUERY               : AUC=0.3939, TPR@1%=0.100
+  fft    | CONNECT             : AUC=0.6982, TPR@1%=0.250
+  fft    | AUTH_FAILURE        : AUC=0.6411, TPR@1%=0.210
+  fft    | CONNECT_FAILED      : AUC=0.4600, TPR@1%=0.240
+  fft    | SERVER_WARNING      : AUC=0.5361, TPR@1%=0.300
+  fft    | QUIT                : AUC=0.5896, TPR@1%=0.100
+  fft    | combined            : AUC=0.6443, TPR@1%=0.210
+  sampen | QUERY               : AUC=0.7343, TPR@1%=0.010
+  sampen | CONNECT             : AUC=0.4605, TPR@1%=0.090
+  sampen | AUTH_FAILURE        : AUC=0.8071, TPR@1%=0.050
+  sampen | CONNECT_FAILED      : AUC=0.7000, TPR@1%=0.100
+  sampen | SERVER_WARNING      : AUC=0.5548, TPR@1%=0.020
+  sampen | QUIT                : AUC=0.7811, TPR@1%=0.210
+  sampen | combined            : AUC=0.8143, TPR@1%=0.050
+  mp     | QUERY               : AUC=0.7521, TPR@1%=0.022
+  mp     | CONNECT             : AUC=0.7371, TPR@1%=0.010
+  mp     | AUTH_FAILURE        : AUC=0.7429, TPR@1%=0.021
+  mp     | CONNECT_FAILED      : AUC=0.7204, TPR@1%=0.018
+  mp     | SERVER_WARNING      : AUC=0.5737, TPR@1%=0.031
+  mp     | QUIT                : AUC=0.7459, TPR@1%=0.042
+  mp     | combined            : AUC=0.7721, TPR@1%=0.000
+Saved: /workspace/dbsignal/results/augmented_rerun/v2_roc_curves.png
+
+V2 Comparison (combined AUC):
+  SampEn: original=0.814  augmented=0.814  delta=++0.000
+  MP    : original=0.772  augmented=0.772  delta=++0.000
+  DWT   : original=0.674  augmented=0.674  delta=-0.000
+  FFT   : original=0.644  augmented=0.644  delta=++0.000
+Saved: /workspace/dbsignal/results/augmented_rerun/v2_report.json
+
+============================================================
+V2 VERDICT: PASS
+Best method: SAMPEN with combined AUC=0.8143
+============================================================
+
+============================================================
+V5: Attack-Type Spectral Signatures (augmented data)
+============================================================
+  labeled/train (augmented): 14,500,020 rows
+
+[2/6] Building per-bin technique labels...
+  Bins: 2,096  Distribution (top 10):
+Normal       1160
+T1041         301
+T1110         300
+T1213         206
+T1190          61
+T1078          28
+T1059.004      16
+T1029          10
+T1070           8
+T1136           2
+
+[3/6] Extracting sliding windows per technique...
+  T1110: window_size=64, segments=1, windows=138
+  T1213: window_size=8, segments=12, windows=97
+  T1190: window_size=4, segments=6, windows=16
+  Normal: window_size=64, segments=4, windows=456
+
+  Techniques with data: ['T1110', 'T1213', 'T1190', 'Normal']
+
+[4/6] Computing spectral signatures...
+  T1110: (138, 25)
+  T1213: (97, 25)
+  T1190: (16, 25)
+  Normal: (456, 25)
+
+[5/6] KNN classification (k=5)...
+  Train: 493  Test: 214
+
+  Classification Report:
+              precision    recall  f1-score   support
+
+      Normal       0.96      0.99      0.98       137
+       T1110       1.00      1.00      1.00        42
+       T1190       0.75      0.60      0.67         5
+       T1213       0.96      0.87      0.91        30
+
+    accuracy                           0.97       214
+   macro avg       0.92      0.86      0.89       214
+weighted avg       0.97      0.97      0.97       214
+
+  Macro-F1 = 0.8893
+
+  Centroid cosine similarities:
+    T1110 vs T1213: 0.9243
+    T1110 vs T1190: 0.8115
+    T1110 vs Normal: 0.8551
+    T1213 vs T1190: 0.9137
+    T1213 vs Normal: 0.8463
+    T1190 vs Normal: 0.8246
+
+[6/6] Generating plots...
+  Saved v5_spectral_signatures_heatmap.png
+  Saved v5_fft_profiles_by_technique.png
+  Saved v5_signature_confusion_matrix.png
+
+V5 Comparison (macro-F1):
+  original=0.889  tuned=0.925  augmented=0.889  delta_vs_original=+0.000
+Saved: /workspace/dbsignal/results/augmented_rerun/v5_report.json
+
+==================================================
+V5 VERDICT: PASS
+Macro-F1 = 0.8893 (4 classes)
+Distinguishable pairs (cosine<0.8): 0/6
+Elapsed: 2.7s
+==================================================
+
+============================================================
+V9: Transfer Entropy Causality (augmented data)
+============================================================
+=== Step 1: Loading normal_only data ===
+  normal_only shape: (516106, 3)
+  Valid channels (>100 events): ['CONNECT', 'CONNECT_FAILED', 'QUERY__general', 'QUERY__slow']
+Computing normal TE matrix (n_bins=8)...
+Normal TE matrix:
+                CONNECT  CONNECT_FAILED  QUERY__general  QUERY__slow
+CONNECT          0.0000          0.0413          0.1389       0.1394
+CONNECT_FAILED   0.0109          0.0000          0.1309       0.1288
+QUERY__general   0.0502          0.0407          0.0000       0.0101
+QUERY__slow      0.0437          0.0391          0.0035       0.0000
+Total TE (normal): 0.7776 bits
+Pairs with TE > 0.1 bits: 4
+Saved: v9_te_matrix_normal.png
+
+=== Step 3: Using labeled train data (augmented): 14,500,020 rows ===
+  Time series shape: (2096, 6)
+  Total bins: 2096
+  Attack bins: 936 (44.7%)
+
+=== Step 4: Rolling TE computation ===
+  Total windows: 66
+  Window 1/66: t=2026-03-08 05:06:00+00:00, total_TE=0.070, attack=False
+  Window 21/66: t=2026-03-08 15:06:00+00:00, total_TE=0.889, attack=False
+  Window 41/66: t=2026-03-09 01:06:00+00:00, total_TE=0.008, attack=True
+  Window 61/66: t=2026-03-09 11:06:00+00:00, total_TE=1.204, attack=True
+
+  Normal windows: 32
+  Attack windows: 34
+
+=== Step 5: Significance test ===
+  Mann-Whitney U: stat=487.0, p=4.6832e-01
+  Normal TE: mean=0.789, std=0.910
+  Attack TE: mean=0.838, std=0.836
+
+=== Step 6: Attack window TE heatmap ===
+Saved: v9_te_matrix_attack.png
+
+=== Step 7: Timeline plot ===
+Saved: v9_te_change_timeline.png
+
+  Best TE pair: CONNECT_FAILED -> AUTH_FAILURE
+    Normal mean TE: 0.0038
+    Attack mean TE: 0.0122
+    Relative change: 223.63%
+
+=== Step 9: Verdict ===
+  Pairs with TE > 0.1 bits (normal): 4 (need >= 2): PASS
+  Mann-Whitney p=4.6832e-01 (need < 0.05): FAIL
+  Best pair relative change=223.63% (need > 50%): PASS
+
+  VERDICT: PARTIAL_PASS
+
+V9 Comparison (Mann-Whitney p):
+  original=9.20e-05  augmented=4.68e-01  both_significant=False
+Saved: /workspace/dbsignal/results/augmented_rerun/v9_report.json
+
+Outputs in: /workspace/dbsignal/results/augmented_rerun
+
+============================================================
+AUGMENTED RE-RUN SUMMARY
+============================================================
+
+V2 Transform Comparison:
+  Best combined AUC: 0.8143 (original best: 0.814)
+    SAMPEN: 0.814 -> 0.814 (+0.000)
+    MP    : 0.772 -> 0.772 (+0.000)
+    DWT   : 0.674 -> 0.674 (-0.000)
+    FFT   : 0.644 -> 0.644 (+0.000)
+  Verdict: PASS
+
+V5 Attack Signatures:
+  Macro-F1: 0.889 (original) / 0.925 (tuned) -> 0.8893 (augmented)
+  Verdict: PASS
+
+V9 Transfer Entropy:
+  Mann-Whitney p: 9.20e-05 (original) -> 4.68e-01 (augmented)
+  Verdict: PARTIAL_PASS
+
+Total elapsed: 33.2s
+Reports saved to: /workspace/dbsignal/results/augmented_rerun
+============================================================
